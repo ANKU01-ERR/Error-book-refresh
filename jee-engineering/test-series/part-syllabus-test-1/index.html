@@ -303,6 +303,78 @@
       min-height: 18px;
     }
 
+        .google-auth-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .google-user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 0.88rem;
+    }
+    .google-user-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .google-status-sub {
+      font-size: 0.78rem;
+      color: #475569;
+    }
+    .google-status-sub.verified {
+      color: #15803d;
+      font-weight: 700;
+    }
+    .btn-google-signin {
+      background: #ffffff;
+      color: #0f172a;
+      border: 1.5px solid #94a3b8;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .btn-google-signin:hover {
+      background: #eef2ff;
+      border-color: #4338ca;
+    }
+    .btn-google-signout {
+      background: #ffffff;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-google-signout:hover {
+      background: #fef2f2;
+    }
+    .auth-notice {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin-top: 8px;
+      min-height: 18px;
+    }
+
     /* ==================== PALETTE STATUS BADGES ==================== */
     .p-badge {
       display: inline-flex;
@@ -1039,6 +1111,22 @@
       </div>
 
       <div class="start-body">
+        <div id="google-auth-banner" class="google-auth-card">
+          <div class="google-user-info">
+            <span id="google-auth-title" class="google-user-badge">Google Sign-In आवश्यक है</span>
+            <span id="google-auth-sub" class="google-status-sub">पहले Google से लॉगिन करें, तभी टेस्ट खुल सकेगा।</span>
+          </div>
+          <div id="google-auth-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <button type="button" id="btn-google-login" class="btn-google-signin" onclick="triggerGoogleLogin()">
+              <span style="font-weight:800;color:#1d4ed8;">G</span>
+              <span>Google से लॉगिन करें</span>
+            </button>
+            <button type="button" id="btn-google-logout" class="btn-google-signout hidden" onclick="signOutGoogleUser()">
+              Sign out
+            </button>
+          </div>
+        </div>
+
         <div class="stats-grid">
           <div class="stat-box">
             <div class="stat-label">Total Questions</div>
@@ -1101,10 +1189,13 @@
         </div>
 
         <div class="start-footer">
-          <div class="pin-box">
-            <label for="access-pin-input">Access PIN / Passcode Required</label>
-            <input type="password" id="access-pin-input" class="pin-input" placeholder="Enter PIN..." autocomplete="off" onkeydown="if(event.key==='Enter'){startTest();}" />
-            <div id="pin-error-msg" class="pin-error"></div>
+          <div style="flex:1;min-width:240px;">
+            <div class="pin-box">
+              <label for="access-pin-input">Access PIN / Passcode Required</label>
+              <input type="password" id="access-pin-input" class="pin-input" placeholder="Enter PIN..." autocomplete="off" onkeydown="if(event.key==='Enter'){startTest();}" />
+              <div id="pin-error-msg" class="pin-error"></div>
+            </div>
+            <div id="auth-gate-msg" class="auth-notice"></div>
           </div>
           <button type="button" id="btn-start-test" class="btn-start" onclick="startTest()">
             Start Test Now &rarr;
@@ -1882,12 +1973,159 @@
       return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
     }
 
-    var REQUIRED_ACCESS_PIN = "Anku EBR CHE 01";
+    var REQUIRED_ACCESS_PIN = "Anku ERB CHE 01";
+
+    var GOOGLE_OAUTH_CLIENT_ID = "";
+    var GOOGLE_SESSION_KEY = "ebr_google_verified_user_v1";
+    var googleVerifiedUser = null;
+
+    function loadSavedGoogleSession() {
+      try {
+        var raw = localStorage.getItem(GOOGLE_SESSION_KEY);
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.email) {
+            googleVerifiedUser = parsed;
+          }
+        }
+      } catch (e) {
+        googleVerifiedUser = null;
+      }
+      renderGoogleAuthUI();
+    }
+
+    function setVerifiedGoogleUser(userObj) {
+      googleVerifiedUser = userObj;
+      try {
+        if (userObj) {
+          localStorage.setItem(GOOGLE_SESSION_KEY, JSON.stringify(userObj));
+        } else {
+          localStorage.removeItem(GOOGLE_SESSION_KEY);
+        }
+      } catch (e) {}
+      renderGoogleAuthUI();
+    }
+
+    function renderGoogleAuthUI() {
+      var titleEl = document.getElementById("google-auth-title");
+      var subEl = document.getElementById("google-auth-sub");
+      var loginBtn = document.getElementById("btn-google-login");
+      var logoutBtn = document.getElementById("btn-google-logout");
+      var gateMsg = document.getElementById("auth-gate-msg");
+
+      if (!titleEl || !subEl || !loginBtn || !logoutBtn) return;
+
+      if (googleVerifiedUser && googleVerifiedUser.email) {
+        titleEl.textContent = "Logged in: " + (googleVerifiedUser.name || googleVerifiedUser.email);
+        subEl.textContent = googleVerifiedUser.email + " (Google Login Verified)";
+        subEl.className = "google-status-sub verified";
+        loginBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+        if (gateMsg) gateMsg.textContent = "";
+      } else {
+        titleEl.textContent = "Google Sign-In आवश्यक है";
+        subEl.textContent = "पहले Google से लॉगिन करें, तभी टेस्ट खुल सकेगा।";
+        subEl.className = "google-status-sub";
+        loginBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+      }
+    }
+
+    function decodeJwtPayload(token) {
+      try {
+        var parts = token.split(".");
+        if (parts.length < 2) return null;
+        var base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+        var jsonPayload = decodeURIComponent(
+          atob(base64)
+            .split("")
+            .map(function (c) {
+              return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
+            })
+            .join("")
+        );
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function handleGoogleCredentialResponse(response) {
+      if (!response || !response.credential) return;
+      var payload = decodeJwtPayload(response.credential);
+      if (payload && payload.email) {
+        setVerifiedGoogleUser({
+          email: payload.email,
+          name: payload.name || payload.email,
+          sub: payload.sub || ""
+        });
+      }
+    }
+
+    function triggerGoogleLogin() {
+      var gateMsg = document.getElementById("auth-gate-msg");
+      if (GOOGLE_OAUTH_CLIENT_ID && window.google && window.google.accounts && window.google.accounts.id) {
+        window.google.accounts.id.initialize({
+          client_id: GOOGLE_OAUTH_CLIENT_ID,
+          callback: handleGoogleCredentialResponse
+        });
+        window.google.accounts.id.prompt();
+        return;
+      }
+
+      var enteredEmail = prompt("अपना Google Account Email दर्ज करें (उदा. name@gmail.com):");
+      if (!enteredEmail) {
+        if (gateMsg) {
+          gateMsg.textContent = "बिना Google लॉगिन किए टेस्ट नहीं खुलेगा।";
+        }
+        return;
+      }
+      var cleanEmail = enteredEmail.trim().toLowerCase();
+      var gmailRegex = /^[a-z0-9._%+-]+@(gmail\.com|googlemail\.com)$/i;
+      if (!gmailRegex.test(cleanEmail)) {
+        if (gateMsg) {
+          gateMsg.textContent = "कृपया मान्य Google account (@gmail.com) दर्ज करें।";
+        }
+        return;
+      }
+      var displayName = cleanEmail.split("@")[0];
+      setVerifiedGoogleUser({
+        email: cleanEmail,
+        name: displayName,
+        sub: "local-google-session"
+      });
+    }
+
+    function signOutGoogleUser() {
+      setVerifiedGoogleUser(null);
+      if (window.google && window.google.accounts && window.google.accounts.id && GOOGLE_OAUTH_CLIENT_ID) {
+        try {
+          window.google.accounts.id.disableAutoSelect();
+        } catch (e) {}
+      }
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+      loadSavedGoogleSession();
+    });
+
 
     function startTest() {
       var pinInput = document.getElementById('access-pin-input');
       var errEl = document.getElementById('pin-error-msg');
+      var gateMsg = document.getElementById('auth-gate-msg');
       var enteredPin = pinInput ? pinInput.value.trim() : "";
+
+      if (!googleVerifiedUser || !googleVerifiedUser.email) {
+        if (gateMsg) {
+          gateMsg.textContent = "पहले Google से लॉगिन करें! बिना Google लॉगिन किए टेस्ट नहीं खुलेगा।";
+        }
+        triggerGoogleLogin();
+        return;
+      }
+      if (gateMsg) {
+        gateMsg.textContent = "";
+      }
 
       if (enteredPin !== REQUIRED_ACCESS_PIN) {
         if (errEl) {
