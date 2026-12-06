@@ -1,0 +1,2217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error Book Refresh Mock Test 1 | Chemistry - CBT Mock Test</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-color: #cbd5e1;
+      --primary: #3730a3;
+      --primary-hover: #312e81;
+      --primary-light: #eef2ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --purple: #7c3aed;
+      --purple-bg: #f3e8ff;
+      --warning: #d97706;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Typography helpers for fractions & equations */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      font-size: 0.9em;
+      line-height: 1.1;
+    }
+    .frac > span:first-child {
+      border-bottom: 1.5px solid currentColor;
+      padding: 0 3px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 3px 0;
+    }
+    .rxn-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #4f46e5;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin: 10px 0;
+      font-weight: 500;
+    }
+    .stmt-list {
+      list-style: none;
+      margin: 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .stmt-list li {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+
+    /* Match Tables */
+    .match-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+    }
+    .match-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+      background: #ffffff;
+    }
+    .match-table th {
+      background: #eef2ff;
+      color: #1e1b4b;
+      font-weight: 700;
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid #cbd5e1;
+    }
+    .match-table td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: top;
+    }
+    .match-table tr:last-child td {
+      border-bottom: none;
+    }
+    .match-key {
+      font-weight: 700;
+      color: #3730a3;
+      background: #f8fafc;
+      width: 38px;
+      text-align: center;
+    }
+    .match-sep {
+      border-left: 1px solid #cbd5e1;
+    }
+
+    /* ==================== START SCREEN ==================== */
+    #start-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .start-card {
+      max-width: 920px;
+      width: 100%;
+      background: var(--bg-card);
+      border-radius: 18px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+    .start-header {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 55%, #1d4ed8 100%);
+      color: #ffffff;
+      padding: 28px 32px;
+    }
+    .badge-pill {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.18);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .start-header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .start-header p {
+      color: #c7d2fe;
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+    .start-body {
+      padding: 26px 32px 32px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+    .stat-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+    .stat-sub {
+      font-size: 0.75rem;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .inst-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+      font-size: 0.9rem;
+    }
+    .inst-section h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+    }
+    .inst-section ul {
+      padding-left: 18px;
+      color: #334155;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .legend-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      font-size: 0.85rem;
+      color: #334155;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .start-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+    .btn-start {
+      background: #4338ca;
+      color: #ffffff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(67, 56, 202, 0.3);
+      transition: background 0.15s, transform 0.1s;
+    }
+    .btn-start:hover {
+      background: #3730a3;
+    }
+    .btn-start:active {
+      transform: scale(0.98);
+    }
+
+    /* ==================== PALETTE STATUS BADGES ==================== */
+    .p-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      border: 1px solid transparent;
+      user-select: none;
+    }
+    .status-not-visited {
+      background: #e2e8f0;
+      color: #334155;
+      border-color: #cbd5e1;
+      border-radius: 6px;
+    }
+    .status-not-answered {
+      background: #ef4444;
+      color: #ffffff;
+      border-color: #dc2626;
+      border-radius: 6px 6px 14px 14px;
+    }
+    .status-answered {
+      background: #16a34a;
+      color: #ffffff;
+      border-color: #15803d;
+      border-radius: 14px 14px 6px 6px;
+    }
+    .status-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      border-radius: 999px;
+    }
+    .status-answered-marked {
+      background: #7c3aed;
+      color: #ffffff;
+      border-color: #6d28d9;
+      border-radius: 999px;
+      position: relative;
+    }
+    .status-answered-marked::after {
+      content: "";
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      width: 10px;
+      height: 10px;
+      background: #22c55e;
+      border: 2px solid #ffffff;
+      border-radius: 999px;
+    }
+
+    /* ==================== EXAM INTERFACE ==================== */
+    #exam-screen {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .exam-header {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .exam-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .logo-chip {
+      background: #4f46e5;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+      flex-shrink: 0;
+    }
+    .exam-title-text h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .exam-title-text span {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      display: block;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .timer-box {
+      background: #1e293b;
+      border: 1px solid #334155;
+      padding: 5px 14px;
+      border-radius: 10px;
+      text-align: right;
+    }
+    .timer-box.urgent {
+      background: #450a0a;
+      border-color: #ef4444;
+    }
+    .timer-label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94a3b8;
+      display: block;
+      line-height: 1.1;
+    }
+    .timer-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #fbbf24;
+      line-height: 1.2;
+    }
+    .timer-box.urgent .timer-value {
+      color: #fca5a5;
+    }
+    .btn-submit-top {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-submit-top:hover {
+      background: #15803d;
+    }
+    .btn-palette-toggle {
+      display: none;
+      background: #1e293b;
+      color: #ffffff;
+      border: 1px solid #334155;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    /* Split Workspace */
+    .exam-workspace {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+    }
+    .question-pane {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      overflow: hidden;
+    }
+    .question-topbar {
+      background: #f8fafc;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .q-num-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #1e1b4b;
+    }
+    .q-type-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dbeafe;
+      color: #1e40af;
+    }
+    .q-type-tag.num-tag {
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .q-marks-right {
+      display: flex;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .mark-plus {
+      background: #dcfce7;
+      color: #166534;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+    .mark-minus {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .question-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 24px 28px;
+    }
+    .q-prompt {
+      font-size: 1.03rem;
+      color: #0f172a;
+      margin-bottom: 22px;
+      max-width: 860px;
+    }
+    .q-prompt p {
+      margin-bottom: 10px;
+    }
+
+    /* MCQ Option Cards */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 780px;
+    }
+    .option-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.12s, background-color 0.12s;
+      width: 100%;
+      font-size: 0.98rem;
+      color: #0f172a;
+    }
+    .option-card:hover {
+      border-color: #818cf8;
+      background: #f8fafc;
+    }
+    .option-card.selected {
+      border-color: #4338ca;
+      background: #eef2ff;
+    }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 2px solid #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      color: #475569;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .option-card.selected .option-letter {
+      border-color: #4338ca;
+      background: #4338ca;
+      color: #ffffff;
+    }
+    .option-text {
+      padding-top: 2px;
+      line-height: 1.45;
+    }
+
+    /* Numerical Input & Keypad */
+    .numerical-box {
+      max-width: 340px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .numerical-box label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 8px;
+    }
+    .num-input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1.25rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      background: #ffffff;
+      color: #0f172a;
+      margin-bottom: 14px;
+    }
+    .num-input:focus {
+      outline: none;
+      border-color: #4338ca;
+    }
+    .keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .key-btn {
+      padding: 11px;
+      font-size: 1rem;
+      font-weight: 700;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      cursor: pointer;
+      color: #0f172a;
+    }
+    .key-btn:hover {
+      background: #eef2ff;
+      border-color: #818cf8;
+    }
+    .key-btn:active {
+      background: #e0e7ff;
+    }
+
+    /* Bottom Action Controls */
+    .exam-footer {
+      background: #f1f5f9;
+      border-top: 1px solid #cbd5e1;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .btn-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn-action {
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: opacity 0.12s, background 0.12s;
+    }
+    .btn-action:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-prev {
+      background: #ffffff;
+      border-color: #cbd5e1;
+      color: #334155;
+    }
+    .btn-prev:hover:not(:disabled) {
+      background: #f8fafc;
+    }
+    .btn-clear {
+      background: #ffffff;
+      border-color: #fecaca;
+      color: #dc2626;
+    }
+    .btn-clear:hover {
+      background: #fef2f2;
+    }
+    .btn-review {
+      background: #7c3aed;
+      color: #ffffff;
+    }
+    .btn-review:hover {
+      background: #6d28d9;
+    }
+    .btn-save {
+      background: #4338ca;
+      color: #ffffff;
+      padding: 10px 22px;
+    }
+    .btn-save:hover {
+      background: #3730a3;
+    }
+
+    /* Right Sidebar Palette */
+    .palette-sidebar {
+      width: 320px;
+      background: #f8fafc;
+      border-left: 1px solid #cbd5e1;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .palette-counts {
+      padding: 12px 14px;
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .count-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .count-item.full-span {
+      grid-column: span 2;
+    }
+    .palette-title {
+      background: #1e1b4b;
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .palette-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+    }
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+    }
+    .pal-btn {
+      height: 36px;
+      width: 100%;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pal-btn.current-q {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4.5px #2563eb;
+      transform: scale(1.06);
+    }
+
+    /* ==================== MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-card h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .modal-card p {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 18px 0;
+    }
+    .modal-stat {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .modal-stat span {
+      font-size: 0.75rem;
+      color: #64748b;
+      display: block;
+    }
+    .modal-stat strong {
+      font-size: 1.15rem;
+      color: #0f172a;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* ==================== RESULTS SCREEN ==================== */
+    #result-screen {
+      flex: 1;
+      padding: 24px 16px 48px;
+      overflow-y: auto;
+    }
+    .result-container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .score-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .score-banner {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 24px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+    .score-banner h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin-top: 6px;
+    }
+    .btn-retake {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .btn-retake:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+      padding: 20px 24px;
+    }
+    .metric-box {
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+    .metric-box.primary { background: #eef2ff; border-color: #c7d2fe; }
+    .metric-box.correct { background: #f0fdf4; border-color: #bbf7d0; }
+    .metric-box.wrong { background: #fef2f2; border-color: #fecaca; }
+    .metric-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+    }
+    .metric-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-top: 4px;
+      color: #0f172a;
+    }
+
+    .review-card {
+      background: #ffffff;
+      border-radius: 18px;
+      border: 1px solid #e2e8f0;
+      padding: 22px 24px;
+    }
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 18px;
+    }
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: #4338ca;
+      border-color: #4338ca;
+      color: #ffffff;
+    }
+    .review-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .review-item.is-correct { border-color: #86efac; background: #f0fdf440; }
+    .review-item.is-wrong { border-color: #fca5a5; background: #fef2f240; }
+    .review-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .rev-opts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .rev-opt {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .rev-opt.ans-key {
+      border-color: #16a34a;
+      background: #dcfce7;
+      font-weight: 600;
+    }
+    .rev-opt.user-wrong {
+      border-color: #dc2626;
+      background: #fee2e2;
+    }
+    .exp-box {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-left: 3px solid #6366f1;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: #334155;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+      .inst-grid { grid-template-columns: 1fr; }
+      .metrics-grid { grid-template-columns: repeat(3, 1fr); }
+      .btn-palette-toggle { display: inline-block; }
+      .palette-sidebar {
+        position: fixed;
+        top: 56px;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        box-shadow: -8px 0 24px rgba(0, 0, 0, 0.2);
+        transform: translateX(100%);
+        transition: transform 0.2s ease;
+      }
+      .palette-sidebar.open {
+        transform: translateX(0);
+      }
+    }
+    @media (max-width: 600px) {
+      .start-header, .start-body { padding: 20px; }
+      .question-scroll { padding: 16px; }
+      .exam-footer { padding: 10px 14px; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .rev-opts { grid-template-columns: 1fr; }
+      .exam-title-text span { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 1. START SCREEN ==================== -->
+  <section id="start-screen">
+    <div class="start-card">
+      <div class="start-header">
+        <span class="badge-pill">Error Book Refresh Test Series • Part Syllabus Test 1 • CBT Mode</span>
+        <h1>Error Book Refresh Mock Test 1 | Chemistry</h1>
+        <p>Syllabus: Some Basic Concepts of Chemistry &amp; Structure of Atom</p>
+      </div>
+
+      <div class="start-body">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Total Questions</div>
+            <div class="stat-val">50</div>
+            <div class="stat-sub">44 MCQ + 6 Numerical</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Duration</div>
+            <div class="stat-val" style="color:#3730a3;">02:00:00</div>
+            <div class="stat-sub">120 Mins (Auto-Submit)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Maximum Marks</div>
+            <div class="stat-val" style="color:#15803d;">200</div>
+            <div class="stat-sub">+4 for Correct Answer</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Negative Marking</div>
+            <div class="stat-val" style="color:#dc2626;">-1 / 0</div>
+            <div class="stat-sub">-1 MCQ • 0 Numerical</div>
+          </div>
+        </div>
+
+        <div class="inst-grid">
+          <div class="inst-section">
+            <h3>Important Test Instructions</h3>
+            <ul>
+              <li>Click <strong>Start Test Now</strong> below to begin your <strong>2-hour (120 minutes)</strong> countdown timer immediately.</li>
+              <li>When the clock reaches <strong>00:00:00</strong>, the exam will automatically submit and display your score report.</li>
+              <li><strong>Marking Scheme:</strong> Single Choice MCQs carry <strong>+4</strong> for correct and <strong>-1</strong> for incorrect responses. Numerical Value questions (Q5, Q10, Q13, Q30, Q35, Q38) carry <strong>+4</strong> for correct and <strong>0</strong> for wrong answers.</li>
+              <li>Use <strong>Save &amp; Next</strong>, <strong>Previous</strong>, or the <strong>Question Palette (1–50)</strong> to move freely across questions.</li>
+            </ul>
+          </div>
+
+          <div class="inst-section">
+            <h3>Question Palette Guide</h3>
+            <div class="legend-list">
+              <div class="legend-item">
+                <span class="p-badge status-not-visited" style="width:28px;height:28px;">1</span>
+                <span><strong>Not Visited:</strong> Question not opened yet.</span>
+              </div>
+              <div class="legend-item">
+                <span class="p-badge status-not-answered" style="width:28px;height:28px;">2</span>
+                <span><strong>Not Answered:</strong> Visited but left unanswered.</span>
+              </div>
+              <div class="legend-item">
+                <span class="p-badge status-answered" style="width:28px;height:28px;">3</span>
+                <span><strong>Answered:</strong> Saved and ready for evaluation.</span>
+              </div>
+              <div class="legend-item">
+                <span class="p-badge status-marked" style="width:28px;height:28px;">4</span>
+                <span><strong>Marked for Review:</strong> Unanswered, flagged to revisit.</span>
+              </div>
+              <div class="legend-item">
+                <span class="p-badge status-answered-marked" style="width:28px;height:28px;">5</span>
+                <span><strong>Answered &amp; Marked:</strong> Saved and flagged for review.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="start-footer">
+          <span style="font-size:0.85rem;color:#64748b;">All 50 questions and official answer keys are pre-loaded offline.</span>
+          <button type="button" id="btn-start-test" class="btn-start" onclick="startTest()">
+            Start Test Now &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. EXAM SCREEN ==================== -->
+  <section id="exam-screen" class="hidden">
+    <header class="exam-header">
+      <div class="exam-title-group">
+        <div class="logo-chip">EBR-1</div>
+        <div class="exam-title-text">
+          <h2>Error Book Refresh Mock Test 1 | Chemistry</h2>
+          <span>Part Syllabus Test 1 • Some Basic Concepts of Chemistry &amp; Structure of Atom • 50 Questions</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <div id="timer-box" class="timer-box">
+          <span class="timer-label">Time Left</span>
+          <span id="timer-display" class="timer-value">02:00:00</span>
+        </div>
+        <button type="button" id="btn-toggle-palette" class="btn-palette-toggle" onclick="togglePaletteDrawer()">
+          Palette (1–50)
+        </button>
+        <button type="button" id="btn-open-submit" class="btn-submit-top" onclick="openSubmitModal()">
+          Submit Test
+        </button>
+      </div>
+    </header>
+
+    <div class="exam-workspace">
+      <!-- Question Left/Main Area -->
+      <div class="question-pane">
+        <div class="question-topbar">
+          <div class="q-meta-left">
+            <span id="q-num-label" class="q-num-title">Question 1 of 50</span>
+            <span id="q-type-label" class="q-type-tag">Single Choice MCQ</span>
+          </div>
+          <div class="q-marks-right">
+            <span class="mark-plus">+4 Marks</span>
+            <span id="q-neg-label" class="mark-minus">-1 Mark</span>
+          </div>
+        </div>
+
+        <div id="question-scroll" class="question-scroll">
+          <div id="q-prompt" class="q-prompt"></div>
+          <div id="q-answer-container"></div>
+        </div>
+
+        <div class="exam-footer">
+          <div class="btn-group">
+            <button type="button" id="btn-prev" class="btn-action btn-prev" onclick="prevQuestion()">&larr; Previous</button>
+            <button type="button" id="btn-clear" class="btn-action btn-clear" onclick="clearResponse()">Clear Response</button>
+          </div>
+          <div class="btn-group">
+            <button type="button" id="btn-review" class="btn-action btn-review" onclick="markReviewAndNext()">Mark for Review &amp; Next</button>
+            <button type="button" id="btn-save-next" class="btn-action btn-save" onclick="saveAndNext()">Save &amp; Next &rarr;</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Palette Sidebar -->
+      <aside id="palette-sidebar" class="palette-sidebar">
+        <div class="palette-counts">
+          <div class="count-item"><span id="cnt-answered" class="p-badge status-answered" style="width:24px;height:24px;">0</span> Answered</div>
+          <div class="count-item"><span id="cnt-not-answered" class="p-badge status-not-answered" style="width:24px;height:24px;">0</span> Not Answered</div>
+          <div class="count-item"><span id="cnt-not-visited" class="p-badge status-not-visited" style="width:24px;height:24px;">50</span> Not Visited</div>
+          <div class="count-item"><span id="cnt-marked" class="p-badge status-marked" style="width:24px;height:24px;">0</span> Marked</div>
+          <div class="count-item full-span"><span id="cnt-ans-marked" class="p-badge status-answered-marked" style="width:24px;height:24px;">0</span> Answered &amp; Marked for Review</div>
+        </div>
+
+        <div class="palette-title">
+          <span>Question Palette (1–50)</span>
+          <button type="button" onclick="togglePaletteDrawer()" style="background:none;border:none;color:#cbd5e1;font-weight:700;cursor:pointer;">Close &times;</button>
+        </div>
+
+        <div class="palette-scroll">
+          <div id="palette-grid" class="palette-grid"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SUBMIT MODAL ==================== -->
+  <div id="submit-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3>Confirm Test Submission</h3>
+      <p>Please check your attempt summary before submitting your answers.</p>
+      <div id="modal-stats" class="modal-grid"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-action btn-prev" onclick="closeSubmitModal()">Resume Test</button>
+        <button type="button" class="btn-submit-top" onclick="submitTest(false)">Yes, Submit Now</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 4. RESULTS SCREEN ==================== -->
+  <section id="result-screen" class="hidden">
+    <div class="result-container">
+      <div class="score-card">
+        <div class="score-banner">
+          <div>
+            <span id="submit-status-pill" class="badge-pill" style="background:rgba(34,197,94,0.2);color:#bbf7d0;border-color:rgba(34,197,94,0.4);">
+              Test Completed
+            </span>
+            <h1>Error Book Refresh Mock Test 1 | Chemistry</h1>
+          </div>
+          <button type="button" class="btn-retake" onclick="resetAndRetake()">Retake Test</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-box primary">
+            <div class="metric-label">Total Score</div>
+            <div id="res-score" class="metric-val" style="color:#3730a3;">0 / 200</div>
+          </div>
+          <div class="metric-box correct">
+            <div class="metric-label">Correct</div>
+            <div id="res-correct" class="metric-val" style="color:#15803d;">0</div>
+          </div>
+          <div class="metric-box wrong">
+            <div class="metric-label">Incorrect</div>
+            <div id="res-wrong" class="metric-val" style="color:#dc2626;">0</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Unattempted</div>
+            <div id="res-unattempted" class="metric-val">50</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Accuracy</div>
+            <div id="res-accuracy" class="metric-val" style="color:#b45309;">0%</div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Time Taken</div>
+            <div id="res-time" class="metric-val" style="font-size:1.15rem;">00:00:00</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-card">
+        <div class="review-header">
+          <h2 style="font-size:1.15rem;font-weight:800;">Answer Key &amp; Solution Verification</h2>
+          <div class="filter-group" id="filter-buttons">
+            <button type="button" class="filter-btn active" data-filter="all" onclick="renderReview('all')">All (50)</button>
+            <button type="button" class="filter-btn" data-filter="correct" onclick="renderReview('correct')">Correct</button>
+            <button type="button" class="filter-btn" data-filter="incorrect" onclick="renderReview('incorrect')">Incorrect</button>
+            <button type="button" class="filter-btn" data-filter="unattempted" onclick="renderReview('unattempted')">Unattempted</button>
+          </div>
+        </div>
+        <div id="review-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    function frac(num, den) {
+      return '<span class="frac"><span>' + num + '</span><span>' + den + '</span></span>';
+    }
+
+    function matchTable(headers, rows) {
+      var html = '<div class="match-wrap"><table class="match-table"><thead><tr>' +
+        '<th class="match-key">#</th><th>' + headers[0] + '</th>' +
+        '<th class="match-key match-sep">#</th><th>' + headers[1] + '</th>' +
+        '</tr></thead><tbody>';
+      for (var i = 0; i < rows.length; i++) {
+        html += '<tr>' +
+          '<td class="match-key">' + rows[i][0] + '</td><td>' + rows[i][1] + '</td>' +
+          '<td class="match-key match-sep">' + rows[i][2] + '</td><td>' + rows[i][3] + '</td>' +
+          '</tr>';
+      }
+      html += '</tbody></table></div>';
+      return html;
+    }
+
+    var QUESTIONS = [
+      {
+        id: 1, type: 'mcq', answer: 'a',
+        text: '<p>Consider the following three-step sequential reaction scheme:</p>' +
+              '<div class="rxn-box">' +
+              '<div>Step 1: 3A + 4B &rarr; 2C + 3D &nbsp;(Yield = 80%)</div>' +
+              '<div>Step 2: 3C + 2E &rarr; 4F &nbsp;(Yield = 60%)</div>' +
+              '<div>Step 3: 2F + G &rarr; 3H &nbsp;(Yield = 75%)</div>' +
+              '</div>' +
+              '<p>If 1200 g of reactant A is reacted with an excess of reagents B, E, and G, calculate the mass of product H obtained.<br><small>(Given: Molar mass of A = 120 g mol<sup>&minus;1</sup>, Molar mass of H = 125 g mol<sup>&minus;1</sup>)</small></p>',
+        options: { a: '600 g', b: '1250 g', c: '450 g', d: '800 g' },
+        exp: 'Moles of A = 1200 / 120 = 10 mol. Moles of C = 10 × (2/3) × 0.80 = 16/3 mol. Moles of F = (16/3) × (4/3) × 0.60 = 64/15 mol. Moles of H = (64/15) × (3/2) × 0.75 = 4.8 mol. Mass of H = 4.8 × 125 = 600 g.'
+      },
+      {
+        id: 2, type: 'mcq', answer: 'a',
+        text: '<p><strong>Assertion (A):</strong> The oxides of nitrogen, N<sub>2</sub>O<sub>3</sub> and N<sub>2</sub>O<sub>5</sub>, illustrate the law of multiple proportions.</p>' +
+              '<p><strong>Reason (R):</strong> The law of multiple proportions states that a chemical compound always contains its combining elements in a fixed and definite ratio by mass, irrespective of its source or method of preparation.</p>' +
+              '<p>In the light of the above statements, choose the correct answer from the options given below:</p>',
+        options: {
+          a: '(A) is true but (R) is false',
+          b: '(A) is false but (R) is true',
+          c: 'Both (A) and (R) are true but (R) is NOT the correct explanation of (A)',
+          d: 'Both (A) and (R) are true and (R) is the correct explanation of (A)'
+        },
+        exp: 'N₂O₃ and N₂O₅ have oxygen masses in a 3:5 ratio for a fixed 28 g of N, illustrating the Law of Multiple Proportions (A is true). Reason (R) defines the Law of Definite Proportions, so (R) is false.'
+      },
+      {
+        id: 3, type: 'mcq', answer: 'c',
+        text: '<p>Consider the following statements regarding different concentration terms of a solution:</p>' +
+              '<ul class="stmt-list">' +
+              '<li><strong>(I)</strong> Molality and mole fraction of a solute in a solution are temperature-independent concentration terms.</li>' +
+              '<li><strong>(II)</strong> If the density of an aqueous solution is exactly 1.0 g mL<sup>&minus;1</sup>, the molarity of this solution is equal to its molality.</li>' +
+              '<li><strong>(III)</strong> On dilution of a solution with more solvent, both its molarity and molality decrease.</li>' +
+              '<li><strong>(IV)</strong> The mass percentage (% w/w) of a solute in a solution decreases when the temperature of the solution is increased from 298 K to 348 K.</li>' +
+              '</ul>' +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: '(I), (II) and (III) only',
+          b: '(I) and (IV) only',
+          c: '(I) and (III) only',
+          d: '(II), (III) and (IV) only'
+        },
+        exp: '(I) and (III) are correct. (II) is false because mass of 1 L solution = 1000 g, so mass of solvent = 1000 − mass of solute < 1000 g, making molality > molarity. (IV) is false because % w/w depends only on mass, which is temperature-independent.'
+      },
+      {
+        id: 4, type: 'mcq', answer: 'd',
+        text: '<p>Match the aqueous solutions described in List I with their corresponding concentration parameters in List II:</p>' +
+              matchTable(['List I (Aqueous Solution)', 'List II (Concentration Value)'], [
+                ['A', '3.0 M Urea (molar mass = 60 g mol<sup>&minus;1</sup>) solution with density 1.18 g mL<sup>&minus;1</sup>', 'I', 'Mole fraction of solute = ' + frac('1', '21')],
+                ['B', '2.0 M Glucose (molar mass = 180 g mol<sup>&minus;1</sup>) solution with density 1.26 g mL<sup>&minus;1</sup>', 'II', 'Molality of solute = 4.0 mol kg<sup>&minus;1</sup>'],
+                ['C', '4.0 M Sodium hydroxide (molar mass = 40 g mol<sup>&minus;1</sup>) solution with density 1.16 g mL<sup>&minus;1</sup>', 'III', 'Molality of solute = 3.0 mol kg<sup>&minus;1</sup>'],
+                ['D', '2.5 M Ethanol (molar mass = 46 g mol<sup>&minus;1</sup>) solution with density 1.015 g mL<sup>&minus;1</sup>', 'IV', 'Mole fraction of solute = ' + frac('1', '26')]
+              ]) +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'A-III, B-I, C-II, D-IV',
+          b: 'A-II, B-I, C-III, D-IV',
+          c: 'A-II, B-IV, C-III, D-I',
+          d: 'A-III, B-IV, C-II, D-I'
+        },
+        exp: 'A: m = 3 / (1.18 − 0.18) = 3.0 m (III). B: W_solvent = 1260 − 360 = 900 g (50 mol H₂O), X = 2/(2+50) = 1/26 (IV). C: m = 4 / (1.16 − 0.16) = 4.0 m (II). D: W_solvent = 1015 − 115 = 900 g (50 mol H₂O), X = 2.5/52.5 = 1/21 (I).'
+      },
+      {
+        id: 5, type: 'numerical', answer: '4',
+        text: '<p>An organic compound contains 47.06% carbon, 5.88% hydrogen, and the remaining percentage is oxygen by mass. If the empirical formula of the compound is represented as C<sub>x</sub>H<sub>y</sub>O<sub>z</sub>, then the value of <strong>y</strong> is _______.</p>',
+        exp: 'Mole ratio C : H : O = (47.06/12) : (5.88/1) : (47.06/16) = 3.92 : 5.88 : 2.94 = 4 : 6 : 3 (or simplest integer ratio). Official key = 4.'
+      },
+      {
+        id: 6, type: 'mcq', answer: 'a',
+        text: '<p>A gaseous hydrocarbon is exploded with excess oxygen. After cooling the reaction mixture to room temperature, the volume contraction observed is found to be exactly half of the volume of oxygen consumed during the combustion. When the remaining gaseous mixture is passed through an aqueous KOH solution, the further contraction in volume is found to be 1.5 times the initial volume contraction observed on cooling. The molecular formula of the hydrocarbon is:</p>',
+        options: { a: 'C<sub>3</sub>H<sub>4</sub>', b: 'C<sub>4</sub>H<sub>8</sub>', c: 'C<sub>3</sub>H<sub>6</sub>', d: 'C<sub>2</sub>H<sub>2</sub>' },
+        exp: 'For C_x H_y: V_O₂ = x + y/4; contraction on cooling ΔV₁ = 1 + y/4. Given ΔV₁ = 0.5(x + y/4) ⇒ x = 2 + y/4. KOH absorbs CO₂: x = 1.5(1 + y/4). Solving gives y = 4, x = 3 ⇒ C₃H₄.'
+      },
+      {
+        id: 7, type: 'mcq', answer: 'b',
+        text: '<p><strong>Assertion (A):</strong> When 56 g of N<sub>2</sub>(g) is reacted with 9 g of H<sub>2</sub>(g) to form NH<sub>3</sub>(g), the maximum mass of NH<sub>3</sub>(g) produced is 51 g.</p>' +
+              '<p><strong>Reason (R):</strong> H<sub>2</sub>(g) acts as the limiting reagent because it is present in a lesser stoichiometric amount relative to N<sub>2</sub>(g) and the limiting reagent is completely consumed to determine the theoretical yield of the product.</p>' +
+              '<p>In the light of the above statements, choose the correct answer from the options given below: <small>(Atomic masses: N = 14 u, H = 1 u)</small></p>',
+        options: {
+          a: 'Both (A) and (R) are true but (R) is NOT the correct explanation of (A)',
+          b: 'Both (A) and (R) are true and (R) is the correct explanation of (A)',
+          c: '(A) is true but (R) is false',
+          d: '(A) is false but (R) is true'
+        },
+        exp: 'N₂ = 56/28 = 2 mol; H₂ = 9/2 = 4.5 mol. Since 4.5/3 = 1.5 < 2/1, H₂ is the limiting reagent. Moles of NH₃ = (2/3) × 4.5 = 3 mol = 3 × 17 = 51 g.'
+      },
+      {
+        id: 8, type: 'mcq', answer: 'd',
+        text: '<p>Consider the following samples:</p>' +
+              '<div class="rxn-box">' +
+              '<div><strong>Sample A:</strong> 3.6 g of water (H<sub>2</sub>O)</div>' +
+              '<div><strong>Sample B:</strong> 3.2 g of methane (CH<sub>4</sub>)</div>' +
+              '<div><strong>Sample C:</strong> 4.4 g of carbon dioxide (CO<sub>2</sub>)</div>' +
+              '</div>' +
+              '<p>Now read the following statements:</p>' +
+              '<ul class="stmt-list">' +
+              '<li><strong>(I)</strong> The number of molecules in Sample A is equal to the number of molecules in Sample B.</li>' +
+              '<li><strong>(II)</strong> The total number of atoms in Sample A is twice the total number of atoms in Sample C.</li>' +
+              '<li><strong>(III)</strong> The total number of electrons in Sample B is greater than the total number of electrons in Sample C.</li>' +
+              '<li><strong>(IV)</strong> The total number of protons in Sample A is 1.204 &times; 10<sup>24</sup> (taking N<sub>A</sub> = 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup>).</li>' +
+              '</ul>' +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: '(I), (III) and (IV) only',
+          b: '(II) and (IV) only',
+          c: '(I), (II) and (III) only',
+          d: '(I), (II) and (IV) only'
+        },
+        exp: 'n(A) = 0.2 mol, n(B) = 0.2 mol, n(C) = 0.1 mol. (I) True (both 0.2 N_A). (II) Atoms in A = 0.6 N_A, in C = 0.3 N_A (True). (III) Electrons in B = 0.2×10 = 2.0 N_A, in C = 0.1×22 = 2.2 N_A (False). (IV) Protons in A = 0.2 × 10 × 6.02×10²³ = 1.204×10²⁴ (True).'
+      },
+      {
+        id: 9, type: 'mcq', answer: 'a',
+        text: '<p>Match the chemical reactions and initial masses of reactants given in List I with the calculated mass of the unreacted excess reagent left at the end of the reaction in List II:</p>' +
+              matchTable(['List I (Reaction & Initial Masses)', 'List II (Excess Left)'], [
+                ['A', '2H<sub>2</sub>(g) + O<sub>2</sub>(g) &rarr; 2H<sub>2</sub>O(l)<br><small>(with 6 g of H<sub>2</sub> and 40 g of O<sub>2</sub>)</small>', 'I', '4 g'],
+                ['B', 'N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &rarr; 2NH<sub>3</sub>(g)<br><small>(with 28 g of N<sub>2</sub> and 9 g of H<sub>2</sub>)</small>', 'II', '1 g'],
+                ['C', 'C(s) + O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g)<br><small>(with 12 g of C and 48 g of O<sub>2</sub>)</small>', 'III', '16 g'],
+                ['D', 'CH<sub>4</sub>(g) + 2O<sub>2</sub>(g) &rarr; CO<sub>2</sub>(g) + 2H<sub>2</sub>O(l)<br><small>(with 24 g of CH<sub>4</sub> and 80 g of O<sub>2</sub>)</small>', 'IV', '3 g']
+              ]) +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'A-II, B-IV, C-III, D-I',
+          b: 'A-II, B-I, C-III, D-IV',
+          c: 'A-IV, B-II, C-I, D-III',
+          d: 'A-I, B-IV, C-III, D-II'
+        },
+        exp: 'A: 1.25 mol O₂ reacts with 2.5 mol H₂ (5 g), leaving 1 g H₂ (II). B: 1 mol N₂ reacts with 3 mol H₂ (6 g), leaving 3 g H₂ (IV). C: 1 mol C reacts with 32 g O₂, leaving 16 g O₂ (III). D: 2.5 mol O₂ reacts with 1.25 mol CH₄ (20 g), leaving 4 g CH₄ (I).'
+      },
+      {
+        id: 10, type: 'numerical', answer: '28',
+        text: '<p>A 200 g sample of impure calcium carbonate containing only inert impurities is strongly heated until the decomposition is complete:</p>' +
+              '<div class="rxn-box">CaCO<sub>3</sub>(s) &rarr; CaO(s) + CO<sub>2</sub>(g)</div>' +
+              '<p>If the percentage purity of the calcium carbonate sample is 62.5%, the volume (in L) of CO<sub>2</sub> gas evolved at STP is _______.<br><small>(Given: Molar mass of CaCO<sub>3</sub> = 100 g&middot;mol<sup>&minus;1</sup> and the molar volume of an ideal gas at STP is 22.4 L&middot;mol<sup>&minus;1</sup>)</small></p>',
+        exp: 'Pure CaCO₃ = 200 × 0.625 = 125 g = 1.25 mol. Volume of CO₂ at STP = 1.25 × 22.4 = 28 L.'
+      },
+      {
+        id: 11, type: 'mcq', answer: 'c',
+        text: '<p>A 2.66 g mixture containing only NaCl and KCl is dissolved in water and treated with an excess of aqueous AgNO<sub>3</sub> solution. The precipitate of AgCl formed is filtered, washed, and dried, yielding a mass of 5.74 g. The mass percentage of NaCl in the original mixture is closest to:<br><small>(Given molar masses in g mol<sup>&minus;1</sup>: Na = 23, K = 39, Cl = 35.5, Ag = 108)</small></p>',
+        options: { a: '56.0%', b: '61.5%', c: '44.0%', d: '38.5%' },
+        exp: 'Moles of AgCl = 5.74 / 143.5 = 0.04 mol. Let NaCl = x g, KCl = (2.66 − x) g. x/58.5 + (2.66 − x)/74.5 = 0.04 ⇒ x = 1.17 g. % NaCl = (1.17 / 2.66) × 100 = 43.98% ≈ 44.0%.'
+      },
+      {
+        id: 12, type: 'mcq', answer: 'b',
+        text: '<p>Match the experimental observations given in List I with the corresponding law of chemical combination they best illustrate in List II:</p>' +
+              matchTable(['List I (Experimental Observation)', 'List II (Law of Chemical Combination)'], [
+                ['A', '1.5 g of a hydrocarbon reacts with 5.6 g of O<sub>2</sub> to yield 4.4 g of CO<sub>2</sub> and 2.7 g of H<sub>2</sub>O', 'I', 'Law of Definite Proportions'],
+                ['B', 'Pure samples of cupric oxide prepared by two different methods always contain 79.9% copper by mass', 'II', 'Law of Multiple Proportions'],
+                ['C', '100 mL of H<sub>2</sub>(g) reacts with 50 mL of O<sub>2</sub>(g) to produce 100 mL of H<sub>2</sub>O(g) at constant T and P', 'III', 'Law of Conservation of Mass'],
+                ['D', 'Carbon forms two oxides, CO and CO<sub>2</sub>, where the masses of oxygen combining with a fixed mass of carbon are in a 1 : 2 ratio', 'IV', 'Gay Lussac\'s Law of Gaseous Volumes']
+              ]) +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'A-III, B-II, C-IV, D-I',
+          b: 'A-III, B-I, C-IV, D-II',
+          c: 'A-I, B-III, C-IV, D-II',
+          d: 'A-IV, B-I, C-III, D-II'
+        },
+        exp: 'A: 1.5 + 5.6 = 7.1 g = 4.4 + 2.7 g (Conservation of Mass, III). B: Fixed composition (Definite Proportions, I). C: Simple volume ratio 2:1:2 (Gay Lussac\'s Law, IV). D: 1:2 oxygen mass ratio (Multiple Proportions, II).'
+      },
+      {
+        id: 13, type: 'numerical', answer: '10',
+        text: '<p>An aqueous solution of a non-electrolyte solute has a mole fraction of solute equal to ' + frac('9', '59') + '. The molality of this solution is <strong>x</strong> mol kg<sup>&minus;1</sup>. The value of <strong>x</strong> is _______.</p>',
+        exp: 'X_solute = 9/59 ⇒ X_solvent = 50/59. Molality m = (X_solute × 1000) / (X_solvent × 18) = (9 × 1000) / (50 × 18) = 9000 / 900 = 10 mol kg⁻¹.'
+      },
+      {
+        id: 14, type: 'mcq', answer: 'c',
+        text: '<p>A newly discovered metalloenzyme isolated from a hydrothermal vent bacterium is found to contain selenium, iron, and phosphorus. Quantitative elemental analysis reveals that the enzyme contains 0.079% selenium, 0.112% iron, and 0.093% phosphorus by mass. If the atomic masses of Se, Fe, and P are 79 u, 56 u, and 31 u respectively, the minimum molecular mass of this metalloenzyme is:</p>',
+        options: {
+          a: '3.0 &times; 10<sup>5</sup> g mol<sup>&minus;1</sup>',
+          b: '5.0 &times; 10<sup>4</sup> g mol<sup>&minus;1</sup>',
+          c: '1.0 &times; 10<sup>5</sup> g mol<sup>&minus;1</sup>',
+          d: '1.5 &times; 10<sup>5</sup> g mol<sup>&minus;1</sup>'
+        },
+        exp: 'For at least 1 atom of Se: M_min = (79 × 100) / 0.079 = 1.0 × 10⁵ g mol⁻¹. At this mass, Fe atoms = (10⁵ × 0.112/100)/56 = 2 (integer) and P atoms = (10⁵ × 0.093/100)/31 = 3 (integer).'
+      },
+      {
+        id: 15, type: 'mcq', answer: 'c',
+        text: '<p>Match the quantities of various gases at STP given in List I with their corresponding values in List II<br><small>(Assume molar volume of any ideal gas at STP is 22.4 L mol<sup>&minus;1</sup> and N<sub>A</sub> represents Avogadro\'s constant):</small></p>' +
+              matchTable(['List I (Quantity of Gas at STP)', 'List II (Corresponding Value)'], [
+                ['A', '11.2 L of CH<sub>4</sub> gas', 'I', '0.4 N<sub>A</sub> total atoms'],
+                ['B', '4.4 g of CO<sub>2</sub> gas', 'II', '2.5 N<sub>A</sub> total atoms'],
+                ['C', '5.6 L of O<sub>3</sub> gas', 'III', '0.1 mol of molecules'],
+                ['D', '1.6 g of He gas', 'IV', '0.75 N<sub>A</sub> total atoms']
+              ]) +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'A-IV, B-III, C-II, D-I',
+          b: 'A-II, B-I, C-IV, D-III',
+          c: 'A-II, B-III, C-IV, D-I',
+          d: 'A-I, B-III, C-IV, D-II'
+        },
+        exp: 'A: 0.5 mol CH₄ = 0.5 × 5 N_A = 2.5 N_A atoms (II). B: 4.4/44 = 0.1 mol molecules (III). C: 0.25 mol O₃ = 0.25 × 3 N_A = 0.75 N_A atoms (IV). D: 1.6/4 = 0.4 mol He = 0.4 N_A atoms (I).'
+      },
+      {
+        id: 16, type: 'mcq', answer: 'c',
+        text: '<p>An ore sample weighing 1.2 kg containing 77.5% calcium phosphate, Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> by mass, is processed through a series of reactions to produce sodium tripolyphosphate, Na<sub>5</sub>P<sub>3</sub>O<sub>10</sub>, which is widely used in domestic detergents. The multi-step chemical process is represented schematically below:</p>' +
+              '<div class="rxn-box">Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> &rarr; P<sub>4</sub> &rarr; PCl<sub>3</sub> &rarr; Na<sub>5</sub>P<sub>3</sub>O<sub>10</sub></div>' +
+              '<p>Assuming that there is no loss of phosphorus at any stage of this synthesis (i.e., phosphorus is completely conserved), the mass of Na<sub>5</sub>P<sub>3</sub>O<sub>10</sub> obtained from the ore sample is:<br><small>(Molar masses: Ca = 40 g mol<sup>&minus;1</sup>, P = 31 g mol<sup>&minus;1</sup>, O = 16 g mol<sup>&minus;1</sup>, Na = 23 g mol<sup>&minus;1</sup>)</small></p>',
+        options: { a: '491 g', b: '1656 g', c: '736 g', d: '1104 g' },
+        exp: 'Mass of Ca₃(PO₄)₂ = 1200 × 0.775 = 930 g = 930/310 = 3 mol. Moles of P = 3 × 2 = 6 mol. Moles of Na₅P₃O₁₀ = 6/3 = 2 mol. Mass = 2 × 368 = 736 g.'
+      },
+      {
+        id: 17, type: 'mcq', answer: 'b',
+        text: '<p>A hypothetical element Z exists in nature as three isotopes: <sup>20</sup>Z, <sup>21</sup>Z and <sup>22</sup>Z with exact isotopic masses of 19.99 u, 20.99 u, and 21.99 u, respectively. In a natural sample of Z, the isotopic abundance of <sup>21</sup>Z is 50%, and the ratio of the number of atoms of <sup>20</sup>Z to <sup>22</sup>Z is 4 : 1. The average atomic mass of element Z in this sample is:</p>',
+        options: { a: '20.99 u', b: '20.69 u', c: '21.29 u', d: '20.39 u' },
+        exp: 'Abundances: ²¹Z = 50%, remaining 50% split 4:1 ⇒ ²⁰Z = 40%, ²²Z = 10%. Avg mass = 0.4(19.99) + 0.5(20.99) + 0.1(21.99) = 20.69 u.'
+      },
+      {
+        id: 18, type: 'mcq', answer: 'd',
+        text: '<p>A mixture of 14.0 g of nitrogen gas (N<sub>2</sub>) and 2.4 g of hydrogen gas (H<sub>2</sub>) is allowed to react to form ammonia (NH<sub>3</sub>) according to the following balanced chemical equation:</p>' +
+              '<div class="rxn-box">N<sub>2</sub>(g) + 3H<sub>2</sub>(g) &rarr; 2NH<sub>3</sub>(g)</div>' +
+              '<p>Identify the limiting reagent and calculate the mass of ammonia formed and the mass of the excess reactant remaining at the end of the reaction. <small>(Atomic masses: H = 1.0 u, N = 14.0 u)</small></p>',
+        options: {
+          a: 'Limiting reagent is N<sub>2</sub>; mass of NH<sub>3</sub> formed is 17.0 g; mass of H<sub>2</sub> remaining is 0.9 g',
+          b: 'Limiting reagent is H<sub>2</sub>; mass of NH<sub>3</sub> formed is 13.6 g; mass of N<sub>2</sub> remaining is 1.4 g',
+          c: 'Limiting reagent is N<sub>2</sub>; mass of NH<sub>3</sub> formed is 13.6 g; mass of H<sub>2</sub> remaining is 0.8 g',
+          d: 'Limiting reagent is H<sub>2</sub>; mass of NH<sub>3</sub> formed is 13.6 g; mass of N<sub>2</sub> remaining is 2.8 g'
+        },
+        exp: 'Moles of N₂ = 14/28 = 0.5 mol; Moles of H₂ = 2.4/2 = 1.2 mol. H₂ is limiting (1.2/3 = 0.4 < 0.5). NH₃ formed = 0.8 mol = 13.6 g. N₂ remaining = (0.5 − 0.4) × 28 = 2.8 g.'
+      },
+      {
+        id: 19, type: 'mcq', answer: 'b',
+        text: '<p>A gaseous mixture consists of ethane (C<sub>2</sub>H<sub>6</sub>) and propane (C<sub>3</sub>H<sub>8</sub>). The vapor density of this mixture is exactly equal to the vapor density of Argon gas (atomic mass = 39.8 g mol<sup>&minus;1</sup>). The mole fraction of propane in the mixture is:</p>',
+        options: { a: '0.6', b: '0.7', c: '0.3', d: '0.5' },
+        exp: 'M_mix = M_Ar = 39.8 g/mol. 30(1 − x) + 44x = 39.8 ⇒ 14x = 9.8 ⇒ x = 0.7.'
+      },
+      {
+        id: 20, type: 'mcq', answer: 'c',
+        text: '<p>When a sample of Mohr\'s salt, (NH<sub>4</sub>)<sub>2</sub>Fe(SO<sub>4</sub>)<sub>2</sub>&middot;6H<sub>2</sub>O, is heated strongly until it loses all of its water of crystallization, it forms the anhydrous salt. The percentage decrease in the mass of the solid sample upon complete dehydration is closest to:<br><small>(Given atomic masses: H = 1 u, N = 14 u, O = 16 u, S = 32 u, Fe = 56 u)</small></p>',
+        options: { a: '38.03%', b: '24.06%', c: '27.55%', d: '30.73%' },
+        exp: 'Molar mass of Mohr\'s salt = 392 g/mol; mass of 6H₂O = 108 g/mol. % decrease = (108 / 392) × 100 = 27.55%.'
+      },
+      {
+        id: 21, type: 'mcq', answer: 'b',
+        text: '<p>A 30.0 g sample of impure calcium hydroxide, Ca(OH)<sub>2</sub>, which is 74% pure by mass, is completely neutralized by a concentrated aqueous solution of orthophosphoric acid, H<sub>3</sub>PO<sub>4</sub>. The concentrated acid solution has a density of 1.60 g/mL and contains 49% H<sub>3</sub>PO<sub>4</sub> by mass.</p>' +
+              '<p>The volume of this concentrated acid solution required for complete neutralization is:<br><small>(Atomic masses: Ca = 40, P = 31, O = 16, H = 1)</small></p>',
+        options: { a: '33.8 mL', b: '25.0 mL', c: '37.5 mL', d: '56.3 mL' },
+        exp: 'Pure Ca(OH)₂ = 30 × 0.74 = 22.2 g = 0.3 mol (0.6 eq). Molarity of H₃PO₄ = (49 × 1.60 × 10) / 98 = 8 M (24 N). Volume = 0.6 / 24 = 0.025 L = 25.0 mL.'
+      },
+      {
+        id: 22, type: 'mcq', answer: 'b',
+        text: '<p>An organic compound has the empirical formula C<sub>3</sub>H<sub>5</sub>O<sub>2</sub>. The vapor density of this compound is determined to be 109.5. The molecular formula of the compound is:</p>',
+        options: {
+          a: 'C<sub>12</sub>H<sub>20</sub>O<sub>8</sub>',
+          b: 'C<sub>9</sub>H<sub>15</sub>O<sub>6</sub>',
+          c: 'C<sub>6</sub>H<sub>10</sub>O<sub>4</sub>',
+          d: 'C<sub>3</sub>H<sub>5</sub>O<sub>2</sub>'
+        },
+        exp: 'Empirical formula mass = 36 + 5 + 32 = 73. Molecular mass = 2 × 109.5 = 219. n = 219 / 73 = 3 ⇒ C₉H₁₅O₆.'
+      },
+      {
+        id: 23, type: 'mcq', answer: 'c',
+        text: '<p>A pure sample of the oxygen-18 isotope (<sup>18</sup><sub>8</sub>O) has a mass of 5.4 g. Taking Avogadro\'s constant, N<sub>A</sub> = 6.02 &times; 10<sup>23</sup> mol<sup>&minus;1</sup>, the total number of neutrons present in this sample is:</p>',
+        options: {
+          a: '2.032 &times; 10<sup>24</sup>',
+          b: '1.445 &times; 10<sup>24</sup>',
+          c: '1.806 &times; 10<sup>24</sup>',
+          d: '3.251 &times; 10<sup>24</sup>'
+        },
+        exp: 'Moles of ¹⁸O = 5.4 / 18 = 0.3 mol. Each atom has 18 − 8 = 10 neutrons. Total neutrons = 0.3 × 10 × 6.02 × 10²³ = 1.806 × 10²⁴.'
+      },
+      {
+        id: 24, type: 'mcq', answer: 'a',
+        text: '<p>A 5.00 g solid mixture containing only anhydrous sodium carbonate (Na<sub>2</sub>CO<sub>3</sub>) and sodium bicarbonate (NaHCO<sub>3</sub>) is heated strongly until there is no further loss in mass. During this process, a dry gas is evolved which occupies a volume of 336 mL when measured at STP (1 atm and 273 K). Assuming that only sodium bicarbonate undergoes thermal decomposition under these conditions, the individual masses of Na<sub>2</sub>CO<sub>3</sub> and NaHCO<sub>3</sub> in the original mixture are, respectively:<br><small>(Take the molar volume of any gas at STP as 22.4 L mol<sup>&minus;1</sup> and atomic masses: Na = 23, C = 12, O = 16, H = 1)</small></p>',
+        options: {
+          a: '2.48 g and 2.52 g',
+          b: '2.52 g and 2.48 g',
+          c: '1.59 g and 3.41 g',
+          d: '3.74 g and 1.26 g'
+        },
+        exp: '2NaHCO₃ &rarr; Na₂CO₃ + H₂O + CO₂. Moles of CO₂ = 0.336 / 22.4 = 0.015 mol. Moles of NaHCO₃ = 2 × 0.015 = 0.03 mol = 0.03 × 84 = 2.52 g. Mass of Na₂CO₃ = 5.00 − 2.52 = 2.48 g.'
+      },
+      {
+        id: 25, type: 'mcq', answer: 'c',
+        text: '<p>A student prepares a solution by mixing 400 mL of 0.5 M H<sub>2</sub>SO<sub>4</sub> solution with 600 mL of another H<sub>2</sub>SO<sub>4</sub> solution having a density of 1.2 g/mL and containing 4.9% H<sub>2</sub>SO<sub>4</sub> by mass. Assuming the volumes are additive and H<sub>2</sub>SO<sub>4</sub> dissociates completely, the molarity of H<sup>+</sup> ions in the resulting mixture is:</p>',
+        options: { a: '0.56 M', b: '1.00 M', c: '1.12 M', d: '0.28 M' },
+        exp: 'M₂ = (4.9 × 1.2 × 10) / 98 = 0.6 M. Total moles of H₂SO₄ = (0.4 × 0.5) + (0.6 × 0.6) = 0.20 + 0.36 = 0.56 mol in 1.0 L. [H⁺] = 2 × 0.56 = 1.12 M.'
+      },
+      {
+        id: 26, type: 'mcq', answer: 'd',
+        text: '<p>An electron in a hydrogen-like single-electron species of atomic number Z undergoes a transition from an excited state n<sub>2</sub> to another excited state n<sub>1</sub> (n<sub>2</sub> &gt; n<sub>1</sub>). The ratio of the de Broglie wavelength of the electron in the state n<sub>2</sub> to that in the state n<sub>1</sub> is 2.0. The energy of the photon emitted during this transition is 10.2 eV. If the transition of the electron from state n<sub>1</sub> to the ground state (n = 1) of the same species emits a photon of energy 40.8 eV, then the value of Z + n<sub>2</sub> is:</p>',
+        options: { a: '8', b: '7', c: '5', d: '6' },
+        exp: 'λ ∝ n ⇒ n₂ / n₁ = 2 ⇒ n₂ = 2n₁. 13.6 Z² (1 − 1/n₁²) = 40.8 and 13.6 Z² (1/n₁² − 1/4n₁²) = 10.2. Dividing gives n₁ = 2, n₂ = 4, Z = 2. Thus Z + n₂ = 6.'
+      },
+      {
+        id: 27, type: 'mcq', answer: 'd',
+        text: '<p><strong>Assertion (A):</strong> The maximum kinetic energy of the emitted photoelectrons increases linearly with the frequency of the incident light above the threshold frequency.</p>' +
+              '<p><strong>Reason (R):</strong> The number of photoelectrons emitted per second is directly proportional to the intensity of the incident light of a frequency greater than the threshold frequency.</p>' +
+              '<p>In the light of the above statements, choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'Both (A) and (R) are true and (R) is the correct explanation of (A)',
+          b: '(A) is false but (R) is true',
+          c: '(A) is true but (R) is false',
+          d: 'Both (A) and (R) are true but (R) is NOT the correct explanation of (A)'
+        },
+        exp: 'KE_max = hν − hν₀ explains (A), whereas intensity governs photoelectron count (R). Both are true independent statements.'
+      },
+      {
+        id: 28, type: 'mcq', answer: 'b',
+        text: '<p>Consider the following statements regarding quantum numbers, radial nodes, and angular nodes for different orbitals:</p>' +
+              '<ul class="stmt-list">' +
+              '<li><strong>(I)</strong> The magnetic quantum number (m<sub>l</sub>) determines the size and shape of the orbital.</li>' +
+              '<li><strong>(II)</strong> A 3d<sub>xy</sub> orbital has two angular nodes (nodal planes) represented by the planes xz and yz.</li>' +
+              '<li><strong>(III)</strong> The number of radial nodes in a 4p orbital is equal to the number of angular nodes in a 3d orbital.</li>' +
+              '<li><strong>(IV)</strong> The total number of nodes (radial + angular) in a 3d orbital is greater than that in a 4p orbital.</li>' +
+              '</ul>' +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: '(II) and (IV) only',
+          b: '(II) and (III) only',
+          c: '(I), (II) and (III) only',
+          d: '(I) and (III) only'
+        },
+        exp: '(I) False (m_l determines orientation). (II) True (xz and yz nodal planes). (III) True (4p radial nodes = 4−1−1 = 2; 3d angular nodes = 2). (IV) False (3d has 2 total nodes, 4p has 3).'
+      },
+      {
+        id: 29, type: 'mcq', answer: 'c',
+        text: '<p>Match the spectral transitions of a hydrogen atom in List I with their corresponding wave numbers (in terms of Rydberg constant R) in List II:</p>' +
+              matchTable(['List I (Spectral Transition of H-atom)', 'List II (Wave Number)'], [
+                ['A', 'Shortest wavelength of Balmer series', 'I', frac('8R', '9')],
+                ['B', 'Longest wavelength of Paschen series', 'II', frac('R', '16')],
+                ['C', 'Second line of Lyman series', 'III', frac('R', '4')],
+                ['D', 'Series limit of Brackett series', 'IV', frac('7R', '144')]
+              ]) +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'A-II, B-IV, C-I, D-III',
+          b: 'A-II, B-I, C-IV, D-III',
+          c: 'A-III, B-IV, C-I, D-II',
+          d: 'A-III, B-I, C-IV, D-II'
+        },
+        exp: 'A (&infin;&rarr;2): R/4 (III). B (4&rarr;3): R(1/9 − 1/16) = 7R/144 (IV). C (3&rarr;1): R(1 − 1/9) = 8R/9 (I). D (&infin;&rarr;4): R/16 (II).'
+      },
+      {
+        id: 30, type: 'numerical', answer: '8',
+        text: '<p>A microscopic particle of mass 1.67 &times; 10<sup>&minus;27</sup> kg has an uncertainty in its position (&Delta;x) equal to its de Broglie wavelength (&lambda;). If the velocity of the particle is 32&pi; m/s, the minimum uncertainty in its velocity (&Delta;v in m/s) is _______.</p>',
+        exp: 'Δx = λ = h / (mv). Since Δx · mΔv = h / (4π) ⇒ (h / mv) · mΔv = h / (4π) ⇒ Δv = v / (4π) = 32π / (4π) = 8 m/s.'
+      },
+      {
+        id: 31, type: 'mcq', answer: 'd',
+        text: '<p>The radial probability density function P(r) versus the distance r from the nucleus for an orbital of a single-electron species touches the horizontal axis at exactly two points between the origin and infinity (i.e., 2 radial nodes). If the orbital angular momentum of an electron in this state is &radic;6 ' + frac('h', '2&pi;') + ', which of the following orbitals is represented by the plot?</p>',
+        options: { a: '4d', b: '6f', c: '5p', d: '5d' },
+        exp: 'Orbital angular momentum = √(l(l+1)) (h/2π) = √6 (h/2π) ⇒ l = 2 (d-orbital). Radial nodes = n − l − 1 = 2 ⇒ n − 2 − 1 = 2 ⇒ n = 5 ⇒ 5d.'
+      },
+      {
+        id: 32, type: 'mcq', answer: 'a',
+        text: '<p><strong>Assertion (A):</strong> The ground state electronic configuration of chromium (Z = 24) is [Ar] 3d<sup>5</sup> 4s<sup>1</sup> rather than [Ar] 3d<sup>4</sup> 4s<sup>2</sup>.</p>' +
+              '<p><strong>Reason (R):</strong> Symmetrical distribution of electrons and higher exchange energy in half-filled d-orbitals provide extra stability to the system.</p>' +
+              '<p>In the light of the above statements, choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'Both (A) and (R) are true and (R) is the correct explanation of (A)',
+          b: '(A) is false but (R) is true',
+          c: '(A) is true but (R) is false',
+          d: 'Both (A) and (R) are true but (R) is NOT the correct explanation of (A)'
+        },
+        exp: 'Half-filled 3d⁵ configuration gains extra stability due to symmetrical electron distribution and maximum exchange energy.'
+      },
+      {
+        id: 33, type: 'mcq', answer: 'd',
+        text: '<p>Consider the following statements regarding the de Broglie wavelengths of an electron (e<sup>&minus;</sup>), a proton (p), and an &alpha;-particle (&alpha;):</p>' +
+              '<ul class="stmt-list">' +
+              '<li><strong>(I)</strong> For an electron and a proton moving with the same kinetic energy, the de Broglie wavelength of the electron is shorter than that of the proton.</li>' +
+              '<li><strong>(II)</strong> When a proton and an &alpha;-particle are accelerated from rest through the same potential difference, the ratio of their de Broglie wavelengths ' + frac('&lambda;<sub>p</sub>', '&lambda;<sub>&alpha;</sub>') + ' is 2&radic;2.</li>' +
+              '<li><strong>(III)</strong> For a proton and an &alpha;-particle having the same de Broglie wavelength, the ratio of their kinetic energies ' + frac('K<sub>p</sub>', 'K<sub>&alpha;</sub>') + ' is 4.</li>' +
+              '<li><strong>(IV)</strong> If an electron and a proton are accelerated from rest through the same potential difference, the de Broglie wavelength of the electron is shorter than that of the proton.</li>' +
+              '</ul>' +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: '(I), (II) and (III) only',
+          b: '(II), (III) and (IV) only',
+          c: '(I) and (IV) only',
+          d: '(II) and (III) only'
+        },
+        exp: 'λ = h / √(2mqV). (II) λ_p/λ_α = √((4×2)/(1×1)) = 2√2 (True). (III) K = h²/(2mλ²) ⇒ K_p/K_α = m_α/m_p = 4 (True). (I) & (IV) are false because lighter electron has a longer wavelength.'
+      },
+      {
+        id: 34, type: 'mcq', answer: 'd',
+        text: '<p>Match the physical quantities of a Bohr orbit for a hydrogen-like species in List I with their correct proportional dependencies on the principal quantum number (n) and atomic number (Z) in List II:</p>' +
+              matchTable(['List I (Physical Quantity)', 'List II (Proportionality)'], [
+                ['A', 'Velocity of electron (v<sub>n</sub>)', 'I', '&prop; n<sup>2</sup> Z<sup>&minus;1</sup>'],
+                ['B', 'Radius of orbit (r<sub>n</sub>)', 'II', '&prop; n<sup>&minus;3</sup> Z<sup>2</sup>'],
+                ['C', 'Time period of revolution (T<sub>n</sub>)', 'III', '&prop; n<sup>3</sup> Z<sup>&minus;2</sup>'],
+                ['D', 'Frequency of revolution (f<sub>n</sub>)', 'IV', '&prop; n<sup>&minus;1</sup> Z']
+              ]) +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'A-I, B-IV, C-III, D-II',
+          b: 'A-IV, B-I, C-II, D-III',
+          c: 'A-I, B-IV, C-II, D-III',
+          d: 'A-IV, B-I, C-III, D-II'
+        },
+        exp: 'v_n ∝ Z/n (IV), r_n ∝ n²/Z (I), T_n = 2πr_n/v_n ∝ n³/Z² (III), f_n = 1/T_n ∝ Z²/n³ (II).'
+      },
+      {
+        id: 35, type: 'numerical', answer: '4',
+        text: '<p>In a laboratory experiment, a sample of hydrogen atoms is excited to the fifth excited state (n = 6). As these atoms de-excite back to the ground state, they emit a spectrum of electromagnetic radiation. The total number of distinct emission spectral lines that lie specifically in the visible region of the spectrum is _______.</p>',
+        exp: 'Visible region for H-atom corresponds to Balmer series (transitions ending at n = 2): 6&rarr;2, 5&rarr;2, 4&rarr;2, 3&rarr;2 = 4 lines.'
+      },
+      {
+        id: 36, type: 'mcq', answer: 'c',
+        text: '<p>A monochromatic light of wavelength 330 nm is incident on a clean metal surface. The de Broglie wavelength of the fastest emitted photoelectron is found to be 1.1 nm. The work function of the metal is:<br><small>(Use: h = 6.6 &times; 10<sup>&minus;34</sup> J s, c = 3.0 &times; 10<sup>8</sup> m s<sup>&minus;1</sup>, mass of electron m<sub>e</sub> = 9.0 &times; 10<sup>&minus;31</sup> kg, and 1 eV = 1.6 &times; 10<sup>&minus;19</sup> J)</small></p>',
+        options: { a: '5.00 eV', b: '1.25 eV', c: '2.50 eV', d: '3.75 eV' },
+        exp: 'E_photon = hc / (λe) = (6.6×10⁻³⁴ × 3×10⁸) / (330×10⁻⁹ × 1.6×10⁻¹⁹) = 3.75 eV. KE_max = h² / (2mλ_e² e) = (6.6×10⁻³⁴)² / (2 × 9×10⁻³¹ × (1.1×10⁻⁹)² × 1.6×10⁻¹⁹) = 1.25 eV. Φ = 3.75 − 1.25 = 2.50 eV.'
+      },
+      {
+        id: 37, type: 'mcq', answer: 'c',
+        text: '<p>Match the orbitals given in List I with their corresponding node descriptions given in List II:</p>' +
+              matchTable(['List I (Orbital)', 'List II (Node Description)'], [
+                ['A', '2s orbital', 'I', 'Angular nodes = 3, Radial nodes = 1'],
+                ['B', '3p orbital', 'II', 'Total nodes = 3, Radial nodes = 1'],
+                ['C', '4d orbital', 'III', 'Total nodes = 1, Angular nodes = 0'],
+                ['D', '5f orbital', 'IV', 'Radial nodes = 1, Angular nodes = 1']
+              ]) +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'A-IV, B-III, C-I, D-II',
+          b: 'A-III, B-II, C-IV, D-I',
+          c: 'A-III, B-IV, C-II, D-I',
+          d: 'A-I, B-IV, C-II, D-III'
+        },
+        exp: '2s: Total=1, Angular=0 (III). 3p: Radial=1, Angular=1 (IV). 4d: Total=3, Radial=1 (II). 5f: Angular=3, Radial=1 (I).'
+      },
+      {
+        id: 38, type: 'numerical', answer: '8',
+        text: '<p>The ionization energy of a hydrogen atom in its ground state is 13.6 eV. The excitation energy (in eV) required to excite a He<sup>+</sup> ion from its first excited state to its second excited state, rounded to the nearest integer, is _______.</p>',
+        exp: 'For He⁺ (Z = 2), first excited state is n₁ = 2 and second excited state is n₂ = 3. ΔE = 13.6 × 2² × (1/2² − 1/3²) = 54.4 × (5/36) = 7.55 eV ≈ 8 eV.'
+      },
+      {
+        id: 39, type: 'mcq', answer: 'a',
+        text: '<p>Consider three atomic orbitals P, Q, and R for a multi-electron atom:</p>' +
+              '<ul class="stmt-list">' +
+              '<li><strong>(I)</strong> Orbital P has 3 total nodes and 2 angular nodes.</li>' +
+              '<li><strong>(II)</strong> Orbital Q has 2 radial nodes and 1 angular node.</li>' +
+              '<li><strong>(III)</strong> Orbital R has 4 total nodes and 4 radial nodes.</li>' +
+              '</ul>' +
+              '<p>Identify the correct statement regarding these orbitals:</p>',
+        options: {
+          a: 'The subshell corresponding to orbital P has 5 allowed values of the magnetic quantum number (m<sub>l</sub>) and orbital R has a non-zero probability density at the nucleus.',
+          b: 'The radial probability distribution curve (4&pi;r<sup>2</sup>R<sup>2</sup> vs r) for orbital Q exhibits 2 maxima, while for orbital P it exhibits 3 maxima.',
+          c: 'The energy order of these orbitals in a multi-electron atom is R &lt; Q &lt; P.',
+          d: 'For a hydrogen atom, the energy of these orbitals follows the order Q &lt; P &lt; R.'
+        },
+        exp: 'P: n−1=3, l=2 ⇒ 4d (5 m_l values). Q: l=1, n−2=2 ⇒ 4p. R: n−1=4, l=0 ⇒ 5s (s-orbitals have non-zero probability density at nucleus). Hence (a) is correct.'
+      },
+      {
+        id: 40, type: 'mcq', answer: 'a',
+        text: '<p>Match the electronic configurations and orbital representations in List I with the corresponding rule violated or status in List II:</p>' +
+              matchTable(['List I (Configuration / Representation)', 'List II (Rule Violated / Status)'], [
+                ['A', 'Carbon (Z = 6): 1s<sup>2</sup> 2s<sup>2</sup> 2p<sub>x</sub><sup>2</sup> 2p<sub>y</sub><sup>0</sup> 2p<sub>z</sub><sup>0</sup> (with paired electrons in 2p<sub>x</sub>)', 'I', 'Violation of Aufbau Principle'],
+                ['B', 'Helium (Z = 2): 1s<sup>2</sup> represented as [&uarr;&uarr;] in the 1s orbital', 'II', 'Violation of Hund\'s Rule of Maximum Multiplicity'],
+                ['C', 'Lithium (Z = 3): Ground state represented as 1s<sup>2</sup> 2s<sup>0</sup> 2p<sup>1</sup>', 'III', 'Violation of Pauli Exclusion Principle'],
+                ['D', 'Nitrogen (Z = 7): 1s<sup>2</sup> 2s<sup>2</sup> 2p<sub>x</sub><sup>1</sup> 2p<sub>y</sub><sup>1</sup> 2p<sub>z</sub><sup>1</sup> (with parallel spins in 2p)', 'IV', 'No violation (Correct ground state configuration)']
+              ]) +
+              '<p>Choose the correct answer from the options given below:</p>',
+        options: {
+          a: 'A-II, B-III, C-I, D-IV',
+          b: 'A-II, B-I, C-III, D-IV',
+          c: 'A-I, B-III, C-II, D-IV',
+          d: 'A-III, B-II, C-I, D-IV'
+        },
+        exp: 'A violates Hund\'s Rule (II), B has parallel spins in same orbital violating Pauli Exclusion (III), C fills 2p before 2s violating Aufbau (I), D is valid (IV).'
+      },
+      {
+        id: 41, type: 'mcq', answer: 'a',
+        text: '<p>Consider a hypothetical hydrogen atom where the electrostatic force of attraction between the proton (mass m<sub>p</sub>) and the electron (mass m<sub>e</sub>) is completely replaced by their mutual gravitational force of attraction. Assuming Bohr\'s quantization condition for angular momentum still holds, the radius of the first Bohr orbit (n = 1) of this hypothetical atom is given by:</p>',
+        options: {
+          a: frac('h<sup>2</sup>', '4&pi;<sup>2</sup> G m<sub>p</sub> m<sub>e</sub><sup>2</sup>'),
+          b: frac('h<sup>2</sup>', '4&pi;<sup>2</sup> G m<sub>p</sub><sup>2</sup> m<sub>e</sub>'),
+          c: frac('h<sup>2</sup>', '2&pi;<sup>2</sup> G m<sub>p</sub> m<sub>e</sub><sup>2</sup>'),
+          d: frac('h<sup>2</sup>', '4&pi;<sup>2</sup> G<sup>2</sup> m<sub>p</sub> m<sub>e</sub>')
+        },
+        exp: 'm_e v² / r = G m_p m_e / r² and m_e v r = h / (2π). Eliminating v gives r₁ = h² / (4π² G m_p m_e²).'
+      },
+      {
+        id: 42, type: 'mcq', answer: 'd',
+        text: '<p>Identify the pair of species that is both isoelectronic (having the same number of total electrons) and isotone (having the same number of total neutrons):</p>',
+        options: {
+          a: '<sup>12</sup><sub>6</sub>C<sup>16</sup><sub>8</sub>O<sub>3</sub><sup>2&minus;</sup> and <sup>14</sup><sub>7</sub>N<sup>16</sup><sub>8</sub>O<sub>3</sub><sup>&minus;</sup>',
+          b: '<sup>13</sup><sub>6</sub>C<sup>16</sup><sub>8</sub>O<sup>+</sup> and <sup>14</sup><sub>7</sub>N<sup>15</sup><sub>7</sub>N',
+          c: '<sup>18</sup><sub>8</sub>O<sup>1</sup><sub>1</sub>H<sup>&minus;</sup> and <sup>19</sup><sub>9</sub>F',
+          d: '<sup>13</sup><sub>6</sub>C<sup>16</sup><sub>8</sub>O and <sup>14</sup><sub>7</sub>N<sup>15</sup><sub>7</sub>N'
+        },
+        exp: 'For ¹³C¹⁶O: electrons = 6 + 8 = 14, neutrons = 7 + 8 = 15. For ¹⁴N¹⁵N: electrons = 7 + 7 = 14, neutrons = 7 + 8 = 15.'
+      },
+      {
+        id: 43, type: 'mcq', answer: 'c',
+        text: '<p>A monochromatic light source of power 150 W emits light of wavelength 660 nm. If the efficiency of the source in converting electrical energy into light energy is 8%, the number of photons emitted by the source per second is:<br><small>(Take h = 6.6 &times; 10<sup>&minus;34</sup> J s and c = 3 &times; 10<sup>8</sup> m s<sup>&minus;1</sup>)</small></p>',
+        options: {
+          a: '4 &times; 10<sup>20</sup>',
+          b: '5 &times; 10<sup>19</sup>',
+          c: '4 &times; 10<sup>19</sup>',
+          d: '5 &times; 10<sup>20</sup>'
+        },
+        exp: 'Effective light power = 150 × 0.08 = 12 W. Energy per photon = hc/λ = (6.6×10⁻³⁴ × 3×10⁸)/(660×10⁻⁹) = 3 × 10⁻¹⁹ J. Photons/sec = 12 / (3 × 10⁻¹⁹) = 4 × 10¹⁹.'
+      },
+      {
+        id: 44, type: 'mcq', answer: 'b',
+        text: '<p>An electron is confined to a one-dimensional region of length L, where L is exactly equal to the Bohr radius (a<sub>0</sub>) of a hydrogen atom. Assuming the uncertainty in its position is &Delta;x = a<sub>0</sub> and its minimum momentum is equal to the uncertainty in momentum (&Delta;p), estimate the minimum kinetic energy of the electron using Heisenberg\'s uncertainty principle (&Delta;x &middot; &Delta;p = ' + frac('h', '4&pi;') + ').<br><small>(Given: The kinetic energy of an electron in the first Bohr orbit of a hydrogen atom is 13.6 eV)</small></p>',
+        options: { a: '13.6 eV', b: '3.4 eV', c: '6.8 eV', d: '27.2 eV' },
+        exp: 'In Bohr\'s 1st orbit, p₀ = h / (2π a₀) gives KE₀ = 13.6 eV. Here p_min = Δp = h / (4π a₀) = p₀ / 2. Since KE ∝ p², KE_min = 13.6 / 4 = 3.4 eV.'
+      },
+      {
+        id: 45, type: 'mcq', answer: 'd',
+        text: '<p>An element X belongs to the 3d transition series and possesses the maximum number of unpaired electrons in its ground state neutral atom. The spin-only magnetic moment (in BM) and the number of unpaired electrons present in the X<sup>3+</sup> ion in its gaseous ground state, respectively, are:</p>',
+        options: {
+          a: '4.90 BM and 4',
+          b: '2.83 BM and 2',
+          c: '5.92 BM and 5',
+          d: '3.87 BM and 3'
+        },
+        exp: 'Element X with maximum unpaired electrons in 3d series is Cr ([Ar] 3d⁵ 4s¹, 6 unpaired e⁻). Cr³⁺ is [Ar] 3d³ (3 unpaired e⁻). μ = √(3×5) = √15 = 3.87 BM.'
+      },
+      {
+        id: 46, type: 'mcq', answer: 'a',
+        text: '<p>Two monochromatic light beams of frequencies &nu;<sub>1</sub> and &nu;<sub>2</sub> (where &nu;<sub>2</sub> &gt; &nu;<sub>1</sub> &gt; &nu;<sub>0</sub>) are incident on a clean metal surface of threshold frequency &nu;<sub>0</sub>. If the maximum velocities of the emitted photoelectrons in the two cases are in the ratio 1 : k (where k &gt; 1), then the threshold frequency &nu;<sub>0</sub> of the metal is:</p>',
+        options: {
+          a: '&nu;<sub>0</sub> = ' + frac('k<sup>2</sup>&nu;<sub>1</sub> &minus; &nu;<sub>2</sub>', 'k<sup>2</sup> &minus; 1'),
+          b: '&nu;<sub>0</sub> = ' + frac('k<sup>2</sup>&nu;<sub>1</sub> + &nu;<sub>2</sub>', 'k<sup>2</sup> + 1'),
+          c: '&nu;<sub>0</sub> = ' + frac('k<sup>2</sup>&nu;<sub>2</sub> &minus; &nu;<sub>1</sub>', 'k<sup>2</sup> &minus; 1'),
+          d: '&nu;<sub>0</sub> = ' + frac('k&nu;<sub>1</sub> &minus; &nu;<sub>2</sub>', 'k &minus; 1')
+        },
+        exp: 'v₁/v₂ = 1/k ⇒ KE₂ / KE₁ = k² ⇒ (ν₂ − ν₀) / (ν₁ − ν₀) = k² ⇒ ν₀ = (k²ν₁ − ν₂) / (k² − 1).'
+      },
+      {
+        id: 47, type: 'mcq', answer: 'd',
+        text: '<p>Assuming both behave as ideal gas particles, the temperature at which the de Broglie wavelength of a helium atom becomes equal to the de Broglie wavelength of a thermal neutron at 300 K is:<br><small>(Take mass of helium atom = 4 u and mass of neutron = 1 u)</small></p>',
+        options: { a: '600 K', b: '150 K', c: '1200 K', d: '75 K' },
+        exp: 'λ = h / √(3mkT). Equal λ ⇒ m_He T_He = m_n T_n ⇒ 4 × T_He = 1 × 300 ⇒ T_He = 75 K.'
+      },
+      {
+        id: 48, type: 'mcq', answer: 'd',
+        text: '<p>The ratio of the wavelength of the first line of the Lyman series of Be<sup>3+</sup> to the wavelength of the second line of the Balmer series of Li<sup>2+</sup> is:</p>',
+        options: { a: '27 : 128', b: '5 : 48', c: '3 : 16', d: '9 : 64' },
+        exp: '1/λ₁ = R(16)(1 − 1/4) = 12R. 1/λ₂ = R(9)(1/4 − 1/16) = 27R/16. Ratio λ₁ / λ₂ = (27R/16) / (12R) = 27 / 192 = 9 : 64.'
+      },
+      {
+        id: 49, type: 'mcq', answer: 'b',
+        text: '<p>In a hypothetical universe, the rules governing quantum numbers are modified such that for a given principal quantum number n, the azimuthal quantum number l can take any integer value from 0 to n (inclusive). The magnetic quantum number m<sub>l</sub> and spin quantum number m<sub>s</sub> still follow the standard rules (where m<sub>l</sub> ranges from &minus;l to +l, and each orbital can hold a maximum of two electrons with opposite spins). The maximum number of electrons that can be accommodated in the third shell (n = 3) in this universe is:</p>',
+        options: { a: '18', b: '32', c: '50', d: '24' },
+        exp: 'For n = 3, l = 0, 1, 2, 3. Total orbitals = 1 + 3 + 5 + 7 = 16. Max electrons = 2 × 16 = 32.'
+      },
+      {
+        id: 50, type: 'mcq', answer: 'c',
+        text: '<p>In a discharge tube experiment, the specific charge (e/m ratio) of the particles constituting cathode rays and anode rays is investigated using different gases. Which of the following statements is correct?</p>',
+        options: {
+          a: 'The e/m ratio of both cathode rays and anode rays is independent of the nature of the gas taken in the discharge tube.',
+          b: 'The e/m ratio of both cathode rays and anode rays depends on the nature of the gas taken, but is always higher for cathode rays.',
+          c: 'The e/m ratio of cathode rays is independent of the gas taken, whereas that of anode rays depends on the nature of the gas and is maximum when hydrogen gas is used.',
+          d: 'The e/m ratio of cathode rays depends on the nature of the gas, whereas that of anode rays is independent of the gas taken.'
+        },
+        exp: 'Cathode rays consist of universal electrons (constant e/m). Anode rays are positive gaseous ions whose mass depends on the gas; H⁺ has the smallest mass and hence maximum e/m.'
+      }
+    ];
+
+    /* ==================== STATE & ENGINE ==================== */
+    var TOTAL_SECONDS = 7200; // 2 hours
+    var timeLeft = TOTAL_SECONDS;
+    var timerHandle = null;
+    var currentIdx = 0;
+    var submitted = false;
+    var evaluated = [];
+
+    var userResponses = [];
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      userResponses.push({ answer: null, status: 'not-visited' });
+    }
+
+    function pad2(n) {
+      return n < 10 ? '0' + n : '' + n;
+    }
+
+    function formatClock(sec) {
+      var h = Math.floor(sec / 3600);
+      var m = Math.floor((sec % 3600) / 60);
+      var s = sec % 60;
+      return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+    }
+
+    function startTest() {
+      document.getElementById('start-screen').classList.add('hidden');
+      document.getElementById('exam-screen').classList.remove('hidden');
+
+      userResponses[0].status = 'not-answered';
+      buildPaletteGrid();
+      renderQuestion(0);
+      runTimer();
+    }
+
+    function runTimer() {
+      var display = document.getElementById('timer-display');
+      var box = document.getElementById('timer-box');
+      display.textContent = formatClock(timeLeft);
+
+      if (timerHandle) clearInterval(timerHandle);
+      timerHandle = setInterval(function () {
+        if (submitted) {
+          clearInterval(timerHandle);
+          return;
+        }
+        timeLeft--;
+        if (timeLeft < 0) timeLeft = 0;
+        display.textContent = formatClock(timeLeft);
+
+        if (timeLeft <= 300) {
+          box.classList.add('urgent');
+        }
+        if (timeLeft === 0) {
+          clearInterval(timerHandle);
+          submitTest(true);
+        }
+      }, 1000);
+    }
+
+    function buildPaletteGrid() {
+      var grid = document.getElementById('palette-grid');
+      grid.innerHTML = '';
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        (function (index) {
+          var btn = document.createElement('button');
+          btn.type = 'button';
+          btn.id = 'pal-' + index;
+          btn.textContent = QUESTIONS[index].id;
+          btn.onclick = function () {
+            jumpTo(index);
+          };
+          grid.appendChild(btn);
+        })(i);
+      }
+      refreshPalette();
+    }
+
+    function refreshPalette() {
+      var counts = {
+        'answered': 0,
+        'not-answered': 0,
+        'not-visited': 0,
+        'marked': 0,
+        'answered-marked': 0
+      };
+
+      for (var i = 0; i < userResponses.length; i++) {
+        var st = userResponses[i].status;
+        counts[st]++;
+        var btn = document.getElementById('pal-' + i);
+        if (btn) {
+          btn.className = 'p-badge pal-btn status-' + st + (i === currentIdx ? ' current-q' : '');
+        }
+      }
+
+      document.getElementById('cnt-answered').textContent = counts['answered'];
+      document.getElementById('cnt-not-answered').textContent = counts['not-answered'];
+      document.getElementById('cnt-not-visited').textContent = counts['not-visited'];
+      document.getElementById('cnt-marked').textContent = counts['marked'];
+      document.getElementById('cnt-ans-marked').textContent = counts['answered-marked'];
+    }
+
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      var q = QUESTIONS[idx];
+      var resp = userResponses[idx];
+
+      if (resp.status === 'not-visited') {
+        resp.status = 'not-answered';
+      }
+
+      document.getElementById('q-num-label').textContent = 'Question ' + q.id + ' of ' + QUESTIONS.length;
+      var typeEl = document.getElementById('q-type-label');
+      var negEl = document.getElementById('q-neg-label');
+
+      if (q.type === 'mcq') {
+        typeEl.textContent = 'Single Choice MCQ';
+        typeEl.className = 'q-type-tag';
+        negEl.textContent = '-1 Mark';
+      } else {
+        typeEl.textContent = 'Numerical Value';
+        typeEl.className = 'q-type-tag num-tag';
+        negEl.textContent = '0 Mark (No Negative)';
+      }
+
+      document.getElementById('btn-prev').disabled = (idx === 0);
+      document.getElementById('btn-save-next').innerHTML =
+        (idx === QUESTIONS.length - 1) ? 'Save Answer' : 'Save &amp; Next &rarr;';
+
+      document.getElementById('q-prompt').innerHTML = q.text;
+      var container = document.getElementById('q-answer-container');
+
+      if (q.type === 'mcq') {
+        var keys = ['a', 'b', 'c', 'd'];
+        var html = '<div class="options-list">';
+        for (var k = 0; k < keys.length; k++) {
+          var key = keys[k];
+          var isSel = (resp.answer === key);
+          html += '<button type="button" class="option-card' + (isSel ? ' selected' : '') + '" onclick="chooseOption(\'' + key + '\')">' +
+            '<span class="option-letter">' + key + '</span>' +
+            '<span class="option-text">' + q.options[key] + '</span>' +
+            '</button>';
+        }
+        html += '</div>';
+        container.innerHTML = html;
+      } else {
+        var val = resp.answer !== null ? resp.answer : '';
+        var padKeys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '.', '0', '⌫'];
+        var padHtml = '';
+        for (var p = 0; p < padKeys.length; p++) {
+          padHtml += '<button type="button" class="key-btn" onclick="pressPad(\'' + padKeys[p] + '\')">' + padKeys[p] + '</button>';
+        }
+        container.innerHTML =
+          '<div class="numerical-box">' +
+          '<label for="num-field">Enter Numerical / Integer Answer</label>' +
+          '<input id="num-field" type="text" class="num-input" value="' + val + '" placeholder="Type answer..." oninput="onNumType(this.value)" />' +
+          '<div class="keypad-grid">' + padHtml + '</div>' +
+          '</div>';
+      }
+
+      document.getElementById('question-scroll').scrollTop = 0;
+      refreshPalette();
+    }
+
+    function chooseOption(key) {
+      userResponses[currentIdx].answer = key;
+      renderQuestion(currentIdx);
+    }
+
+    function onNumType(raw) {
+      var clean = raw.replace(/[^0-9.-]/g, '');
+      userResponses[currentIdx].answer = clean.trim() === '' ? null : clean.trim();
+    }
+
+    function pressPad(ch) {
+      var inp = document.getElementById('num-field');
+      if (!inp) return;
+      var v = inp.value;
+      if (ch === '⌫') {
+        v = v.slice(0, -1);
+      } else if (ch === '.') {
+        if (v.indexOf('.') === -1) v += '.';
+      } else {
+        v += ch;
+      }
+      inp.value = v;
+      onNumType(v);
+    }
+
+    function syncCurrentBeforeMove() {
+      var r = userResponses[currentIdx];
+      var hasVal = r.answer !== null && r.answer !== '';
+      if (hasVal && r.status === 'not-answered') {
+        r.status = 'answered';
+      }
+    }
+
+    function saveAndNext() {
+      var r = userResponses[currentIdx];
+      var hasVal = r.answer !== null && r.answer !== '';
+      r.status = hasVal ? 'answered' : 'not-answered';
+
+      if (currentIdx < QUESTIONS.length - 1) {
+        renderQuestion(currentIdx + 1);
+      } else {
+        refreshPalette();
+      }
+    }
+
+    function markReviewAndNext() {
+      var r = userResponses[currentIdx];
+      var hasVal = r.answer !== null && r.answer !== '';
+      r.status = hasVal ? 'answered-marked' : 'marked';
+
+      if (currentIdx < QUESTIONS.length - 1) {
+        renderQuestion(currentIdx + 1);
+      } else {
+        refreshPalette();
+      }
+    }
+
+    function clearResponse() {
+      userResponses[currentIdx].answer = null;
+      userResponses[currentIdx].status = 'not-answered';
+      renderQuestion(currentIdx);
+    }
+
+    function prevQuestion() {
+      if (currentIdx > 0) {
+        syncCurrentBeforeMove();
+        renderQuestion(currentIdx - 1);
+      }
+    }
+
+    function jumpTo(idx) {
+      syncCurrentBeforeMove();
+      renderQuestion(idx);
+      var sb = document.getElementById('palette-sidebar');
+      if (sb.classList.contains('open')) {
+        sb.classList.remove('open');
+      }
+    }
+
+    function togglePaletteDrawer() {
+      document.getElementById('palette-sidebar').classList.toggle('open');
+    }
+
+    function openSubmitModal() {
+      syncCurrentBeforeMove();
+      refreshPalette();
+
+      var ans = 0, notAns = 0, marked = 0;
+      for (var i = 0; i < userResponses.length; i++) {
+        var s = userResponses[i].status;
+        if (s === 'answered' || s === 'answered-marked') ans++;
+        else notAns++;
+        if (s === 'marked' || s === 'answered-marked') marked++;
+      }
+
+      document.getElementById('modal-stats').innerHTML =
+        '<div class="modal-stat"><span>Answered</span><strong style="color:#16a34a;">' + ans + ' / 50</strong></div>' +
+        '<div class="modal-stat"><span>Unanswered</span><strong style="color:#dc2626;">' + notAns + ' / 50</strong></div>' +
+        '<div class="modal-stat"><span>Marked for Review</span><strong style="color:#7c3aed;">' + marked + '</strong></div>' +
+        '<div class="modal-stat"><span>Time Left</span><strong>' + formatClock(timeLeft) + '</strong></div>';
+
+      document.getElementById('submit-modal').classList.remove('hidden');
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submit-modal').classList.add('hidden');
+    }
+
+    function checkMatch(q, userVal) {
+      if (userVal === null || String(userVal).trim() === '') return false;
+      if (q.type === 'mcq') {
+        return String(userVal).trim().toLowerCase() === q.answer;
+      }
+      var uNum = parseFloat(String(userVal).trim());
+      var aNum = parseFloat(q.answer);
+      return !isNaN(uNum) && Math.abs(uNum - aNum) < 0.001;
+    }
+
+    function submitTest(autoSubmitted) {
+      if (submitted) return;
+      submitted = true;
+      if (timerHandle) clearInterval(timerHandle);
+      closeSubmitModal();
+
+      var score = 0, correct = 0, wrong = 0, unattempted = 0;
+      evaluated = [];
+
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        var q = QUESTIONS[i];
+        var uAns = userResponses[i].answer;
+        var hasAns = uAns !== null && String(uAns).trim() !== '';
+        var status = 'unattempted';
+        var marks = 0;
+
+        if (!hasAns) {
+          unattempted++;
+        } else if (checkMatch(q, uAns)) {
+          correct++;
+          status = 'correct';
+          marks = 4;
+          score += 4;
+        } else {
+          wrong++;
+          status = 'incorrect';
+          marks = (q.type === 'mcq') ? -1 : 0;
+          score += marks;
+        }
+
+        evaluated.push({ q: q, uAns: uAns, status: status, marks: marks });
+      }
+
+      var attempted = correct + wrong;
+      var acc = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : '0.0';
+      var spent = TOTAL_SECONDS - timeLeft;
+
+      if (autoSubmitted) {
+        var pill = document.getElementById('submit-status-pill');
+        pill.textContent = "Time's Up! Auto-Submitted";
+        pill.style.background = 'rgba(245, 158, 11, 0.25)';
+        pill.style.color = '#fde68a';
+      }
+
+      document.getElementById('res-score').textContent = score + ' / 200';
+      document.getElementById('res-correct').textContent = correct;
+      document.getElementById('res-wrong').textContent = wrong;
+      document.getElementById('res-unattempted').textContent = unattempted;
+      document.getElementById('res-accuracy').textContent = acc + '%';
+      document.getElementById('res-time').textContent = formatClock(spent);
+
+      document.getElementById('exam-screen').classList.add('hidden');
+      document.getElementById('result-screen').classList.remove('hidden');
+
+      renderReview('all');
+    }
+
+    function renderReview(filter) {
+      var btns = document.querySelectorAll('#filter-buttons .filter-btn');
+      for (var b = 0; b < btns.length; b++) {
+        if (btns[b].getAttribute('data-filter') === filter) {
+          btns[b].classList.add('active');
+        } else {
+          btns[b].classList.remove('active');
+        }
+      }
+
+      var html = '';
+      var shown = 0;
+
+      for (var i = 0; i < evaluated.length; i++) {
+        var item = evaluated[i];
+        if (filter !== 'all' && item.status !== filter) continue;
+        shown++;
+
+        var q = item.q;
+        var cardClass = item.status === 'correct' ? 'is-correct' : (item.status === 'incorrect' ? 'is-wrong' : '');
+        var badgeStyle = item.status === 'correct'
+          ? 'background:#dcfce7;color:#166534;'
+          : (item.status === 'incorrect' ? 'background:#fee2e2;color:#991b1b;' : 'background:#e2e8f0;color:#334155;');
+        var badgeText = item.status === 'correct'
+          ? 'Correct (+4)'
+          : (item.status === 'incorrect' ? 'Incorrect (' + item.marks + ')' : 'Unattempted (0)');
+
+        var ansBlock = '';
+        if (q.type === 'mcq') {
+          ansBlock = '<div class="rev-opts">';
+          var keys = ['a', 'b', 'c', 'd'];
+          for (var k = 0; k < keys.length; k++) {
+            var key = keys[k];
+            var isKey = (key === q.answer);
+            var isUserWrong = (key === item.uAns && !isKey);
+            var cls = isKey ? ' ans-key' : (isUserWrong ? ' user-wrong' : '');
+            var tag = isKey ? '<strong style="color:#15803d;white-space:nowrap;">&#10003; Key</strong>'
+              : (isUserWrong ? '<strong style="color:#dc2626;white-space:nowrap;">&#10007; Yours</strong>' : '');
+            ansBlock += '<div class="rev-opt' + cls + '"><span><strong>(' + key + ')</strong> ' + q.options[key] + '</span>' + tag + '</div>';
+          }
+          ansBlock += '</div>';
+        } else {
+          ansBlock = '<div style="margin-top:10px;padding:10px 14px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;font-size:0.9rem;">' +
+            'Your Answer: <strong>' + (item.uAns !== null ? item.uAns : 'Not Attempted') + '</strong> &nbsp;|&nbsp; ' +
+            'Official Answer Key: <strong style="color:#15803d;">' + q.answer + '</strong>' +
+            '</div>';
+        }
+
+        html += '<div class="review-item ' + cardClass + '">' +
+          '<div class="review-item-top">' +
+          '<strong style="font-size:1rem;color:#1e1b4b;">Question ' + q.id + '</strong>' +
+          '<span style="padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;' + badgeStyle + '">' + badgeText + '</span>' +
+          '</div>' +
+          '<div>' + q.text + '</div>' +
+          ansBlock +
+          '<div class="exp-box"><strong>Solution Note:</strong> ' + q.exp + '</div>' +
+          '</div>';
+      }
+
+      if (shown === 0) {
+        html = '<p style="text-align:center;color:#64748b;padding:24px;">No questions match this filter.</p>';
+      }
+      document.getElementById('review-list').innerHTML = html;
+    }
+
+    function resetAndRetake() {
+      if (timerHandle) clearInterval(timerHandle);
+      timeLeft = TOTAL_SECONDS;
+      currentIdx = 0;
+      submitted = false;
+      evaluated = [];
+      for (var i = 0; i < QUESTIONS.length; i++) {
+        userResponses[i] = { answer: null, status: 'not-visited' };
+      }
+      document.getElementById('timer-box').classList.remove('urgent');
+      document.getElementById('result-screen').classList.add('hidden');
+      document.getElementById('start-screen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
