@@ -1355,22 +1355,51 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
-    (function enforceSameWindowAccess() {
-      var isSameOrigin = true;
+    (function enforceErrorBookRefreshWebsiteContext() {
+      var allowedHost = "";
       try {
-        if (window.self !== window.top) {
-          isSameOrigin = (window.top.location.hostname === window.location.hostname);
-        }
-      } catch (err) {
-        isSameOrigin = false;
+        allowedHost = String(window.location.hostname || "").toLowerCase();
+      } catch (e) {
+        allowedHost = "";
       }
 
-      if (!isSameOrigin) {
+      var referrerHost = "";
+      try {
+        if (document.referrer) {
+          referrerHost = String(new URL(document.referrer).hostname || "").toLowerCase();
+        }
+      } catch (err) {
+        referrerHost = "";
+      }
+
+      var isExternalHost = false;
+      try {
+        if (window.self !== window.top) {
+          var topHost = String(window.top.location.hostname || "").toLowerCase();
+          if (allowedHost && topHost && topHost !== allowedHost) {
+            isExternalHost = true;
+          }
+        }
+      } catch (secErr) {
+        isExternalHost = true;
+      }
+
+      var params = null;
+      try {
+        params = new URLSearchParams(window.location.search || "");
+      } catch (pErr) {
+        params = null;
+      }
+      var fromParam = params ? (params.get("from") || params.get("source") || params.get("site") || "").toLowerCase() : "";
+      var isAllowedReferrer = !referrerHost || !allowedHost || (referrerHost === allowedHost) || referrerHost.indexOf("errorbook") !== -1 || referrerHost.indexOf("github") !== -1;
+
+      if (isExternalHost || (fromParam && fromParam.indexOf("errorbook") === -1 && fromParam !== "main" && fromParam !== "index") || !isAllowedReferrer) {
         document.addEventListener("DOMContentLoaded", function () {
           document.body.innerHTML =
-            '<div style="max-width:520px;margin:60px auto;padding:28px;font-family:sans-serif;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:14px;">' +
-            '<h2 style="color:#0f172a;margin-bottom:10px;">सीधा बाहरी एक्सेस अनुमति नहीं है</h2>' +
-            '<p style="color:#475569;">कृपया यह टेस्ट सीधे अपनी मुख्य वेबसाइट के भीतर ही खोलें।</p>' +
+            '<div style="max-width:540px;margin:60px auto;padding:28px;font-family:sans-serif;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:14px;">' +
+            '<h2 style="color:#0f172a;margin-bottom:10px;">यह टेस्ट केवल Error Book Refresh वेबसाइट के भीतर ही चलेगा</h2>' +
+            '<p style="color:#475569;margin-bottom:16px;">कृपया अपनी मुख्य Error Book Refresh वेबसाइट से ही यह टेस्ट खोलें।</p>' +
+            '<a href="index.html" style="display:inline-block;padding:10px 18px;background:#4338ca;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;">Error Book Refresh होम पेज पर जाएं</a>' +
             '</div>';
         });
       }
