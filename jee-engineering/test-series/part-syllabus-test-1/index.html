@@ -265,6 +265,44 @@
       transform: scale(0.98);
     }
 
+        .pin-box {
+      max-width: 340px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .pin-box label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+    .pin-input {
+      width: 100%;
+      padding: 9px 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      border: 1.5px solid #94a3b8;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0f172a;
+    }
+    .pin-input:focus {
+      outline: none;
+      border-color: #4338ca;
+    }
+    .pin-error {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #dc2626;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+
     /* ==================== PALETTE STATUS BADGES ==================== */
     .p-badge {
       display: inline-flex;
@@ -1063,7 +1101,11 @@
         </div>
 
         <div class="start-footer">
-          <span style="font-size:0.85rem;color:#64748b;">All 50 questions and official answer keys are pre-loaded offline.</span>
+          <div class="pin-box">
+            <label for="access-pin-input">Access PIN / Passcode Required</label>
+            <input type="password" id="access-pin-input" class="pin-input" placeholder="Enter PIN..." autocomplete="off" onkeydown="if(event.key==='Enter'){startTest();}" />
+            <div id="pin-error-msg" class="pin-error"></div>
+          </div>
           <button type="button" id="btn-start-test" class="btn-start" onclick="startTest()">
             Start Test Now &rarr;
           </button>
@@ -1222,6 +1264,27 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script>
+    (function enforceSameWindowAccess() {
+      var isSameOrigin = true;
+      try {
+        if (window.self !== window.top) {
+          isSameOrigin = (window.top.location.hostname === window.location.hostname);
+        }
+      } catch (err) {
+        isSameOrigin = false;
+      }
+
+      if (!isSameOrigin) {
+        document.addEventListener("DOMContentLoaded", function () {
+          document.body.innerHTML =
+            '<div style="max-width:520px;margin:60px auto;padding:28px;font-family:sans-serif;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:14px;">' +
+            '<h2 style="color:#0f172a;margin-bottom:10px;">सीधा बाहरी एक्सेस अनुमति नहीं है</h2>' +
+            '<p style="color:#475569;">कृपया यह टेस्ट सीधे अपनी मुख्य वेबसाइट के भीतर ही खोलें।</p>' +
+            '</div>';
+        });
+      }
+    })();
+
     function frac(num, den) {
       return '<span class="frac"><span>' + num + '</span><span>' + den + '</span></span>';
     }
@@ -1819,7 +1882,26 @@
       return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
     }
 
+    var REQUIRED_ACCESS_PIN = "Anku EBR CHE 01";
+
     function startTest() {
+      var pinInput = document.getElementById('access-pin-input');
+      var errEl = document.getElementById('pin-error-msg');
+      var enteredPin = pinInput ? pinInput.value.trim() : "";
+
+      if (enteredPin !== REQUIRED_ACCESS_PIN) {
+        if (errEl) {
+          errEl.textContent = "गलत Access PIN! कृपया सही पासकोड डालें।";
+        }
+        if (pinInput) {
+          pinInput.focus();
+        }
+        return;
+      }
+
+      if (errEl) {
+        errEl.textContent = "";
+      }
       document.getElementById('start-screen').classList.add('hidden');
       document.getElementById('exam-screen').classList.remove('hidden');
 
@@ -2209,6 +2291,10 @@
         userResponses[i] = { answer: null, status: 'not-visited' };
       }
       document.getElementById('timer-box').classList.remove('urgent');
+      var pinInput = document.getElementById('access-pin-input');
+      var errEl = document.getElementById('pin-error-msg');
+      if (pinInput) pinInput.value = "";
+      if (errEl) errEl.textContent = "";
       document.getElementById('result-screen').classList.add('hidden');
       document.getElementById('start-screen').classList.remove('hidden');
     }
