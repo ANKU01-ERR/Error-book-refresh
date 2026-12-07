@@ -1077,6 +1077,7 @@
       background: #fee2e2;
     }
     .exp-box {
+      line-height: 1.75;
       margin-top: 12px;
       padding: 10px 14px;
       background: #f8fafc;
@@ -1084,6 +1085,50 @@
       border-radius: 6px;
       font-size: 0.86rem;
       color: #334155;
+    }
+
+
+    .solution-mode-card {
+      background:#fff; border:1px solid #cbd5e1; border-radius:16px;
+      padding:22px 24px; box-shadow:0 8px 24px rgba(15,23,42,.06);
+    }
+    .solution-mode-head {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:12px; flex-wrap:wrap; margin-bottom:16px;
+    }
+    .solution-mode-nav {
+      display:flex; justify-content:space-between; align-items:center;
+      gap:10px; flex-wrap:wrap; margin-top:20px; padding-top:16px;
+      border-top:1px solid #e2e8f0;
+    }
+    .solution-mode-nav button {
+      padding:10px 16px; border:0; border-radius:8px; cursor:pointer;
+      font-weight:700; background:#4338ca; color:#fff;
+    }
+    .solution-mode-nav button:disabled { opacity:.4; cursor:not-allowed; }
+    .solution-question-text { margin:14px 0; line-height:1.7; }
+    .solution-answer-line {
+      margin-top:14px; padding:12px 14px; border-radius:9px;
+      background:#f1f5f9; border:1px solid #cbd5e1; line-height:1.7;
+    }
+
+    .solution-screen {
+      position:fixed; inset:0; z-index:90; display:flex; flex-direction:column;
+      height:100vh; width:100%; overflow:hidden; background:#f1f5f9;
+    }
+    .solution-screen.hidden { display:none !important; }
+    #solution-question-content { padding:24px; overflow-y:auto; }
+    #solution-question-content .review-item { max-width:1100px; margin:0 auto; }
+    #solution-question-content .solution-question-text { font-size:1rem; line-height:1.75; color:#0f172a; margin:18px 0; }
+    #solution-question-content .exp-box { margin-top:20px; padding:18px; line-height:1.75; white-space:normal; }
+    #solution-palette-sidebar .palette-grid { grid-template-columns:repeat(5,1fr); }
+    #solution-palette-grid .pal-btn { border:0; border-radius:7px; }
+    #solution-palette-grid .pal-btn.solution-correct { background:#16a34a; color:#fff; }
+    #solution-palette-grid .pal-btn.solution-wrong { background:#dc2626; color:#fff; }
+    #solution-palette-grid .pal-btn.solution-unattempted { background:#cbd5e1; color:#1e293b; }
+    #solution-palette-grid .pal-btn.current-q { outline:2px solid #2563eb; outline-offset:2px; }
+    @media (max-width:960px) {
+      #solution-palette-sidebar { top:56px; }
     }
 
     /* Responsive Breakpoints */
@@ -1134,12 +1179,9 @@
             <span id="google-auth-sub" class="google-status-sub">पहले Continue with Google पर टैप कर लॉगिन करें, तब Open / Start Test दब पाएगा।</span>
           </div>
           <div id="google-auth-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="btn-google-login" class="btn-google-signin" onclick="triggerGoogleLogin()">
+            <button type="button" id="btn-google-login" class="btn-google-signin" onclick="goToWebsiteLogin()">
               <span style="font-weight:800;color:#1d4ed8;">G</span>
-              <span>Continue with Google</span>
-            </button>
-            <button type="button" id="btn-google-logout" class="btn-google-signout hidden" onclick="signOutGoogleUser()">
-              Sign out
+              <span>वेबसाइट पर Login करें</span>
             </button>
           </div>
         </div>
@@ -1324,7 +1366,7 @@
             </span>
             <h1>Error Book Refresh Mock Test 1 | Chemistry</h1>
           </div>
-          <button type="button" class="btn-retake" onclick="resetAndRetake()">Retake Test</button>
+          <button type="button" class="btn-retake" onclick="openSolutionMode()">Solution</button>
         </div>
 
         <div class="metrics-grid">
@@ -1354,6 +1396,47 @@
           </div>
         </div>
       </div>
+
+      <section id="solution-mode" class="solution-screen hidden">
+        <header class="exam-header">
+          <div class="exam-title-group">
+            <div class="logo-chip">EBR</div>
+            <div class="exam-title-text">
+              <h2>Error Book Refresh</h2>
+              <span>Question-wise Solution Review • Mock Test 1 | Chemistry</span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn-palette-toggle" onclick="toggleSolutionPalette()">Questions (1–50)</button>
+            <button type="button" class="btn-submit-top" onclick="closeSolutionMode()">Back to Result</button>
+          </div>
+        </header>
+        <div class="exam-workspace">
+          <div class="question-pane">
+            <div class="question-topbar">
+              <div class="q-meta-left">
+                <span id="solution-counter" class="q-num-title">Question 1 of 50</span>
+                <span class="q-type-tag">Solution &amp; Explanation</span>
+              </div>
+              <div class="q-marks-right"><span class="mark-plus">Correct Answer</span></div>
+            </div>
+            <div id="solution-question-content" class="question-scroll"></div>
+            <div class="exam-footer">
+              <div class="btn-group"><button type="button" id="solution-prev" class="btn-action btn-prev" onclick="moveSolution(-1)">← Previous</button></div>
+              <div class="btn-group"><button type="button" id="solution-next" class="btn-action btn-save" onclick="moveSolution(1)">Next →</button></div>
+            </div>
+          </div>
+          <aside id="solution-palette-sidebar" class="palette-sidebar">
+            <div class="palette-counts">
+              <div class="count-item"><span class="p-badge status-answered" style="width:24px;height:24px;">✓</span> Correct</div>
+              <div class="count-item"><span class="p-badge status-not-answered" style="width:24px;height:24px;">✕</span> Incorrect</div>
+              <div class="count-item full-span"><span class="p-badge status-not-visited" style="width:24px;height:24px;">–</span> Unattempted</div>
+            </div>
+            <div class="palette-title"><span>All Questions (1–50)</span></div>
+            <div class="palette-scroll"><div id="solution-palette-grid" class="palette-grid"></div></div>
+          </aside>
+        </div>
+      </section>
 
       <div class="review-card">
         <div class="review-header">
@@ -1413,7 +1496,7 @@
             '<div style="max-width:540px;margin:60px auto;padding:28px;font-family:sans-serif;text-align:center;background:#fff;border:1px solid #cbd5e1;border-radius:14px;">' +
             '<h2 style="color:#0f172a;margin-bottom:10px;">यह टेस्ट केवल Error Book Refresh वेबसाइट के भीतर ही चलेगा</h2>' +
             '<p style="color:#475569;margin-bottom:16px;">यह टेस्ट सीरीज आपकी अपनी Error Book Refresh वेबसाइट के भीतर ही चलेगी।</p>' +
-            '<a href="./index.html" style="display:inline-block;padding:10px 18px;background:#4338ca;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;">Error Book Refresh होम पेज पर जाएं</a>' +
+            '<a href="../../../index.html" style="display:inline-block;padding:10px 18px;background:#4338ca;color:#fff;text-decoration:none;border-radius:8px;font-weight:700;">Error Book Refresh होम पेज पर जाएं</a>' +
             '</div>';
         });
       }
@@ -1449,7 +1532,7 @@
               '</div>' +
               '<p>If 1200 g of reactant A is reacted with an excess of reagents B, E, and G, calculate the mass of product H obtained.<br><small>(Given: Molar mass of A = 120 g mol<sup>&minus;1</sup>, Molar mass of H = 125 g mol<sup>&minus;1</sup>)</small></p>',
         options: { a: '600 g', b: '1250 g', c: '450 g', d: '800 g' },
-        exp: 'Moles of A = 1200 / 120 = 10 mol. Moles of C = 10 × (2/3) × 0.80 = 16/3 mol. Moles of F = (16/3) × (4/3) × 0.60 = 64/15 mol. Moles of H = (64/15) × (3/2) × 0.75 = 4.8 mol. Mass of H = 4.8 × 125 = 600 g.'
+        exp: '<b>Concept:</b> हर step में stoichiometric ratio × yield लगाकर आगे बढ़ें।<br><b>Step 1:</b> n(A) = 1200 / 120 = 10 mol<br><b>Step 2:</b> 3A → 2C, yield 80% ⇒ n(C) = 10 × (2/3) × 0.80 = 16/3 mol<br><b>Step 3:</b> 3C → 4F, yield 60% ⇒ n(F) = (16/3) × (4/3) × 0.60 = 64/15 mol<br><b>Step 4:</b> 2F → 3H, yield 75% ⇒ n(H) = (64/15) × (3/2) × 0.75 = 4.8 mol<br><b>Step 5:</b> Mass of H = 4.8 × 125 = 600 g<br><b style="color:#15803d">✔ Answer: (a) 600 g</b>'
       },
       {
         id: 2, type: 'mcq', answer: 'a',
@@ -1462,7 +1545,7 @@
           c: 'Both (A) and (R) are true but (R) is NOT the correct explanation of (A)',
           d: 'Both (A) and (R) are true and (R) is the correct explanation of (A)'
         },
-        exp: 'N₂O₃ and N₂O₅ have oxygen masses in a 3:5 ratio for a fixed 28 g of N, illustrating the Law of Multiple Proportions (A is true). Reason (R) defines the Law of Definite Proportions, so (R) is false.'
+        exp: '<b>Concept:</b> Multiple proportions: दो तत्व एक से अधिक यौगिक बनाएँ तो एक तत्व के fixed mass के साथ दूसरे तत्व के masses सरल पूर्ण-अंक अनुपात में होते हैं। Definite proportions: एक ही यौगिक में तत्वों का mass अनुपात हमेशा निश्चित रहता है।<br><b>(A):</b> N<sub>2</sub>O<sub>3</sub> में 28 g N के साथ O = 48 g, N<sub>2</sub>O<sub>5</sub> में O = 80 g ⇒ 48 : 80 = 3 : 5 (सरल अनुपात) ⇒ (A) सही।<br><b>(R):</b> यह कथन Law of Definite Proportions का है, Multiple Proportions का नहीं ⇒ (R) गलत।<br><b style="color:#15803d">✔ Answer: (a) (A) सही है लेकिन (R) गलत है</b>'
       },
       {
         id: 3, type: 'mcq', answer: 'c',
@@ -1480,7 +1563,7 @@
           c: '(I) and (III) only',
           d: '(II), (III) and (IV) only'
         },
-        exp: '(I) and (III) are correct. (II) is false because mass of 1 L solution = 1000 g, so mass of solvent = 1000 − mass of solute < 1000 g, making molality > molarity. (IV) is false because % w/w depends only on mass, which is temperature-independent.'
+        exp: '<b>(I)</b> Molality (mol/kg solvent) और mole fraction दोनों में केवल mass/mole का उपयोग होता है, volume का नहीं, इसलिए temperature से नहीं बदलते ⇒ <b>सही</b>।<br><b>(II)</b> Molarity = mol / L solution, molality = mol / kg solvent। 1 L (1000 g) solution में solute भी है, इसलिए solvent का mass 1000 g से कम होगा ⇒ molality &gt; molarity, दोनों बराबर नहीं ⇒ <b>गलत</b>।<br><b>(III)</b> Dilution में solvent बढ़ता है, इसलिए molarity और molality दोनों घटते हैं ⇒ <b>सही</b>।<br><b>(IV)</b> % w/w केवल mass पर निर्भर है और mass temperature से नहीं बदलता ⇒ <b>गलत</b>।<br><b style="color:#15803d">✔ Answer: (c) केवल (I) और (III)</b>'
       },
       {
         id: 4, type: 'mcq', answer: 'd',
@@ -1498,18 +1581,18 @@
           c: 'A-II, B-IV, C-III, D-I',
           d: 'A-III, B-IV, C-II, D-I'
         },
-        exp: 'A: m = 3 / (1.18 − 0.18) = 3.0 m (III). B: W_solvent = 1260 − 360 = 900 g (50 mol H₂O), X = 2/(2+50) = 1/26 (IV). C: m = 4 / (1.16 − 0.16) = 4.0 m (II). D: W_solvent = 1015 − 115 = 900 g (50 mol H₂O), X = 2.5/52.5 = 1/21 (I).'
+        exp: '<b>Method:</b> 1 L solution लें: solution का mass = 1000 × d, solute का mass = M × molar mass, solvent का mass = इन दोनों का अंतर।<br><b>A (Urea):</b> 1180 − (3 × 60 = 180) = 1000 g solvent ⇒ m = 3 / 1 = 3.0 mol/kg ⇒ <b>III</b><br><b>B (Glucose):</b> 1260 − (2 × 180 = 360) = 900 g = 50 mol H<sub>2</sub>O ⇒ X = 2 / (2 + 50) = 1/26 ⇒ <b>IV</b><br><b>C (NaOH):</b> 1160 − (4 × 40 = 160) = 1000 g ⇒ m = 4.0 mol/kg ⇒ <b>II</b><br><b>D (Ethanol):</b> 1015 − (2.5 × 46 = 115) = 900 g = 50 mol ⇒ X = 2.5 / 52.5 = 1/21 ⇒ <b>I</b><br><b style="color:#15803d">✔ Answer: (d) A-III, B-IV, C-II, D-I</b>'
       },
       {
-        id: 5, type: 'numerical', answer: '4',
+        id: 5, type: 'numerical', answer: '6',
         text: '<p>An organic compound contains 47.06% carbon, 5.88% hydrogen, and the remaining percentage is oxygen by mass. If the empirical formula of the compound is represented as C<sub>x</sub>H<sub>y</sub>O<sub>z</sub>, then the value of <strong>y</strong> is _______.</p>',
-        exp: 'Mole ratio C : H : O = (47.06/12) : (5.88/1) : (47.06/16) = 3.92 : 5.88 : 2.94 = 4 : 6 : 3 (or simplest integer ratio). Official key = 4.'
+        exp: '<b>Step 1:</b> O% = 100 − 47.06 − 5.88 = 47.06%<br><b>Step 2 (moles):</b> C = 47.06/12 = 3.92, H = 5.88/1 = 5.88, O = 47.06/16 = 2.94<br><b>Step 3 (सबसे छोटे 2.94 से भाग):</b> C = 1.33, H = 2.00, O = 1.00<br><b>Step 4 (×3 करके पूर्ण अंक):</b> C : H : O = 4 : 6 : 3<br><b>Empirical formula</b> = C<sub>4</sub>H<sub>6</sub>O<sub>3</sub> ⇒ x = 4, <b>y = 6</b>, z = 3<br><b style="color:#15803d">✔ Answer: 6</b>'
       },
       {
         id: 6, type: 'mcq', answer: 'a',
         text: '<p>A gaseous hydrocarbon is exploded with excess oxygen. After cooling the reaction mixture to room temperature, the volume contraction observed is found to be exactly half of the volume of oxygen consumed during the combustion. When the remaining gaseous mixture is passed through an aqueous KOH solution, the further contraction in volume is found to be 1.5 times the initial volume contraction observed on cooling. The molecular formula of the hydrocarbon is:</p>',
         options: { a: 'C<sub>3</sub>H<sub>4</sub>', b: 'C<sub>4</sub>H<sub>8</sub>', c: 'C<sub>3</sub>H<sub>6</sub>', d: 'C<sub>2</sub>H<sub>2</sub>' },
-        exp: 'For C_x H_y: V_O₂ = x + y/4; contraction on cooling ΔV₁ = 1 + y/4. Given ΔV₁ = 0.5(x + y/4) ⇒ x = 2 + y/4. KOH absorbs CO₂: x = 1.5(1 + y/4). Solving gives y = 4, x = 3 ⇒ C₃H₄.'
+        exp: '<b>Concept:</b> C<sub>x</sub>H<sub>y</sub> + (x + y/4) O<sub>2</sub> → x CO<sub>2</sub> + (y/2) H<sub>2</sub>O(l)। 1 volume hydrocarbon लें।<br><b>Contraction on cooling</b> (पानी liquid बन जाता है, excess O<sub>2</sub> cancel हो जाता है) = 1 + (x + y/4) − x = 1 + y/4<br><b>Contraction by KOH</b> (CO<sub>2</sub> का absorption) = x<br><b>Condition 1:</b> 1 + y/4 = ½ (x + y/4) …(i)<br><b>Condition 2:</b> x = 1.5 (1 + y/4) …(ii)<br><b>Solve:</b> (ii) से 1 + y/4 = 2x/3। (i) में रखने पर 2x/3 = x/2 + y/8 ⇒ y = 4x/3। फिर (ii): x = 1.5 + x/2 ⇒ x = 3, y = 4<br><b style="color:#15803d">✔ Answer: (a) C<sub>3</sub>H<sub>4</sub></b>'
       },
       {
         id: 7, type: 'mcq', answer: 'b',
@@ -1522,7 +1605,7 @@
           c: '(A) is true but (R) is false',
           d: '(A) is false but (R) is true'
         },
-        exp: 'N₂ = 56/28 = 2 mol; H₂ = 9/2 = 4.5 mol. Since 4.5/3 = 1.5 < 2/1, H₂ is the limiting reagent. Moles of NH₃ = (2/3) × 4.5 = 3 mol = 3 × 17 = 51 g.'
+        exp: '<b>Concept:</b> Limiting reagent वह है जो stoichiometry के अनुसार पहले खत्म हो जाए।<br><b>Moles:</b> N<sub>2</sub> = 56/28 = 2 mol, H<sub>2</sub> = 9/2 = 4.5 mol<br>N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub>: 2 mol N<sub>2</sub> के लिए 6 mol H<sub>2</sub> चाहिए, पर केवल 4.5 mol है ⇒ <b>H<sub>2</sub> limiting</b>।<br><b>NH<sub>3</sub> बना</b> = 4.5 × (2/3) = 3 mol = 3 × 17 = 51 g ⇒ (A) सही।<br>(R) भी सही है और यही (A) का सही कारण है।<br><b style="color:#15803d">✔ Answer: (b) (A) और (R) दोनों सही हैं और (R), (A) की सही व्याख्या है</b>'
       },
       {
         id: 8, type: 'mcq', answer: 'd',
@@ -1546,7 +1629,7 @@
           c: '(I), (II) and (III) only',
           d: '(I), (II) and (IV) only'
         },
-        exp: 'n(A) = 0.2 mol, n(B) = 0.2 mol, n(C) = 0.1 mol. (I) True (both 0.2 N_A). (II) Atoms in A = 0.6 N_A, in C = 0.3 N_A (True). (III) Electrons in B = 0.2×10 = 2.0 N_A, in C = 0.1×22 = 2.2 N_A (False). (IV) Protons in A = 0.2 × 10 × 6.02×10²³ = 1.204×10²⁴ (True).'
+        exp: '<b>Moles:</b> A (H<sub>2</sub>O) = 3.6/18 = 0.2, B (CH<sub>4</sub>) = 3.2/16 = 0.2, C (CO<sub>2</sub>) = 4.4/44 = 0.1<br><b>(I)</b> Molecules: A = 0.2 N<sub>A</sub> = B ⇒ <b>सही</b><br><b>(II)</b> Atoms: A = 0.2 × 3 = 0.6 N<sub>A</sub>, C = 0.1 × 3 = 0.3 N<sub>A</sub> ⇒ A, C का 2 गुना ⇒ <b>सही</b><br><b>(III)</b> Electrons: B = 0.2 × 10 = 2.0 N<sub>A</sub>, C = 0.1 × 22 = 2.2 N<sub>A</sub> ⇒ B, C से बड़ा नहीं ⇒ <b>गलत</b><br><b>(IV)</b> Protons in A = 0.2 × 10 × 6.02×10<sup>23</sup> = 1.204×10<sup>24</sup> ⇒ <b>सही</b><br><b style="color:#15803d">✔ Answer: (d) केवल (I), (II) और (IV)</b>'
       },
       {
         id: 9, type: 'mcq', answer: 'a',
@@ -1564,20 +1647,20 @@
           c: 'A-IV, B-II, C-I, D-III',
           d: 'A-I, B-IV, C-III, D-II'
         },
-        exp: 'A: 1.25 mol O₂ reacts with 2.5 mol H₂ (5 g), leaving 1 g H₂ (II). B: 1 mol N₂ reacts with 3 mol H₂ (6 g), leaving 3 g H₂ (IV). C: 1 mol C reacts with 32 g O₂, leaving 16 g O₂ (III). D: 2.5 mol O₂ reacts with 1.25 mol CH₄ (20 g), leaving 4 g CH₄ (I).'
+        exp: '<b>A:</b> H<sub>2</sub> = 3 mol, O<sub>2</sub> = 1.25 mol। O<sub>2</sub> limiting ⇒ H<sub>2</sub> खर्च = 2.5 mol = 5 g ⇒ बचा = 1 g ⇒ <b>II</b><br><b>B:</b> N<sub>2</sub> = 1 mol, H<sub>2</sub> = 4.5 mol। N<sub>2</sub> limiting ⇒ H<sub>2</sub> खर्च = 3 mol ⇒ बचा 1.5 mol = 3 g ⇒ <b>IV</b><br><b>C:</b> C = 1 mol, O<sub>2</sub> = 48/32 = 1.5 mol। C limiting ⇒ O<sub>2</sub> खर्च = 1 mol ⇒ बचा 0.5 mol = 16 g ⇒ <b>III</b><br><b>D:</b> CH<sub>4</sub> = 24/16 = 1.5 mol, O<sub>2</sub> = 80/32 = 2.5 mol। CH<sub>4</sub> + 2O<sub>2</sub> ⇒ O<sub>2</sub> limiting ⇒ CH<sub>4</sub> खर्च = 1.25 mol = 20 g ⇒ बचा 4 g ⇒ <b>I</b><br><b style="color:#15803d">✔ Answer: (a) A-II, B-IV, C-III, D-I</b>'
       },
       {
         id: 10, type: 'numerical', answer: '28',
         text: '<p>A 200 g sample of impure calcium carbonate containing only inert impurities is strongly heated until the decomposition is complete:</p>' +
               '<div class="rxn-box">CaCO<sub>3</sub>(s) &rarr; CaO(s) + CO<sub>2</sub>(g)</div>' +
               '<p>If the percentage purity of the calcium carbonate sample is 62.5%, the volume (in L) of CO<sub>2</sub> gas evolved at STP is _______.<br><small>(Given: Molar mass of CaCO<sub>3</sub> = 100 g&middot;mol<sup>&minus;1</sup> and the molar volume of an ideal gas at STP is 22.4 L&middot;mol<sup>&minus;1</sup>)</small></p>',
-        exp: 'Pure CaCO₃ = 200 × 0.625 = 125 g = 1.25 mol. Volume of CO₂ at STP = 1.25 × 22.4 = 28 L.'
+        exp: '<b>Step 1:</b> Pure CaCO<sub>3</sub> = 200 × 62.5/100 = 125 g = 125/100 = 1.25 mol<br><b>Step 2:</b> CaCO<sub>3</sub> → CaO + CO<sub>2</sub> (1 : 1) ⇒ n(CO<sub>2</sub>) = 1.25 mol<br><b>Step 3:</b> V = 1.25 × 22.4 = 28 L<br><b style="color:#15803d">✔ Answer: 28</b>'
       },
       {
         id: 11, type: 'mcq', answer: 'c',
         text: '<p>A 2.66 g mixture containing only NaCl and KCl is dissolved in water and treated with an excess of aqueous AgNO<sub>3</sub> solution. The precipitate of AgCl formed is filtered, washed, and dried, yielding a mass of 5.74 g. The mass percentage of NaCl in the original mixture is closest to:<br><small>(Given molar masses in g mol<sup>&minus;1</sup>: Na = 23, K = 39, Cl = 35.5, Ag = 108)</small></p>',
         options: { a: '56.0%', b: '61.5%', c: '44.0%', d: '38.5%' },
-        exp: 'Moles of AgCl = 5.74 / 143.5 = 0.04 mol. Let NaCl = x g, KCl = (2.66 − x) g. x/58.5 + (2.66 − x)/74.5 = 0.04 ⇒ x = 1.17 g. % NaCl = (1.17 / 2.66) × 100 = 43.98% ≈ 44.0%.'
+        exp: '<b>Concept:</b> सारा Cl<sup>−</sup> AgCl में चला जाता है ⇒ n(NaCl) + n(KCl) = n(AgCl)<br><b>n(AgCl)</b> = 5.74 / 143.5 = 0.04 mol<br>माना NaCl = x g, KCl = (2.66 − x) g: x/58.5 + (2.66 − x)/74.5 = 0.04<br>दोनों तरफ 58.5 × 74.5 से गुणा: 74.5x + 58.5(2.66 − x) = 174.33 ⇒ 16x = 174.33 − 155.61 = 18.72 ⇒ x = 1.17 g<br><b>% NaCl</b> = (1.17 / 2.66) × 100 = 43.98 ≈ 44.0%<br><b style="color:#15803d">✔ Answer: (c) 44.0%</b>'
       },
       {
         id: 12, type: 'mcq', answer: 'b',
@@ -1595,12 +1678,12 @@
           c: 'A-I, B-III, C-IV, D-II',
           d: 'A-IV, B-I, C-III, D-II'
         },
-        exp: 'A: 1.5 + 5.6 = 7.1 g = 4.4 + 2.7 g (Conservation of Mass, III). B: Fixed composition (Definite Proportions, I). C: Simple volume ratio 2:1:2 (Gay Lussac\'s Law, IV). D: 1:2 oxygen mass ratio (Multiple Proportions, II).'
+        exp: '<b>A:</b> Reactants = 1.5 + 5.6 = 7.1 g, products = 4.4 + 2.7 = 7.1 g ⇒ Mass conserved ⇒ <b>III</b> (Conservation of Mass)<br><b>B:</b> अलग-अलग तरीकों से बने शुद्ध CuO में Cu हमेशा 79.9% ⇒ fixed composition ⇒ <b>I</b> (Definite Proportions)<br><b>C:</b> H<sub>2</sub> : O<sub>2</sub> : H<sub>2</sub>O = 100 : 50 : 100 = 2 : 1 : 2 (सरल volume ratio) ⇒ <b>IV</b> (Gay Lussac)<br><b>D:</b> CO और CO<sub>2</sub> में fixed C (12 g) के साथ O = 16 g और 32 g ⇒ 1 : 2 ⇒ <b>II</b> (Multiple Proportions)<br><b style="color:#15803d">✔ Answer: (b) A-III, B-I, C-IV, D-II</b>'
       },
       {
         id: 13, type: 'numerical', answer: '10',
         text: '<p>An aqueous solution of a non-electrolyte solute has a mole fraction of solute equal to ' + frac('9', '59') + '. The molality of this solution is <strong>x</strong> mol kg<sup>&minus;1</sup>. The value of <strong>x</strong> is _______.</p>',
-        exp: 'X_solute = 9/59 ⇒ X_solvent = 50/59. Molality m = (X_solute × 1000) / (X_solvent × 18) = (9 × 1000) / (50 × 18) = 9000 / 900 = 10 mol kg⁻¹.'
+        exp: '<b>Step 1:</b> X<sub>solute</sub> = 9/59 ⇒ 59 mol solution में 9 mol solute और 50 mol water<br><b>Step 2:</b> Mass of water = 50 × 18 = 900 g = 0.9 kg<br><b>Step 3:</b> Molality = 9 / 0.9 = 10 mol kg<sup>−1</sup><br><b style="color:#15803d">✔ Answer: 10</b>'
       },
       {
         id: 14, type: 'mcq', answer: 'c',
@@ -1611,7 +1694,7 @@
           c: '1.0 &times; 10<sup>5</sup> g mol<sup>&minus;1</sup>',
           d: '1.5 &times; 10<sup>5</sup> g mol<sup>&minus;1</sup>'
         },
-        exp: 'For at least 1 atom of Se: M_min = (79 × 100) / 0.079 = 1.0 × 10⁵ g mol⁻¹. At this mass, Fe atoms = (10⁵ × 0.112/100)/56 = 2 (integer) and P atoms = (10⁵ × 0.093/100)/31 = 3 (integer).'
+        exp: '<b>Concept:</b> प्रति molecule किसी तत्व के atoms = (M × %/100) / atomic mass। Minimum M वह है जिस पर हर तत्व के atoms पूर्ण संख्या में आएँ।<br><b>1 atom के लिए M:</b> Se: 79 × 100/0.079 = 1.0×10<sup>5</sup>; Fe: 56 × 100/0.112 = 5.0×10<sup>4</sup>; P: 31 × 100/0.093 = 3.33×10<sup>4</sup><br>Se सबसे भारी M माँगता है (कम से कम 1 atom), इसलिए M = 1.0×10<sup>5</sup> लेकर check करें:<br>Se = 1, Fe = (10<sup>5</sup> × 0.112/100)/56 = 2, P = (10<sup>5</sup> × 0.093/100)/31 = 3 ⇒ सभी पूर्ण संख्याएँ ✓<br><b style="color:#15803d">✔ Answer: (c) 1.0 × 10<sup>5</sup> g mol<sup>−1</sup></b>'
       },
       {
         id: 15, type: 'mcq', answer: 'c',
@@ -1629,7 +1712,7 @@
           c: 'A-II, B-III, C-IV, D-I',
           d: 'A-I, B-III, C-IV, D-II'
         },
-        exp: 'A: 0.5 mol CH₄ = 0.5 × 5 N_A = 2.5 N_A atoms (II). B: 4.4/44 = 0.1 mol molecules (III). C: 0.25 mol O₃ = 0.25 × 3 N_A = 0.75 N_A atoms (IV). D: 1.6/4 = 0.4 mol He = 0.4 N_A atoms (I).'
+        exp: '<b>A:</b> 11.2 L CH<sub>4</sub> = 0.5 mol ⇒ atoms = 0.5 × 5 = 2.5 N<sub>A</sub> ⇒ <b>II</b><br><b>B:</b> 4.4 g CO<sub>2</sub> = 4.4/44 = 0.1 mol molecules ⇒ <b>III</b><br><b>C:</b> 5.6 L O<sub>3</sub> = 0.25 mol ⇒ atoms = 0.25 × 3 = 0.75 N<sub>A</sub> ⇒ <b>IV</b><br><b>D:</b> 1.6 g He = 1.6/4 = 0.4 mol, He एकपरमाणुक है ⇒ 0.4 N<sub>A</sub> atoms ⇒ <b>I</b><br><b style="color:#15803d">✔ Answer: (c) A-II, B-III, C-IV, D-I</b>'
       },
       {
         id: 16, type: 'mcq', answer: 'c',
@@ -1637,13 +1720,13 @@
               '<div class="rxn-box">Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> &rarr; P<sub>4</sub> &rarr; PCl<sub>3</sub> &rarr; Na<sub>5</sub>P<sub>3</sub>O<sub>10</sub></div>' +
               '<p>Assuming that there is no loss of phosphorus at any stage of this synthesis (i.e., phosphorus is completely conserved), the mass of Na<sub>5</sub>P<sub>3</sub>O<sub>10</sub> obtained from the ore sample is:<br><small>(Molar masses: Ca = 40 g mol<sup>&minus;1</sup>, P = 31 g mol<sup>&minus;1</sup>, O = 16 g mol<sup>&minus;1</sup>, Na = 23 g mol<sup>&minus;1</sup>)</small></p>',
         options: { a: '491 g', b: '1656 g', c: '736 g', d: '1104 g' },
-        exp: 'Mass of Ca₃(PO₄)₂ = 1200 × 0.775 = 930 g = 930/310 = 3 mol. Moles of P = 3 × 2 = 6 mol. Moles of Na₅P₃O₁₀ = 6/3 = 2 mol. Mass = 2 × 368 = 736 g.'
+        exp: '<b>Concept:</b> Phosphorus पूरा conserved है ⇒ moles of P (शुरू में) = moles of P (अंत में)।<br><b>Step 1:</b> Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> = 1200 × 0.775 = 930 g; M = 310 ⇒ 930/310 = 3 mol<br><b>Step 2:</b> 1 mol Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> में 2 mol P ⇒ कुल P = 6 mol<br><b>Step 3:</b> 1 mol Na<sub>5</sub>P<sub>3</sub>O<sub>10</sub> में 3 mol P ⇒ n = 6/3 = 2 mol<br><b>Step 4:</b> M(Na<sub>5</sub>P<sub>3</sub>O<sub>10</sub>) = 5×23 + 3×31 + 10×16 = 368 ⇒ mass = 2 × 368 = 736 g<br><b style="color:#15803d">✔ Answer: (c) 736 g</b>'
       },
       {
         id: 17, type: 'mcq', answer: 'b',
         text: '<p>A hypothetical element Z exists in nature as three isotopes: <sup>20</sup>Z, <sup>21</sup>Z and <sup>22</sup>Z with exact isotopic masses of 19.99 u, 20.99 u, and 21.99 u, respectively. In a natural sample of Z, the isotopic abundance of <sup>21</sup>Z is 50%, and the ratio of the number of atoms of <sup>20</sup>Z to <sup>22</sup>Z is 4 : 1. The average atomic mass of element Z in this sample is:</p>',
         options: { a: '20.99 u', b: '20.69 u', c: '21.29 u', d: '20.39 u' },
-        exp: 'Abundances: ²¹Z = 50%, remaining 50% split 4:1 ⇒ ²⁰Z = 40%, ²²Z = 10%. Avg mass = 0.4(19.99) + 0.5(20.99) + 0.1(21.99) = 20.69 u.'
+        exp: '<b>Concept:</b> Average atomic mass = Σ (abundance × isotopic mass)<br><sup>21</sup>Z = 50%; शेष 50% का 4 : 1 बँटवारा ⇒ <sup>20</sup>Z = 40%, <sup>22</sup>Z = 10%<br>Avg = 0.40 × 19.99 + 0.50 × 20.99 + 0.10 × 21.99 = 7.996 + 10.495 + 2.199 = 20.69 u<br><b style="color:#15803d">✔ Answer: (b) 20.69 u</b>'
       },
       {
         id: 18, type: 'mcq', answer: 'd',
@@ -1656,26 +1739,26 @@
           c: 'Limiting reagent is N<sub>2</sub>; mass of NH<sub>3</sub> formed is 13.6 g; mass of H<sub>2</sub> remaining is 0.8 g',
           d: 'Limiting reagent is H<sub>2</sub>; mass of NH<sub>3</sub> formed is 13.6 g; mass of N<sub>2</sub> remaining is 2.8 g'
         },
-        exp: 'Moles of N₂ = 14/28 = 0.5 mol; Moles of H₂ = 2.4/2 = 1.2 mol. H₂ is limiting (1.2/3 = 0.4 < 0.5). NH₃ formed = 0.8 mol = 13.6 g. N₂ remaining = (0.5 − 0.4) × 28 = 2.8 g.'
+        exp: '<b>Moles:</b> N<sub>2</sub> = 14/28 = 0.5 mol, H<sub>2</sub> = 2.4/2 = 1.2 mol<br><b>Limiting:</b> N<sub>2</sub> + 3H<sub>2</sub> → 2NH<sub>3</sub>; H<sub>2</sub>/3 = 0.4 &lt; N<sub>2</sub>/1 = 0.5 ⇒ <b>H<sub>2</sub> limiting</b><br><b>NH<sub>3</sub> बना</b> = 1.2 × (2/3) = 0.8 mol = 0.8 × 17 = 13.6 g<br><b>N<sub>2</sub> बचा</b> = 0.5 − 0.4 = 0.1 mol = 0.1 × 28 = 2.8 g<br><b style="color:#15803d">✔ Answer: (d) H<sub>2</sub> limiting; NH<sub>3</sub> = 13.6 g; बचा N<sub>2</sub> = 2.8 g</b>'
       },
       {
         id: 19, type: 'mcq', answer: 'b',
         text: '<p>A gaseous mixture consists of ethane (C<sub>2</sub>H<sub>6</sub>) and propane (C<sub>3</sub>H<sub>8</sub>). The vapor density of this mixture is exactly equal to the vapor density of Argon gas (atomic mass = 39.8 g mol<sup>&minus;1</sup>). The mole fraction of propane in the mixture is:</p>',
         options: { a: '0.6', b: '0.7', c: '0.3', d: '0.5' },
-        exp: 'M_mix = M_Ar = 39.8 g/mol. 30(1 − x) + 44x = 39.8 ⇒ 14x = 9.8 ⇒ x = 0.7.'
+        exp: '<b>Concept:</b> Vapour density = M/2। VD बराबर ⇒ mixture का average molar mass = Ar का = 39.8 g/mol<br>माना propane का mole fraction = x: 44x + 30(1 − x) = 39.8<br>14x = 9.8 ⇒ x = 0.7<br><b style="color:#15803d">✔ Answer: (b) 0.7</b>'
       },
       {
         id: 20, type: 'mcq', answer: 'c',
         text: '<p>When a sample of Mohr\'s salt, (NH<sub>4</sub>)<sub>2</sub>Fe(SO<sub>4</sub>)<sub>2</sub>&middot;6H<sub>2</sub>O, is heated strongly until it loses all of its water of crystallization, it forms the anhydrous salt. The percentage decrease in the mass of the solid sample upon complete dehydration is closest to:<br><small>(Given atomic masses: H = 1 u, N = 14 u, O = 16 u, S = 32 u, Fe = 56 u)</small></p>',
         options: { a: '38.03%', b: '24.06%', c: '27.55%', d: '30.73%' },
-        exp: 'Molar mass of Mohr\'s salt = 392 g/mol; mass of 6H₂O = 108 g/mol. % decrease = (108 / 392) × 100 = 27.55%.'
+        exp: '<b>Molar mass</b> of (NH<sub>4</sub>)<sub>2</sub>Fe(SO<sub>4</sub>)<sub>2</sub>·6H<sub>2</sub>O = 2(18) + 56 + 2(96) + 6(18) = 36 + 56 + 192 + 108 = 392 g/mol<br>Dehydration में 6H<sub>2</sub>O = 108 g निकलता है<br><b>% decrease</b> = (108 / 392) × 100 = 27.55%<br><b style="color:#15803d">✔ Answer: (c) 27.55%</b>'
       },
       {
         id: 21, type: 'mcq', answer: 'b',
         text: '<p>A 30.0 g sample of impure calcium hydroxide, Ca(OH)<sub>2</sub>, which is 74% pure by mass, is completely neutralized by a concentrated aqueous solution of orthophosphoric acid, H<sub>3</sub>PO<sub>4</sub>. The concentrated acid solution has a density of 1.60 g/mL and contains 49% H<sub>3</sub>PO<sub>4</sub> by mass.</p>' +
               '<p>The volume of this concentrated acid solution required for complete neutralization is:<br><small>(Atomic masses: Ca = 40, P = 31, O = 16, H = 1)</small></p>',
         options: { a: '33.8 mL', b: '25.0 mL', c: '37.5 mL', d: '56.3 mL' },
-        exp: 'Pure Ca(OH)₂ = 30 × 0.74 = 22.2 g = 0.3 mol (0.6 eq). Molarity of H₃PO₄ = (49 × 1.60 × 10) / 98 = 8 M (24 N). Volume = 0.6 / 24 = 0.025 L = 25.0 mL.'
+        exp: '<b>Reaction:</b> 3Ca(OH)<sub>2</sub> + 2H<sub>3</sub>PO<sub>4</sub> → Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + 6H<sub>2</sub>O<br><b>Step 1:</b> Pure Ca(OH)<sub>2</sub> = 30 × 0.74 = 22.2 g = 22.2/74 = 0.3 mol<br><b>Step 2:</b> n(H<sub>3</sub>PO<sub>4</sub>) = 0.3 × (2/3) = 0.2 mol = 0.2 × 98 = 19.6 g<br><b>Step 3:</b> 49% w/w ⇒ solution का mass = 19.6 / 0.49 = 40 g<br><b>Step 4:</b> Volume = 40 / 1.60 = 25.0 mL<br><b style="color:#15803d">✔ Answer: (b) 25.0 mL</b>'
       },
       {
         id: 22, type: 'mcq', answer: 'b',
@@ -1686,7 +1769,7 @@
           c: 'C<sub>6</sub>H<sub>10</sub>O<sub>4</sub>',
           d: 'C<sub>3</sub>H<sub>5</sub>O<sub>2</sub>'
         },
-        exp: 'Empirical formula mass = 36 + 5 + 32 = 73. Molecular mass = 2 × 109.5 = 219. n = 219 / 73 = 3 ⇒ C₉H₁₅O₆.'
+        exp: '<b>Step 1:</b> Empirical formula mass (C<sub>3</sub>H<sub>5</sub>O<sub>2</sub>) = 36 + 5 + 32 = 73<br><b>Step 2:</b> Molar mass = 2 × VD = 2 × 109.5 = 219<br><b>Step 3:</b> n = 219 / 73 = 3 ⇒ molecular formula = (C<sub>3</sub>H<sub>5</sub>O<sub>2</sub>)<sub>3</sub> = C<sub>9</sub>H<sub>15</sub>O<sub>6</sub><br><b style="color:#15803d">✔ Answer: (b) C<sub>9</sub>H<sub>15</sub>O<sub>6</sub></b>'
       },
       {
         id: 23, type: 'mcq', answer: 'c',
@@ -1697,7 +1780,7 @@
           c: '1.806 &times; 10<sup>24</sup>',
           d: '3.251 &times; 10<sup>24</sup>'
         },
-        exp: 'Moles of ¹⁸O = 5.4 / 18 = 0.3 mol. Each atom has 18 − 8 = 10 neutrons. Total neutrons = 0.3 × 10 × 6.02 × 10²³ = 1.806 × 10²⁴.'
+        exp: '<b>Step 1:</b> n = 5.4 / 18 = 0.3 mol atoms<br><b>Step 2:</b> Neutrons प्रति atom = 18 − 8 = 10<br><b>Step 3:</b> कुल neutrons = 0.3 × 10 × 6.02×10<sup>23</sup> = 1.806 × 10<sup>24</sup><br><b style="color:#15803d">✔ Answer: (c) 1.806 × 10<sup>24</sup></b>'
       },
       {
         id: 24, type: 'mcq', answer: 'a',
@@ -1708,19 +1791,19 @@
           c: '1.59 g and 3.41 g',
           d: '3.74 g and 1.26 g'
         },
-        exp: '2NaHCO₃ &rarr; Na₂CO₃ + H₂O + CO₂. Moles of CO₂ = 0.336 / 22.4 = 0.015 mol. Moles of NaHCO₃ = 2 × 0.015 = 0.03 mol = 0.03 × 84 = 2.52 g. Mass of Na₂CO₃ = 5.00 − 2.52 = 2.48 g.'
+        exp: '<b>Reaction:</b> केवल NaHCO<sub>3</sub> टूटता है: 2NaHCO<sub>3</sub> → Na<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O + CO<sub>2</sub> (dry gas = CO<sub>2</sub>)<br><b>Step 1:</b> n(CO<sub>2</sub>) = 336 / 22400 = 0.015 mol<br><b>Step 2:</b> n(NaHCO<sub>3</sub>) = 2 × 0.015 = 0.03 mol ⇒ mass = 0.03 × 84 = 2.52 g<br><b>Step 3:</b> Na<sub>2</sub>CO<sub>3</sub> = 5.00 − 2.52 = 2.48 g<br><b style="color:#15803d">✔ Answer: (a) Na<sub>2</sub>CO<sub>3</sub> = 2.48 g और NaHCO<sub>3</sub> = 2.52 g</b>'
       },
       {
         id: 25, type: 'mcq', answer: 'c',
         text: '<p>A student prepares a solution by mixing 400 mL of 0.5 M H<sub>2</sub>SO<sub>4</sub> solution with 600 mL of another H<sub>2</sub>SO<sub>4</sub> solution having a density of 1.2 g/mL and containing 4.9% H<sub>2</sub>SO<sub>4</sub> by mass. Assuming the volumes are additive and H<sub>2</sub>SO<sub>4</sub> dissociates completely, the molarity of H<sup>+</sup> ions in the resulting mixture is:</p>',
         options: { a: '0.56 M', b: '1.00 M', c: '1.12 M', d: '0.28 M' },
-        exp: 'M₂ = (4.9 × 1.2 × 10) / 98 = 0.6 M. Total moles of H₂SO₄ = (0.4 × 0.5) + (0.6 × 0.6) = 0.20 + 0.36 = 0.56 mol in 1.0 L. [H⁺] = 2 × 0.56 = 1.12 M.'
+        exp: '<b>Step 1:</b> दूसरे solution की molarity = (% × d × 10)/M = (4.9 × 1.2 × 10)/98 = 0.6 M<br><b>Step 2:</b> कुल moles H<sub>2</sub>SO<sub>4</sub> = (0.4 × 0.5) + (0.6 × 0.6) = 0.20 + 0.36 = 0.56 mol<br><b>Step 3:</b> Volume additive ⇒ 1.0 L ⇒ [H<sub>2</sub>SO<sub>4</sub>] = 0.56 M<br><b>Step 4:</b> H<sub>2</sub>SO<sub>4</sub> → 2H<sup>+</sup> + SO<sub>4</sub><sup>2−</sup> ⇒ [H<sup>+</sup>] = 2 × 0.56 = 1.12 M<br><b style="color:#15803d">✔ Answer: (c) 1.12 M</b>'
       },
       {
         id: 26, type: 'mcq', answer: 'd',
         text: '<p>An electron in a hydrogen-like single-electron species of atomic number Z undergoes a transition from an excited state n<sub>2</sub> to another excited state n<sub>1</sub> (n<sub>2</sub> &gt; n<sub>1</sub>). The ratio of the de Broglie wavelength of the electron in the state n<sub>2</sub> to that in the state n<sub>1</sub> is 2.0. The energy of the photon emitted during this transition is 10.2 eV. If the transition of the electron from state n<sub>1</sub> to the ground state (n = 1) of the same species emits a photon of energy 40.8 eV, then the value of Z + n<sub>2</sub> is:</p>',
         options: { a: '8', b: '7', c: '5', d: '6' },
-        exp: 'λ ∝ n ⇒ n₂ / n₁ = 2 ⇒ n₂ = 2n₁. 13.6 Z² (1 − 1/n₁²) = 40.8 and 13.6 Z² (1/n₁² − 1/4n₁²) = 10.2. Dividing gives n₁ = 2, n₂ = 4, Z = 2. Thus Z + n₂ = 6.'
+        exp: '<b>Step 1 (de Broglie):</b> λ = 2πr/n और r ∝ n²/Z ⇒ λ ∝ n/Z। Species वही है (Z समान) ⇒ λ<sub>2</sub>/λ<sub>1</sub> = n<sub>2</sub>/n<sub>1</sub> = 2 ⇒ n<sub>2</sub> = 2n<sub>1</sub><br><b>Step 2:</b> n<sub>1</sub> → 1 : 13.6 Z<sup>2</sup> (1 − 1/n<sub>1</sub><sup>2</sup>) = 40.8 …(i)<br><b>Step 3:</b> n<sub>2</sub> → n<sub>1</sub> : 13.6 Z<sup>2</sup> (1/n<sub>1</sub><sup>2</sup> − 1/4n<sub>1</sub><sup>2</sup>) = 13.6 Z<sup>2</sup> × 3/(4n<sub>1</sub><sup>2</sup>) = 10.2 …(ii)<br><b>Step 4:</b> (i) ÷ (ii): 4(n<sub>1</sub><sup>2</sup> − 1)/3 = 4 ⇒ n<sub>1</sub><sup>2</sup> = 4 ⇒ n<sub>1</sub> = 2, n<sub>2</sub> = 4<br><b>Step 5:</b> (i) से 13.6 Z<sup>2</sup> × 3/4 = 40.8 ⇒ Z<sup>2</sup> = 4 ⇒ Z = 2 (He<sup>+</sup>)<br><b>Z + n<sub>2</sub></b> = 2 + 4 = 6<br><b style="color:#15803d">✔ Answer: (d) 6</b>'
       },
       {
         id: 27, type: 'mcq', answer: 'd',
@@ -1733,7 +1816,7 @@
           c: '(A) is true but (R) is false',
           d: 'Both (A) and (R) are true but (R) is NOT the correct explanation of (A)'
         },
-        exp: 'KE_max = hν − hν₀ explains (A), whereas intensity governs photoelectron count (R). Both are true independent statements.'
+        exp: '<b>(A)</b> Einstein: KE<sub>max</sub> = hν − hν<sub>0</sub> ⇒ ν के साथ linear बढ़ता है ⇒ सही।<br><b>(R)</b> ν &gt; ν<sub>0</sub> पर प्रति सेकंड निकले photoelectrons की संख्या (photocurrent) intensity के समानुपाती होती है ⇒ सही।<br>लेकिन (R) intensity की बात करता है, जबकि KE<sub>max</sub> intensity पर नहीं, frequency पर निर्भर है ⇒ (R), (A) की व्याख्या नहीं करता।<br><b style="color:#15803d">✔ Answer: (d) (A) और (R) दोनों सही हैं लेकिन (R), (A) की सही व्याख्या नहीं है</b>'
       },
       {
         id: 28, type: 'mcq', answer: 'b',
@@ -1751,7 +1834,7 @@
           c: '(I), (II) and (III) only',
           d: '(I) and (III) only'
         },
-        exp: '(I) False (m_l determines orientation). (II) True (xz and yz nodal planes). (III) True (4p radial nodes = 4−1−1 = 2; 3d angular nodes = 2). (IV) False (3d has 2 total nodes, 4p has 3).'
+        exp: '<b>(I)</b> m<sub>l</sub> orbital का <b>orientation</b> बताता है; size n से और shape l से तय होती है ⇒ <b>गलत</b><br><b>(II)</b> 3d<sub>xy</sub> दो nodal planes (xz और yz) रखता है, यानी 2 angular nodes ⇒ <b>सही</b><br><b>(III)</b> 4p के radial nodes = n − l − 1 = 4 − 1 − 1 = 2; 3d के angular nodes = l = 2 ⇒ बराबर ⇒ <b>सही</b><br><b>(IV)</b> Total nodes = n − 1: 3d = 2, 4p = 3 ⇒ 3d के nodes ज़्यादा नहीं ⇒ <b>गलत</b><br><b style="color:#15803d">✔ Answer: (b) केवल (II) और (III)</b>'
       },
       {
         id: 29, type: 'mcq', answer: 'c',
@@ -1769,18 +1852,18 @@
           c: 'A-III, B-IV, C-I, D-II',
           d: 'A-III, B-I, C-IV, D-II'
         },
-        exp: 'A (&infin;&rarr;2): R/4 (III). B (4&rarr;3): R(1/9 − 1/16) = 7R/144 (IV). C (3&rarr;1): R(1 − 1/9) = 8R/9 (I). D (&infin;&rarr;4): R/16 (II).'
+        exp: '<b>Formula:</b> ν̄ = R (1/n<sub>1</sub><sup>2</sup> − 1/n<sub>2</sub><sup>2</sup>)<br><b>A:</b> Balmer का shortest λ (∞ → 2): R/4 ⇒ <b>III</b><br><b>B:</b> Paschen का longest λ (4 → 3): R(1/9 − 1/16) = 7R/144 ⇒ <b>IV</b><br><b>C:</b> Lyman की दूसरी line (3 → 1): R(1 − 1/9) = 8R/9 ⇒ <b>I</b><br><b>D:</b> Brackett series limit (∞ → 4): R/16 ⇒ <b>II</b><br><b style="color:#15803d">✔ Answer: (c) A-III, B-IV, C-I, D-II</b>'
       },
       {
         id: 30, type: 'numerical', answer: '8',
         text: '<p>A microscopic particle of mass 1.67 &times; 10<sup>&minus;27</sup> kg has an uncertainty in its position (&Delta;x) equal to its de Broglie wavelength (&lambda;). If the velocity of the particle is 32&pi; m/s, the minimum uncertainty in its velocity (&Delta;v in m/s) is _______.</p>',
-        exp: 'Δx = λ = h / (mv). Since Δx · mΔv = h / (4π) ⇒ (h / mv) · mΔv = h / (4π) ⇒ Δv = v / (4π) = 32π / (4π) = 8 m/s.'
+        exp: '<b>Given:</b> Δx = λ = h/(mv)<br><b>Heisenberg:</b> Δx · mΔv = h/4π ⇒ (h/mv) · mΔv = h/4π<br>⇒ Δv = v / 4π = 32π / 4π = 8 m/s<br><b style="color:#15803d">✔ Answer: 8</b>'
       },
       {
         id: 31, type: 'mcq', answer: 'd',
         text: '<p>The radial probability density function P(r) versus the distance r from the nucleus for an orbital of a single-electron species touches the horizontal axis at exactly two points between the origin and infinity (i.e., 2 radial nodes). If the orbital angular momentum of an electron in this state is &radic;6 ' + frac('h', '2&pi;') + ', which of the following orbitals is represented by the plot?</p>',
         options: { a: '4d', b: '6f', c: '5p', d: '5d' },
-        exp: 'Orbital angular momentum = √(l(l+1)) (h/2π) = √6 (h/2π) ⇒ l = 2 (d-orbital). Radial nodes = n − l − 1 = 2 ⇒ n − 2 − 1 = 2 ⇒ n = 5 ⇒ 5d.'
+        exp: '<b>Step 1:</b> Angular momentum = √(l(l+1)) · h/2π = √6 · h/2π ⇒ l(l+1) = 6 ⇒ l = 2 (d orbital)<br><b>Step 2:</b> P(r) 2 बिंदुओं पर axis को छूता है ⇒ radial nodes = 2 = n − l − 1 ⇒ n = 5<br>इसलिए orbital = 5d<br><b style="color:#15803d">✔ Answer: (d) 5d</b>'
       },
       {
         id: 32, type: 'mcq', answer: 'a',
@@ -1793,7 +1876,7 @@
           c: '(A) is true but (R) is false',
           d: 'Both (A) and (R) are true but (R) is NOT the correct explanation of (A)'
         },
-        exp: 'Half-filled 3d⁵ configuration gains extra stability due to symmetrical electron distribution and maximum exchange energy.'
+        exp: '<b>(A)</b> Cr (Z = 24) की ground state configuration [Ar] 3d<sup>5</sup> 4s<sup>1</sup> है ⇒ सही।<br><b>(R)</b> Half-filled d-subshell में symmetric distribution और अधिक exchange energy से extra stability मिलती है ⇒ सही और यही (A) का कारण है।<br><b style="color:#15803d">✔ Answer: (a) (A) और (R) दोनों सही हैं और (R), (A) की सही व्याख्या है</b>'
       },
       {
         id: 33, type: 'mcq', answer: 'd',
@@ -1811,7 +1894,7 @@
           c: '(I) and (IV) only',
           d: '(II) and (III) only'
         },
-        exp: 'λ = h / √(2mqV). (II) λ_p/λ_α = √((4×2)/(1×1)) = 2√2 (True). (III) K = h²/(2mλ²) ⇒ K_p/K_α = m_α/m_p = 4 (True). (I) & (IV) are false because lighter electron has a longer wavelength.'
+        exp: '<b>Formula:</b> λ = h/√(2mK) = h/√(2mqV)<br><b>(I)</b> समान K पर λ ∝ 1/√m; electron हल्का है ⇒ λ<sub>e</sub> &gt; λ<sub>p</sub> ⇒ <b>गलत</b><br><b>(II)</b> समान V पर λ ∝ 1/√(mq): λ<sub>p</sub>/λ<sub>α</sub> = √(m<sub>α</sub>q<sub>α</sub> / m<sub>p</sub>q<sub>p</sub>) = √(4 × 2 / 1 × 1) = 2√2 ⇒ <b>सही</b><br><b>(III)</b> समान λ पर K = h²/(2mλ²) ∝ 1/m ⇒ K<sub>p</sub>/K<sub>α</sub> = m<sub>α</sub>/m<sub>p</sub> = 4 ⇒ <b>सही</b><br><b>(IV)</b> समान V पर λ ∝ 1/√(mq); electron हल्का है ⇒ λ<sub>e</sub> &gt; λ<sub>p</sub> ⇒ <b>गलत</b><br><b style="color:#15803d">✔ Answer: (d) केवल (II) और (III)</b>'
       },
       {
         id: 34, type: 'mcq', answer: 'd',
@@ -1829,18 +1912,18 @@
           c: 'A-I, B-IV, C-II, D-III',
           d: 'A-IV, B-I, C-III, D-II'
         },
-        exp: 'v_n ∝ Z/n (IV), r_n ∝ n²/Z (I), T_n = 2πr_n/v_n ∝ n³/Z² (III), f_n = 1/T_n ∝ Z²/n³ (II).'
+        exp: '<b>Bohr model:</b> v<sub>n</sub> ∝ Z/n ⇒ <b>IV</b>; r<sub>n</sub> ∝ n²/Z ⇒ <b>I</b><br>T<sub>n</sub> = 2πr<sub>n</sub>/v<sub>n</sub> ∝ (n²/Z)/(Z/n) = n³/Z² ⇒ <b>III</b><br>f<sub>n</sub> = 1/T<sub>n</sub> ∝ Z²/n³ ⇒ <b>II</b><br><b style="color:#15803d">✔ Answer: (d) A-IV, B-I, C-III, D-II</b>'
       },
       {
         id: 35, type: 'numerical', answer: '4',
         text: '<p>In a laboratory experiment, a sample of hydrogen atoms is excited to the fifth excited state (n = 6). As these atoms de-excite back to the ground state, they emit a spectrum of electromagnetic radiation. The total number of distinct emission spectral lines that lie specifically in the visible region of the spectrum is _______.</p>',
-        exp: 'Visible region for H-atom corresponds to Balmer series (transitions ending at n = 2): 6&rarr;2, 5&rarr;2, 4&rarr;2, 3&rarr;2 = 4 lines.'
+        exp: '<b>Concept:</b> Hydrogen का visible region = Balmer series (final state n = 2)।<br>n = 6 तक excited atoms में Balmer lines: 6 → 2, 5 → 2, 4 → 2, 3 → 2<br>कुल visible lines = 4<br><b style="color:#15803d">✔ Answer: 4</b>'
       },
       {
         id: 36, type: 'mcq', answer: 'c',
         text: '<p>A monochromatic light of wavelength 330 nm is incident on a clean metal surface. The de Broglie wavelength of the fastest emitted photoelectron is found to be 1.1 nm. The work function of the metal is:<br><small>(Use: h = 6.6 &times; 10<sup>&minus;34</sup> J s, c = 3.0 &times; 10<sup>8</sup> m s<sup>&minus;1</sup>, mass of electron m<sub>e</sub> = 9.0 &times; 10<sup>&minus;31</sup> kg, and 1 eV = 1.6 &times; 10<sup>&minus;19</sup> J)</small></p>',
         options: { a: '5.00 eV', b: '1.25 eV', c: '2.50 eV', d: '3.75 eV' },
-        exp: 'E_photon = hc / (λe) = (6.6×10⁻³⁴ × 3×10⁸) / (330×10⁻⁹ × 1.6×10⁻¹⁹) = 3.75 eV. KE_max = h² / (2mλ_e² e) = (6.6×10⁻³⁴)² / (2 × 9×10⁻³¹ × (1.1×10⁻⁹)² × 1.6×10⁻¹⁹) = 1.25 eV. Φ = 3.75 − 1.25 = 2.50 eV.'
+        exp: '<b>Step 1:</b> E<sub>photon</sub> = hc/λ = (6.6×10<sup>−34</sup> × 3×10<sup>8</sup>) / (330×10<sup>−9</sup>) = 6.0×10<sup>−19</sup> J = 3.75 eV<br><b>Step 2:</b> सबसे तेज़ electron का KE = h²/(2mλ<sub>e</sub><sup>2</sup>) = (6.6×10<sup>−34</sup>)² / (2 × 9×10<sup>−31</sup> × (1.1×10<sup>−9</sup>)²) = 2.0×10<sup>−19</sup> J = 1.25 eV<br><b>Step 3:</b> Work function Φ = E<sub>photon</sub> − KE<sub>max</sub> = 3.75 − 1.25 = 2.50 eV<br><b style="color:#15803d">✔ Answer: (c) 2.50 eV</b>'
       },
       {
         id: 37, type: 'mcq', answer: 'c',
@@ -1858,12 +1941,12 @@
           c: 'A-III, B-IV, C-II, D-I',
           d: 'A-I, B-IV, C-II, D-III'
         },
-        exp: '2s: Total=1, Angular=0 (III). 3p: Radial=1, Angular=1 (IV). 4d: Total=3, Radial=1 (II). 5f: Angular=3, Radial=1 (I).'
+        exp: '<b>Formulae:</b> Radial nodes = n − l − 1, Angular nodes = l, Total nodes = n − 1<br><b>A (2s):</b> radial 1, angular 0, total 1 ⇒ <b>III</b><br><b>B (3p):</b> radial 1, angular 1 ⇒ <b>IV</b><br><b>C (4d):</b> radial 1, angular 2, total 3 ⇒ <b>II</b><br><b>D (5f):</b> radial 1, angular 3 ⇒ <b>I</b><br><b style="color:#15803d">✔ Answer: (c) A-III, B-IV, C-II, D-I</b>'
       },
       {
         id: 38, type: 'numerical', answer: '8',
         text: '<p>The ionization energy of a hydrogen atom in its ground state is 13.6 eV. The excitation energy (in eV) required to excite a He<sup>+</sup> ion from its first excited state to its second excited state, rounded to the nearest integer, is _______.</p>',
-        exp: 'For He⁺ (Z = 2), first excited state is n₁ = 2 and second excited state is n₂ = 3. ΔE = 13.6 × 2² × (1/2² − 1/3²) = 54.4 × (5/36) = 7.55 eV ≈ 8 eV.'
+        exp: '<b>Step 1:</b> He<sup>+</sup> में Z = 2। First excited state n = 2, second excited state n = 3।<br><b>Step 2:</b> ΔE = 13.6 Z² (1/2² − 1/3²) = 13.6 × 4 × (5/36) = 54.4 × 5/36 = 7.56 eV<br>Nearest integer = 8<br><b style="color:#15803d">✔ Answer: 8</b>'
       },
       {
         id: 39, type: 'mcq', answer: 'a',
@@ -1880,7 +1963,7 @@
           c: 'The energy order of these orbitals in a multi-electron atom is R &lt; Q &lt; P.',
           d: 'For a hydrogen atom, the energy of these orbitals follows the order Q &lt; P &lt; R.'
         },
-        exp: 'P: n−1=3, l=2 ⇒ 4d (5 m_l values). Q: l=1, n−2=2 ⇒ 4p. R: n−1=4, l=0 ⇒ 5s (s-orbitals have non-zero probability density at nucleus). Hence (a) is correct.'
+        exp: '<b>Orbitals पहचानें:</b> P: total nodes 3 = n − 1 ⇒ n = 4, angular nodes l = 2 ⇒ <b>4d</b>। Q: l = 1, radial = n − l − 1 = 2 ⇒ n = 4 ⇒ <b>4p</b>। R: total 4 = radial 4 ⇒ l = 0, n = 5 ⇒ <b>5s</b>।<br><b>(a)</b> 4d के m<sub>l</sub> = −2 … +2, यानी 5 मान ✓; s-orbital (5s) का nucleus पर probability density शून्य नहीं होता ✓ ⇒ <b>सही</b><br><b>(b)</b> Radial probability curve में maxima की संख्या = n − l: 4p (Q) = 3, 4d (P) = 2। दिया गया कथन उल्टा है ⇒ गलत<br><b>(c)</b> Multi-electron atom में (n + l): 4p = 5, 5s = 5, 4d = 6; बराबर (n + l) में छोटे n की ऊर्जा कम ⇒ Q &lt; R &lt; P। दिया गया R &lt; Q &lt; P गलत<br><b>(d)</b> H atom में ऊर्जा केवल n पर: Q = P (n = 4) &lt; R (n = 5)। दिया गया Q &lt; P &lt; R गलत<br><b style="color:#15803d">✔ Answer: (a)</b>'
       },
       {
         id: 40, type: 'mcq', answer: 'a',
@@ -1898,7 +1981,7 @@
           c: 'A-I, B-III, C-II, D-IV',
           d: 'A-III, B-II, C-I, D-IV'
         },
-        exp: 'A violates Hund\'s Rule (II), B has parallel spins in same orbital violating Pauli Exclusion (III), C fills 2p before 2s violating Aufbau (I), D is valid (IV).'
+        exp: '<b>A:</b> Carbon में 2p² के दोनों electrons एक ही 2p<sub>x</sub> orbital में paired हैं, जबकि खाली 2p<sub>y</sub>, 2p<sub>z</sub> उपलब्ध हैं ⇒ <b>Hund\'s rule violation (II)</b><br><b>B:</b> He के 1s में [↑↑] (एक ही orbital में same spin) ⇒ <b>Pauli exclusion violation (III)</b><br><b>C:</b> Li का 1s² 2s⁰ 2p¹ (कम ऊर्जा वाला 2s खाली, 2p भरा) ⇒ <b>Aufbau violation (I)</b><br><b>D:</b> N का 2p<sub>x</sub>¹ 2p<sub>y</sub>¹ 2p<sub>z</sub>¹ parallel spin के साथ सही ground state है ⇒ <b>No violation (IV)</b><br><b style="color:#15803d">✔ Answer: (a) A-II, B-III, C-I, D-IV</b>'
       },
       {
         id: 41, type: 'mcq', answer: 'a',
@@ -1909,7 +1992,7 @@
           c: frac('h<sup>2</sup>', '2&pi;<sup>2</sup> G m<sub>p</sub> m<sub>e</sub><sup>2</sup>'),
           d: frac('h<sup>2</sup>', '4&pi;<sup>2</sup> G<sup>2</sup> m<sub>p</sub> m<sub>e</sub>')
         },
-        exp: 'm_e v² / r = G m_p m_e / r² and m_e v r = h / (2π). Eliminating v gives r₁ = h² / (4π² G m_p m_e²).'
+        exp: '<b>Force balance:</b> m<sub>e</sub>v²/r = G m<sub>p</sub> m<sub>e</sub> / r² ⇒ v² = G m<sub>p</sub> / r …(i)<br><b>Bohr quantization (n = 1):</b> m<sub>e</sub> v r = h/2π ⇒ v = h / (2π m<sub>e</sub> r) …(ii)<br>(ii) का वर्ग (i) में रखें: h² / (4π² m<sub>e</sub>² r²) = G m<sub>p</sub> / r<br>⇒ r = h² / (4π² G m<sub>p</sub> m<sub>e</sub><sup>2</sup>)<br><b style="color:#15803d">✔ Answer: (a) h² / (4π² G m<sub>p</sub> m<sub>e</sub><sup>2</sup>)</b>'
       },
       {
         id: 42, type: 'mcq', answer: 'd',
@@ -1920,7 +2003,7 @@
           c: '<sup>18</sup><sub>8</sub>O<sup>1</sup><sub>1</sub>H<sup>&minus;</sup> and <sup>19</sup><sub>9</sub>F',
           d: '<sup>13</sup><sub>6</sub>C<sup>16</sup><sub>8</sub>O and <sup>14</sup><sub>7</sub>N<sup>15</sup><sub>7</sub>N'
         },
-        exp: 'For ¹³C¹⁶O: electrons = 6 + 8 = 14, neutrons = 7 + 8 = 15. For ¹⁴N¹⁵N: electrons = 7 + 7 = 14, neutrons = 7 + 8 = 15.'
+        exp: '<b>Isoelectronic</b> = समान कुल electrons, <b>Isotone</b> = समान कुल neutrons।<br><b>(a)</b> CO<sub>3</sub><sup>2−</sup>: e<sup>−</sup> = 32, n = 6 + 24 = 30; NO<sub>3</sub><sup>−</sup>: e<sup>−</sup> = 32, n = 7 + 24 = 31 ⇒ isotone नहीं<br><b>(b)</b> <sup>13</sup>C<sup>16</sup>O<sup>+</sup>: e<sup>−</sup> = 13, <sup>14</sup>N<sup>15</sup>N: e<sup>−</sup> = 14 ⇒ isoelectronic नहीं<br><b>(c)</b> OH<sup>−</sup>: e<sup>−</sup> = 10, F: e<sup>−</sup> = 9 ⇒ नहीं<br><b>(d)</b> <sup>13</sup>C<sup>16</sup>O: e<sup>−</sup> = 6 + 8 = 14, n = 7 + 8 = 15; <sup>14</sup>N<sup>15</sup>N: e<sup>−</sup> = 14, n = 7 + 8 = 15 ⇒ दोनों शर्तें पूरी ✓<br><b style="color:#15803d">✔ Answer: (d) <sup>13</sup>C<sup>16</sup>O और <sup>14</sup>N<sup>15</sup>N</b>'
       },
       {
         id: 43, type: 'mcq', answer: 'c',
@@ -1931,13 +2014,13 @@
           c: '4 &times; 10<sup>19</sup>',
           d: '5 &times; 10<sup>20</sup>'
         },
-        exp: 'Effective light power = 150 × 0.08 = 12 W. Energy per photon = hc/λ = (6.6×10⁻³⁴ × 3×10⁸)/(660×10⁻⁹) = 3 × 10⁻¹⁹ J. Photons/sec = 12 / (3 × 10⁻¹⁹) = 4 × 10¹⁹.'
+        exp: '<b>Step 1:</b> Light power = 150 × 8/100 = 12 W (J/s)<br><b>Step 2:</b> Energy प्रति photon = hc/λ = (6.6×10<sup>−34</sup> × 3×10<sup>8</sup>) / (660×10<sup>−9</sup>) = 3×10<sup>−19</sup> J<br><b>Step 3:</b> Photons/s = 12 / (3×10<sup>−19</sup>) = 4×10<sup>19</sup><br><b style="color:#15803d">✔ Answer: (c) 4 × 10<sup>19</sup></b>'
       },
       {
         id: 44, type: 'mcq', answer: 'b',
         text: '<p>An electron is confined to a one-dimensional region of length L, where L is exactly equal to the Bohr radius (a<sub>0</sub>) of a hydrogen atom. Assuming the uncertainty in its position is &Delta;x = a<sub>0</sub> and its minimum momentum is equal to the uncertainty in momentum (&Delta;p), estimate the minimum kinetic energy of the electron using Heisenberg\'s uncertainty principle (&Delta;x &middot; &Delta;p = ' + frac('h', '4&pi;') + ').<br><small>(Given: The kinetic energy of an electron in the first Bohr orbit of a hydrogen atom is 13.6 eV)</small></p>',
         options: { a: '13.6 eV', b: '3.4 eV', c: '6.8 eV', d: '27.2 eV' },
-        exp: 'In Bohr\'s 1st orbit, p₀ = h / (2π a₀) gives KE₀ = 13.6 eV. Here p_min = Δp = h / (4π a₀) = p₀ / 2. Since KE ∝ p², KE_min = 13.6 / 4 = 3.4 eV.'
+        exp: '<b>Bohr की पहली orbit:</b> mvr = h/2π ⇒ p<sub>0</sub> = mv = h / (2π a<sub>0</sub>), और KE<sub>0</sub> = 13.6 eV<br><b>यहाँ:</b> Δx = a<sub>0</sub> ⇒ Δp = h / (4π Δx) = h / (4π a<sub>0</sub>) = p<sub>0</sub>/2<br>KE ∝ p² ⇒ KE<sub>min</sub> = 13.6 × (1/2)² = 3.4 eV<br><b style="color:#15803d">✔ Answer: (b) 3.4 eV</b>'
       },
       {
         id: 45, type: 'mcq', answer: 'd',
@@ -1948,7 +2031,7 @@
           c: '5.92 BM and 5',
           d: '3.87 BM and 3'
         },
-        exp: 'Element X with maximum unpaired electrons in 3d series is Cr ([Ar] 3d⁵ 4s¹, 6 unpaired e⁻). Cr³⁺ is [Ar] 3d³ (3 unpaired e⁻). μ = √(3×5) = √15 = 3.87 BM.'
+        exp: '<b>Step 1:</b> 3d series में सबसे अधिक unpaired electrons Cr ([Ar] 3d<sup>5</sup> 4s<sup>1</sup>) में हैं (6 unpaired)।<br><b>Step 2:</b> Cr<sup>3+</sup>: पहले 4s फिर 3d से electrons निकलते हैं ⇒ [Ar] 3d<sup>3</sup> ⇒ unpaired = 3<br><b>Step 3:</b> μ = √(n(n + 2)) = √(3 × 5) = √15 = 3.87 BM<br><b style="color:#15803d">✔ Answer: (d) 3.87 BM और 3 unpaired electrons</b>'
       },
       {
         id: 46, type: 'mcq', answer: 'a',
@@ -1959,25 +2042,25 @@
           c: '&nu;<sub>0</sub> = ' + frac('k<sup>2</sup>&nu;<sub>2</sub> &minus; &nu;<sub>1</sub>', 'k<sup>2</sup> &minus; 1'),
           d: '&nu;<sub>0</sub> = ' + frac('k&nu;<sub>1</sub> &minus; &nu;<sub>2</sub>', 'k &minus; 1')
         },
-        exp: 'v₁/v₂ = 1/k ⇒ KE₂ / KE₁ = k² ⇒ (ν₂ − ν₀) / (ν₁ − ν₀) = k² ⇒ ν₀ = (k²ν₁ − ν₂) / (k² − 1).'
+        exp: '<b>Step 1:</b> KE = ½ m v² ⇒ v<sub>1</sub> : v<sub>2</sub> = 1 : k ⇒ KE<sub>2</sub> / KE<sub>1</sub> = k²<br><b>Step 2:</b> KE = h(ν − ν<sub>0</sub>) ⇒ (ν<sub>2</sub> − ν<sub>0</sub>) / (ν<sub>1</sub> − ν<sub>0</sub>) = k²<br><b>Step 3:</b> ν<sub>2</sub> − ν<sub>0</sub> = k²ν<sub>1</sub> − k²ν<sub>0</sub> ⇒ ν<sub>0</sub>(k² − 1) = k²ν<sub>1</sub> − ν<sub>2</sub><br><b style="color:#15803d">✔ Answer: (a) ν<sub>0</sub> = (k²ν<sub>1</sub> − ν<sub>2</sub>) / (k² − 1)</b>'
       },
       {
         id: 47, type: 'mcq', answer: 'd',
         text: '<p>Assuming both behave as ideal gas particles, the temperature at which the de Broglie wavelength of a helium atom becomes equal to the de Broglie wavelength of a thermal neutron at 300 K is:<br><small>(Take mass of helium atom = 4 u and mass of neutron = 1 u)</small></p>',
         options: { a: '600 K', b: '150 K', c: '1200 K', d: '75 K' },
-        exp: 'λ = h / √(3mkT). Equal λ ⇒ m_He T_He = m_n T_n ⇒ 4 × T_He = 1 × 300 ⇒ T_He = 75 K.'
+        exp: '<b>Thermal energy:</b> KE = (3/2) kT ⇒ mv = √(3mkT) ⇒ λ = h / √(3mkT)<br><b>समान λ:</b> m<sub>He</sub> T<sub>He</sub> = m<sub>n</sub> T<sub>n</sub><br>4 × T<sub>He</sub> = 1 × 300 ⇒ T<sub>He</sub> = 75 K<br><b style="color:#15803d">✔ Answer: (d) 75 K</b>'
       },
       {
         id: 48, type: 'mcq', answer: 'd',
         text: '<p>The ratio of the wavelength of the first line of the Lyman series of Be<sup>3+</sup> to the wavelength of the second line of the Balmer series of Li<sup>2+</sup> is:</p>',
         options: { a: '27 : 128', b: '5 : 48', c: '3 : 16', d: '9 : 64' },
-        exp: '1/λ₁ = R(16)(1 − 1/4) = 12R. 1/λ₂ = R(9)(1/4 − 1/16) = 27R/16. Ratio λ₁ / λ₂ = (27R/16) / (12R) = 27 / 192 = 9 : 64.'
+        exp: '<b>Formula:</b> 1/λ = R Z² (1/n<sub>1</sub><sup>2</sup> − 1/n<sub>2</sub><sup>2</sup>)<br><b>Be<sup>3+</sup> (Z = 4), Lyman की पहली line (2 → 1):</b> 1/λ<sub>1</sub> = R × 16 × (1 − 1/4) = 12R<br><b>Li<sup>2+</sup> (Z = 3), Balmer की दूसरी line (4 → 2):</b> 1/λ<sub>2</sub> = R × 9 × (1/4 − 1/16) = 27R/16<br><b>अनुपात:</b> λ<sub>1</sub> / λ<sub>2</sub> = (27R/16) / (12R) = 27/192 = 9 : 64<br><b style="color:#15803d">✔ Answer: (d) 9 : 64</b>'
       },
       {
         id: 49, type: 'mcq', answer: 'b',
         text: '<p>In a hypothetical universe, the rules governing quantum numbers are modified such that for a given principal quantum number n, the azimuthal quantum number l can take any integer value from 0 to n (inclusive). The magnetic quantum number m<sub>l</sub> and spin quantum number m<sub>s</sub> still follow the standard rules (where m<sub>l</sub> ranges from &minus;l to +l, and each orbital can hold a maximum of two electrons with opposite spins). The maximum number of electrons that can be accommodated in the third shell (n = 3) in this universe is:</p>',
         options: { a: '18', b: '32', c: '50', d: '24' },
-        exp: 'For n = 3, l = 0, 1, 2, 3. Total orbitals = 1 + 3 + 5 + 7 = 16. Max electrons = 2 × 16 = 32.'
+        exp: '<b>इस काल्पनिक नियम में n = 3 के लिए:</b> l = 0, 1, 2, 3 (s, p, d, f)<br>Orbitals = 1 + 3 + 5 + 7 = 16; हर orbital में अधिकतम 2 electrons<br>अधिकतम electrons = 16 × 2 = 32<br><b style="color:#15803d">✔ Answer: (b) 32</b>'
       },
       {
         id: 50, type: 'mcq', answer: 'c',
@@ -1988,7 +2071,7 @@
           c: 'The e/m ratio of cathode rays is independent of the gas taken, whereas that of anode rays depends on the nature of the gas and is maximum when hydrogen gas is used.',
           d: 'The e/m ratio of cathode rays depends on the nature of the gas, whereas that of anode rays is independent of the gas taken.'
         },
-        exp: 'Cathode rays consist of universal electrons (constant e/m). Anode rays are positive gaseous ions whose mass depends on the gas; H⁺ has the smallest mass and hence maximum e/m.'
+        exp: '<b>Cathode rays:</b> ये electrons की धारा हैं, जिनका e/m गैस की प्रकृति पर निर्भर नहीं करता (universal)।<br><b>Anode rays:</b> ये गैस के धनायन हैं, इसलिए e/m गैस पर निर्भर करता है। Hydrogen का H<sup>+</sup> सबसे हल्का है, इसलिए उसका e/m सबसे अधिक होता है।<br><b style="color:#15803d">✔ Answer: (c) Cathode rays का e/m गैस से स्वतंत्र है, anode rays का गैस पर निर्भर है और hydrogen में अधिकतम है</b>'
       }
     ];
 
@@ -2016,13 +2099,16 @@
       return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
     }
 
-    var REQUIRED_ACCESS_PIN = "Anku EBR CHE 01#";
+    var REQUIRED_ACCESS_PIN = "Anku EBR CHE 01";
 
-    var GOOGLE_OAUTH_CLIENT_ID = "";
+    /* Login: sirf Error Book Refresh website ka asli Google (Firebase) login.
+       Website login ke baad yeh key set karti hai; is test me alag/nakli login nahi hai. */
     var GOOGLE_SESSION_KEY = "ebr_google_verified_user_v1";
+    var WEBSITE_HOME = "../../../index.html";
     var googleVerifiedUser = null;
 
     function loadSavedGoogleSession() {
+      googleVerifiedUser = null;
       try {
         var raw = localStorage.getItem(GOOGLE_SESSION_KEY);
         if (raw) {
@@ -2034,18 +2120,6 @@
       } catch (e) {
         googleVerifiedUser = null;
       }
-      renderGoogleAuthUI();
-    }
-
-    function setVerifiedGoogleUser(userObj) {
-      googleVerifiedUser = userObj;
-      try {
-        if (userObj) {
-          localStorage.setItem(GOOGLE_SESSION_KEY, JSON.stringify(userObj));
-        } else {
-          localStorage.removeItem(GOOGLE_SESSION_KEY);
-        }
-      } catch (e) {}
       renderGoogleAuthUI();
     }
 
@@ -2066,10 +2140,10 @@
 
       if (gateMsg) {
         if (isLoggedIn) {
-          gateMsg.textContent = "Continue with Google लॉगिन पूरा है — अब Open / Start Test दबाकर टेस्ट खोलें।";
+          gateMsg.textContent = "वेबसाइट का Google लॉगिन पूरा है — अब Access PIN डालकर Start Test दबाएँ।";
           gateMsg.className = "auth-notice ready-msg";
         } else {
-          gateMsg.textContent = "पहले Continue with Google पर टैप कर लॉगिन करें, तब Open दब पाएगा।";
+          gateMsg.textContent = "पहले Error Book Refresh वेबसाइट पर Continue with Google से लॉगिन करें, फिर Test Series से यह टेस्ट खोलें।";
           gateMsg.className = "auth-notice";
         }
       }
@@ -2080,101 +2154,36 @@
       var titleEl = document.getElementById("google-auth-title");
       var subEl = document.getElementById("google-auth-sub");
       var loginBtn = document.getElementById("btn-google-login");
-      var logoutBtn = document.getElementById("btn-google-logout");
 
-      if (!titleEl || !subEl || !loginBtn || !logoutBtn) return;
+      if (!titleEl || !subEl || !loginBtn) return;
 
       if (googleVerifiedUser && googleVerifiedUser.email) {
         if (bannerEl) bannerEl.classList.add("logged-in");
-        titleEl.textContent = "Continue with Google लॉगिन हो चुका है: " + (googleVerifiedUser.name || googleVerifiedUser.email);
-        subEl.textContent = googleVerifiedUser.email + " • अब Open / Start Test दबाने पर टेस्ट खुल जाएगा।";
+        titleEl.textContent = "Google लॉगिन हो चुका है: " + (googleVerifiedUser.name || googleVerifiedUser.email);
+        subEl.textContent = googleVerifiedUser.email + " • अब Access PIN डालकर Start Test दबाएँ।";
         subEl.className = "google-status-sub verified";
         loginBtn.classList.add("hidden");
-        logoutBtn.classList.remove("hidden");
       } else {
         if (bannerEl) bannerEl.classList.remove("logged-in");
-        titleEl.textContent = "पहले Continue with Google से लॉगिन करें";
-        subEl.textContent = "पहले Continue with Google पर टैप कर लॉगिन करें, तब Open दब पाएगा।";
+        titleEl.textContent = "पहले वेबसाइट पर Google से लॉगिन करें";
+        subEl.textContent = "लॉगिन Error Book Refresh वेबसाइट के ऊपर Continue with Google से होता है।";
         subEl.className = "google-status-sub";
         loginBtn.classList.remove("hidden");
-        logoutBtn.classList.add("hidden");
       }
       syncOpenTestButtonState();
     }
 
-    function decodeJwtPayload(token) {
+    function goToWebsiteLogin() {
       try {
-        var parts = token.split(".");
-        if (parts.length < 2) return null;
-        var base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-        var jsonPayload = decodeURIComponent(
-          atob(base64)
-            .split("")
-            .map(function (c) {
-              return "%" + ("00" + c.charCodeAt(0).toString(16)).slice(-2);
-            })
-            .join("")
-        );
-        return JSON.parse(jsonPayload);
+        (window.top || window).location.href = WEBSITE_HOME;
       } catch (e) {
-        return null;
+        window.location.href = WEBSITE_HOME;
       }
     }
 
-    function handleGoogleCredentialResponse(response) {
-      if (!response || !response.credential) return;
-      var payload = decodeJwtPayload(response.credential);
-      if (payload && payload.email) {
-        setVerifiedGoogleUser({
-          email: payload.email,
-          name: payload.name || payload.email,
-          sub: payload.sub || ""
-        });
-      }
-    }
-
-    function triggerGoogleLogin() {
-      var gateMsg = document.getElementById("auth-gate-msg");
-      if (GOOGLE_OAUTH_CLIENT_ID && window.google && window.google.accounts && window.google.accounts.id) {
-        window.google.accounts.id.initialize({
-          client_id: GOOGLE_OAUTH_CLIENT_ID,
-          callback: handleGoogleCredentialResponse
-        });
-        window.google.accounts.id.prompt();
-        return;
-      }
-
-      var enteredEmail = prompt("अपना Google Account Email दर्ज करें (उदा. name@gmail.com):");
-      if (!enteredEmail) {
-        if (gateMsg) {
-          gateMsg.textContent = "बिना Google लॉगिन किए टेस्ट नहीं खुलेगा।";
-        }
-        return;
-      }
-      var cleanEmail = enteredEmail.trim().toLowerCase();
-      var gmailRegex = /^[a-z0-9._%+-]+@(gmail\.com|googlemail\.com)$/i;
-      if (!gmailRegex.test(cleanEmail)) {
-        if (gateMsg) {
-          gateMsg.textContent = "कृपया मान्य Google account (@gmail.com) दर्ज करें।";
-        }
-        return;
-      }
-      var displayName = cleanEmail.split("@")[0];
-      setVerifiedGoogleUser({
-        email: cleanEmail,
-        name: displayName,
-        sub: "local-google-session"
-      });
-    }
-
-    function signOutGoogleUser() {
-      setVerifiedGoogleUser(null);
-      if (window.google && window.google.accounts && window.google.accounts.id && GOOGLE_OAUTH_CLIENT_ID) {
-        try {
-          window.google.accounts.id.disableAutoSelect();
-        } catch (e) {}
-      }
-    }
+    window.addEventListener("storage", function (e) {
+      if (e.key === GOOGLE_SESSION_KEY) loadSavedGoogleSession();
+    });
 
     document.addEventListener("DOMContentLoaded", function () {
       loadSavedGoogleSession();
@@ -2537,6 +2546,96 @@
       renderReview('all');
     }
 
+    var solutionIndex = 0;
+
+    function openSolutionMode() {
+      if (!evaluated.length) return;
+      solutionIndex = 0;
+      document.querySelector('.score-card').classList.add('hidden');
+      document.querySelector('#result-screen .review-card').classList.add('hidden');
+      document.getElementById('solution-mode').classList.remove('hidden');
+      renderSolutionQuestion();
+      renderSolutionPalette();
+      document.getElementById('result-screen').scrollTop = 0;
+    }
+
+    function closeSolutionMode() {
+      document.getElementById('solution-mode').classList.add('hidden');
+      document.getElementById('solution-palette-sidebar').classList.remove('open');
+      document.querySelector('.score-card').classList.remove('hidden');
+      document.querySelector('#result-screen .review-card').classList.remove('hidden');
+    }
+
+    function moveSolution(step) {
+      var next = solutionIndex + step;
+      if (next < 0 || next >= evaluated.length) return;
+      solutionIndex = next;
+      renderSolutionQuestion();
+      renderSolutionPalette();
+    }
+
+    function goToSolution(index) {
+      if (index < 0 || index >= evaluated.length) return;
+      solutionIndex = index;
+      renderSolutionQuestion();
+      renderSolutionPalette();
+      document.getElementById('solution-palette-sidebar').classList.remove('open');
+    }
+
+    function toggleSolutionPalette() {
+      document.getElementById('solution-palette-sidebar').classList.toggle('open');
+    }
+
+    function renderSolutionPalette() {
+      var html = '';
+      for (var i = 0; i < evaluated.length; i++) {
+        var item = evaluated[i];
+        var cls = item.status === 'correct' ? 'solution-correct' :
+          (item.status === 'incorrect' ? 'solution-wrong' : 'solution-unattempted');
+        html += '<button type="button" class="pal-btn ' + cls + (i === solutionIndex ? ' current-q' : '') + '" onclick="goToSolution(' + i + ')" aria-label="Open solution question ' + (i + 1) + '">' + (i + 1) + '</button>';
+      }
+      document.getElementById('solution-palette-grid').innerHTML = html;
+    }
+
+    function renderSolutionQuestion() {
+      var item = evaluated[solutionIndex];
+      if (!item) return;
+      var q = item.q;
+      var answerHtml = '';
+      if (q.type === 'mcq') {
+        answerHtml = '<div class="rev-opts">';
+        var keys = ['a','b','c','d'];
+        for (var k = 0; k < keys.length; k++) {
+          var key = keys[k];
+          var isCorrect = key === q.answer;
+          var isUserWrong = key === item.uAns && !isCorrect;
+          var cls = isCorrect ? ' ans-key' : (isUserWrong ? ' user-wrong' : '');
+          var tag = isCorrect
+            ? '<strong style="color:#15803d;">✓ Correct Answer</strong>'
+            : (isUserWrong ? '<strong style="color:#dc2626;">✗ Your Answer</strong>' : '');
+          answerHtml += '<div class="rev-opt' + cls + '"><span><strong>(' + key + ')</strong> ' + q.options[key] + '</span>' + tag + '</div>';
+        }
+        answerHtml += '</div>';
+      } else {
+        answerHtml = '<div class="solution-answer-line">Your Answer: <strong>' +
+          (item.uAns !== null && String(item.uAns).trim() !== '' ? item.uAns : 'Not Attempted') +
+          '</strong> &nbsp; | &nbsp; Correct Answer: <strong style="color:#15803d;">' + q.answer + '</strong></div>';
+      }
+      var statusText = item.status === 'correct' ? 'Correct' : (item.status === 'incorrect' ? 'Incorrect' : 'Unattempted');
+      document.getElementById('solution-question-content').innerHTML =
+        '<div class="review-item ' + (item.status === 'correct' ? 'is-correct' : (item.status === 'incorrect' ? 'is-wrong' : '')) + '">' +
+          '<div class="review-item-top"><strong style="font-size:1rem;color:#1e1b4b;">Question ' + q.id + '</strong>' +
+          '<span style="font-weight:700;">' + statusText + ' · ' + (item.marks > 0 ? '+' : '') + item.marks + ' marks</span></div>' +
+          '<div class="solution-question-text">' + q.text + '</div>' +
+          answerHtml +
+          '<div class="exp-box"><strong>📘 Detailed Solution</strong><br>' + (q.exp || 'Solution is not available for this question.') + '</div>' +
+        '</div>';
+      document.getElementById('solution-counter').textContent = 'Question ' + (solutionIndex + 1) + ' of ' + evaluated.length;
+      document.getElementById('solution-prev').disabled = solutionIndex === 0;
+      document.getElementById('solution-next').disabled = solutionIndex === evaluated.length - 1;
+      document.getElementById('solution-question-content').scrollTop = 0;
+    }
+
     function renderReview(filter) {
       var btns = document.querySelectorAll('#filter-buttons .filter-btn');
       for (var b = 0; b < btns.length; b++) {
@@ -2592,7 +2691,7 @@
           '</div>' +
           '<div>' + q.text + '</div>' +
           ansBlock +
-          '<div class="exp-box"><strong>Solution Note:</strong> ' + q.exp + '</div>' +
+          '<div class="exp-box"><strong>📘 Detailed Solution</strong><br>' + q.exp + '</div>' +
           '</div>';
       }
 
@@ -2616,9 +2715,139 @@
       var errEl = document.getElementById('pin-error-msg');
       if (pinInput) pinInput.value = "";
       if (errEl) errEl.textContent = "";
+      document.getElementById('solution-mode').classList.add('hidden');
+      document.getElementById('solution-palette-sidebar').classList.remove('open');
+      document.querySelector('.score-card').classList.remove('hidden');
+      document.querySelector('#result-screen .review-card').classList.remove('hidden');
       document.getElementById('result-screen').classList.add('hidden');
       document.getElementById('start-screen').classList.remove('hidden');
     }
   </script>
+
+  <script>
+    (function isolateActiveSectionOnly() {
+      var SECTION_SELECTORS = [
+        '[data-section]',
+        '[data-tab]',
+        '[data-view]',
+        '.section-panel',
+        '.tab-panel',
+        '.exam-section',
+        'section[id]'
+      ];
+
+      var NOISE_SELECTORS = [
+        '[class*="privacy"]',
+        '[id*="privacy"]',
+        '[data-section*="privacy"]',
+        '[class*="cookie"]',
+        '[id*="cookie"]',
+        '[class*="news"]',
+        '[id*="news"]',
+        '[data-section*="news"]',
+        '[class*="official"]',
+        '[id*="official"]',
+        '[data-section*="official"]',
+        '[class*="update"]',
+        '[id*="update"]',
+        '[data-section*="update"]',
+        '[class*="all-exams"]',
+        '[id*="all-exams"]',
+        '[class*="other-exams"]',
+        '[id*="other-exams"]',
+        '[class*="exam-list"]',
+        '[id*="exam-list"]',
+        '[class*="jee-updates"]',
+        '[id*="jee-updates"]'
+      ];
+
+      function normalizeKey(val) {
+        return String(val || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-');
+      }
+
+      function getRequestedSection() {
+        try {
+          var params = new URLSearchParams(window.location.search || '');
+          var qSec = params.get('section') || params.get('tab') || params.get('view') || params.get('category');
+          if (qSec) return normalizeKey(qSec);
+        } catch (e) {}
+
+        var hash = String(window.location.hash || '').replace(/^#/, '');
+        if (hash) {
+          hash = hash.replace(/^\/+/, '').split('&')[0];
+          if (hash.indexOf('=') !== -1) {
+            hash = hash.split('=')[1];
+          }
+          if (hash) return normalizeKey(hash);
+        }
+        return 'test-series';
+      }
+
+      function isCoreTestAppNode(el) {
+        if (!el || !el.tagName) return false;
+        var id = String(el.id || '').toLowerCase();
+        return (
+          id === 'start-screen' ||
+          id === 'exam-screen' ||
+          id === 'result-screen' ||
+          id === 'submit-modal' ||
+          Boolean(el.closest && el.closest('#start-screen, #exam-screen, #result-screen, #submit-modal'))
+        );
+      }
+
+      function applySingleSectionMode() {
+        var activeKey = getRequestedSection();
+
+        // 1. Hide noise blocks (privacy settings/panels, JEE news/official updates, extra exam lists)
+        for (var i = 0; i < NOISE_SELECTORS.length; i++) {
+          var matches = document.querySelectorAll(NOISE_SELECTORS[i]);
+          for (var j = 0; j < matches.length; j++) {
+            var node = matches[j];
+            if (!isCoreTestAppNode(node)) {
+              node.style.setProperty('display', 'none', 'important');
+            }
+          }
+        }
+
+        // 2. If host page has multiple named section containers, show only the active/selected one
+        var candidates = document.querySelectorAll('[data-section], [data-tab], [data-view]');
+        if (candidates.length > 0) {
+          var matchedAny = false;
+          for (var c = 0; c < candidates.length; c++) {
+            var cand = candidates[c];
+            var candKey = normalizeKey(
+              cand.getAttribute('data-section') ||
+              cand.getAttribute('data-tab') ||
+              cand.getAttribute('data-view')
+            );
+            if (candKey === activeKey || (activeKey === 'test-series' && (candKey.indexOf('test') !== -1 || candKey.indexOf('mock') !== -1))) {
+              cand.style.removeProperty('display');
+              matchedAny = true;
+            } else if (!isCoreTestAppNode(cand)) {
+              cand.style.setProperty('display', 'none', 'important');
+            }
+          }
+          if (!matchedAny) {
+            for (var m = 0; m < candidates.length; m++) {
+              var fallbackCand = candidates[m];
+              var fKey = normalizeKey(
+                fallbackCand.getAttribute('data-section') ||
+                fallbackCand.getAttribute('data-tab') ||
+                fallbackCand.getAttribute('data-view')
+              );
+              if (fKey.indexOf('test') !== -1 || fKey.indexOf('mock') !== -1 || fKey.indexOf('chemistry') !== -1) {
+                fallbackCand.style.removeProperty('display');
+              }
+            }
+          }
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', applySingleSectionMode);
+      window.addEventListener('hashchange', applySingleSectionMode);
+      window.addEventListener('popstate', applySingleSectionMode);
+    })();
+  </script>
 </body>
+
 </html>
