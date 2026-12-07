@@ -303,94 +303,6 @@
       min-height: 18px;
     }
 
-        .google-auth-card {
-      background: #fffbeb;
-      border: 1.5px solid #f59e0b;
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-    .google-auth-card.logged-in {
-      background: #f0fdf4;
-      border-color: #22c55e;
-    }
-    .google-user-info {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      font-size: 0.88rem;
-    }
-    .google-user-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      color: #0f172a;
-    }
-    .google-status-sub {
-      font-size: 0.8rem;
-      color: #92400e;
-      font-weight: 600;
-    }
-    .google-status-sub.verified {
-      color: #15803d;
-      font-weight: 700;
-    }
-    .btn-google-signin {
-      background: #ffffff;
-      color: #0f172a;
-      border: 1.5px solid #4338ca;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: background 0.15s, border-color 0.15s;
-    }
-    .btn-google-signin:hover {
-      background: #eef2ff;
-      border-color: #312e81;
-    }
-    .btn-google-signout {
-      background: #ffffff;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-      padding: 7px 12px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-google-signout:hover {
-      background: #fef2f2;
-    }
-    .btn-start.locked-btn {
-      background: #94a3b8;
-      box-shadow: none;
-      cursor: not-allowed;
-      opacity: 0.75;
-    }
-    .btn-start.locked-btn:hover {
-      background: #94a3b8;
-    }
-    .auth-notice {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: #dc2626;
-      margin-top: 8px;
-      min-height: 20px;
-    }
-    .auth-notice.ready-msg {
-      color: #15803d;
-    }
 
     /* ==================== PALETTE STATUS BADGES ==================== */
     .p-badge {
@@ -1173,19 +1085,6 @@
       </div>
 
       <div class="start-body">
-        <div id="google-auth-banner" class="google-auth-card">
-          <div class="google-user-info">
-            <span id="google-auth-title" class="google-user-badge">पहले Continue with Google से लॉगिन करें</span>
-            <span id="google-auth-sub" class="google-status-sub">पहले Continue with Google पर टैप कर लॉगिन करें, तब Open / Start Test दब पाएगा।</span>
-          </div>
-          <div id="google-auth-actions" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <button type="button" id="btn-google-login" class="btn-google-signin" onclick="goToWebsiteLogin()">
-              <span style="font-weight:800;color:#1d4ed8;">G</span>
-              <span>वेबसाइट पर Login करें</span>
-            </button>
-          </div>
-        </div>
-
         <div class="stats-grid">
           <div class="stat-box">
             <div class="stat-label">Total Questions</div>
@@ -1213,7 +1112,7 @@
           <div class="inst-section">
             <h3>Important Test Instructions</h3>
             <ul>
-              <li>Click <strong>Start Test Now</strong> below to begin your <strong>2-hour (120 minutes)</strong> countdown timer immediately.</li>
+              <li>Enter your <strong>Access PIN / Passcode</strong> and click <strong>Start Test Now</strong> below to begin your <strong>2-hour (120 minutes)</strong> countdown timer immediately.</li>
               <li>When the clock reaches <strong>00:00:00</strong>, the exam will automatically submit and display your score report.</li>
               <li><strong>Marking Scheme:</strong> Single Choice MCQs carry <strong>+4</strong> for correct and <strong>-1</strong> for incorrect responses. Numerical Value questions (Q5, Q10, Q13, Q30, Q35, Q38) carry <strong>+4</strong> for correct and <strong>0</strong> for wrong answers.</li>
               <li>Use <strong>Save &amp; Next</strong>, <strong>Previous</strong>, or the <strong>Question Palette (1–50)</strong> to move freely across questions.</li>
@@ -1254,10 +1153,9 @@
               <input type="password" id="access-pin-input" class="pin-input" placeholder="Enter PIN..." autocomplete="off" onkeydown="if(event.key==='Enter'){startTest();}" />
               <div id="pin-error-msg" class="pin-error"></div>
             </div>
-            <div id="auth-gate-msg" class="auth-notice"></div>
           </div>
-          <button type="button" id="btn-start-test" class="btn-start locked-btn" aria-disabled="true" onclick="handleStartButtonClick()">
-            Open / Start Test Now &rarr;
+          <button type="button" id="btn-start-test" class="btn-start" onclick="startTest()">
+            Start Test Now &rarr;
           </button>
         </div>
       </div>
@@ -2101,123 +1999,10 @@
 
     var REQUIRED_ACCESS_PIN = "Anku EBR CHE 01";
 
-    /* Login: sirf Error Book Refresh website ka asli Google (Firebase) login.
-       Website login ke baad yeh key set karti hai; is test me alag/nakli login nahi hai. */
-    var GOOGLE_SESSION_KEY = "ebr_google_verified_user_v1";
-    var WEBSITE_HOME = "../../../index.html";
-    var googleVerifiedUser = null;
-
-    function loadSavedGoogleSession() {
-      googleVerifiedUser = null;
-      try {
-        var raw = localStorage.getItem(GOOGLE_SESSION_KEY);
-        if (raw) {
-          var parsed = JSON.parse(raw);
-          if (parsed && parsed.email) {
-            googleVerifiedUser = parsed;
-          }
-        }
-      } catch (e) {
-        googleVerifiedUser = null;
-      }
-      renderGoogleAuthUI();
-    }
-
-    function syncOpenTestButtonState() {
-      var startBtn = document.getElementById("btn-start-test");
-      var gateMsg = document.getElementById("auth-gate-msg");
-      var isLoggedIn = Boolean(googleVerifiedUser && googleVerifiedUser.email);
-
-      if (startBtn) {
-        if (isLoggedIn) {
-          startBtn.classList.remove("locked-btn");
-          startBtn.setAttribute("aria-disabled", "false");
-        } else {
-          startBtn.classList.add("locked-btn");
-          startBtn.setAttribute("aria-disabled", "true");
-        }
-      }
-
-      if (gateMsg) {
-        if (isLoggedIn) {
-          gateMsg.textContent = "वेबसाइट का Google लॉगिन पूरा है — अब Access PIN डालकर Start Test दबाएँ।";
-          gateMsg.className = "auth-notice ready-msg";
-        } else {
-          gateMsg.textContent = "पहले Error Book Refresh वेबसाइट पर Continue with Google से लॉगिन करें, फिर Test Series से यह टेस्ट खोलें।";
-          gateMsg.className = "auth-notice";
-        }
-      }
-    }
-
-    function renderGoogleAuthUI() {
-      var bannerEl = document.getElementById("google-auth-banner");
-      var titleEl = document.getElementById("google-auth-title");
-      var subEl = document.getElementById("google-auth-sub");
-      var loginBtn = document.getElementById("btn-google-login");
-
-      if (!titleEl || !subEl || !loginBtn) return;
-
-      if (googleVerifiedUser && googleVerifiedUser.email) {
-        if (bannerEl) bannerEl.classList.add("logged-in");
-        titleEl.textContent = "Google लॉगिन हो चुका है: " + (googleVerifiedUser.name || googleVerifiedUser.email);
-        subEl.textContent = googleVerifiedUser.email + " • अब Access PIN डालकर Start Test दबाएँ।";
-        subEl.className = "google-status-sub verified";
-        loginBtn.classList.add("hidden");
-      } else {
-        if (bannerEl) bannerEl.classList.remove("logged-in");
-        titleEl.textContent = "पहले वेबसाइट पर Google से लॉगिन करें";
-        subEl.textContent = "लॉगिन Error Book Refresh वेबसाइट के ऊपर Continue with Google से होता है।";
-        subEl.className = "google-status-sub";
-        loginBtn.classList.remove("hidden");
-      }
-      syncOpenTestButtonState();
-    }
-
-    function goToWebsiteLogin() {
-      try {
-        (window.top || window).location.href = WEBSITE_HOME;
-      } catch (e) {
-        window.location.href = WEBSITE_HOME;
-      }
-    }
-
-    window.addEventListener("storage", function (e) {
-      if (e.key === GOOGLE_SESSION_KEY) loadSavedGoogleSession();
-    });
-
-    document.addEventListener("DOMContentLoaded", function () {
-      loadSavedGoogleSession();
-    });
-
-
-    function handleStartButtonClick() {
-      var gateMsg = document.getElementById('auth-gate-msg');
-      if (!googleVerifiedUser || !googleVerifiedUser.email) {
-        if (gateMsg) {
-          gateMsg.textContent = "पहले Continue with Google पर टैप कर लॉगिन करें, तब Open दब पाएगा।";
-          gateMsg.className = "auth-notice";
-        }
-        return;
-      }
-      startTest();
-    }
-
     function startTest() {
       var pinInput = document.getElementById('access-pin-input');
       var errEl = document.getElementById('pin-error-msg');
-      var gateMsg = document.getElementById('auth-gate-msg');
       var enteredPin = pinInput ? pinInput.value.trim() : "";
-
-      if (!googleVerifiedUser || !googleVerifiedUser.email) {
-        if (gateMsg) {
-          gateMsg.textContent = "पहले Continue with Google पर टैप कर लॉगिन करें, तब Open दब पाएगा।";
-          gateMsg.className = "auth-notice";
-        }
-        return;
-      }
-      if (gateMsg) {
-        gateMsg.textContent = "";
-      }
 
       if (enteredPin !== REQUIRED_ACCESS_PIN) {
         if (errEl) {
