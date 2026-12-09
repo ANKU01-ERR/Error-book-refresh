@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://ankukr824207-hub.github.io/Error-book-refresh/sitemap.xml
+Sitemap: https://anku01-err.github.io/Error-book-refresh/sitemap.xml
