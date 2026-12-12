@@ -1088,6 +1088,74 @@ body.theme-bw .tile,body.theme-bw .card,body.theme-bw .panel,body.theme-bw .entr
 @media(max-width:760px){.ebr-upgrade-grid{grid-template-columns:1fr}.ebr-glow-card{padding:18px}.ebr-home-mark{display:none}}
 </style>
 
+
+<style id="ebr-index9-redesign">
+/* Compact post-login workspace */
+#ebrAppShell.ebr-show{background:#03060d!important;color:#eef5ff!important}
+#ebrAppShell.ebr-show header,#ebrAppShell.ebr-show .top-nav{display:none!important}
+#ebrAppShell.ebr-show #ebrTop{max-width:none!important;margin:0 18px 12px 248px!important;padding:8px 14px!important;background:#070d18!important;border:1px solid #18364b!important;border-radius:0 0 14px 14px!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;text-align:left!important;min-height:54px}
+#ebrAppShell.ebr-show #ebrGreeting{font-size:17px!important;margin:0!important;color:#f4f8ff!important}
+#ebrAppShell.ebr-show #ebrExamToggle{padding:7px 13px!important;font-size:12px!important}
+#ebrAppShell.ebr-show #ebrExamBar{z-index:15000}
+#ebrAppShell.ebr-show #googleLogout{margin-left:auto!important;padding:7px 10px!important;border:1px solid #28536b!important;border-radius:9px!important;background:#0b1c2c!important;color:#fff!important;font-size:11px!important}
+#ebrAppShell.ebr-show main{margin-left:230px!important;padding:8px 18px 30px!important;max-width:none!important}
+#ebrAppShell.ebr-show #ebrSidebar{background:#050912!important;border-right:1px solid #18364b!important;padding:12px 9px!important}
+#ebrAppShell.ebr-show #ebrSidebar .ebr-brand{display:flex;align-items:center;gap:10px;font-size:15px;padding:7px 6px 12px!important;color:#f5f9ff!important}
+#ebrAppShell.ebr-show .ebr-brand-logo{width:34px!important;height:34px!important;object-fit:contain!important;flex:0 0 34px}
+#ebrAppShell.ebr-show #ebrSidebar button.ebr-nav{font-size:13px!important;padding:10px 11px!important;color:#d9e7f5!important;border:1px solid transparent!important}
+#ebrAppShell.ebr-show #ebrSidebar button.ebr-nav:hover{background:#0c1a2a!important;border-color:#24536c!important}
+#ebrAppShell.ebr-show #ebrSidebar button.ebr-nav.active{background:#10253a!important;color:#fff!important;border-color:#28728f!important}
+#ebrAppShell.ebr-show #homeScreen>*:not(#ebrDashboardV9){display:none!important}
+#ebrDashboardV9{display:block!important;max-width:1280px;margin:8px auto 32px;color:#f2f7ff}
+#ebrDashboardV9>.hero-art{display:block!important;height:clamp(145px,20vw,230px)!important;margin:0 0 16px!important;background-size:cover!important;background-position:center 42%!important;border-radius:14px!important}
+.ebr-v9-welcome{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:8px 0 22px;padding:20px 22px;border:1px solid #173c54;border-radius:16px;background:linear-gradient(110deg,#081421,#09101c)}
+.ebr-v9-eyebrow{font-size:10px;letter-spacing:2px;font-weight:800;color:#42d8f2}
+.ebr-v9-welcome h2{font-size:clamp(23px,3vw,32px);margin:7px 0 3px;color:#fff!important}
+.ebr-v9-welcome p{margin:0;color:#9fb4c9!important;font-size:13px}
+.ebr-v9-exam{font-size:11px;letter-spacing:1px;border:1px solid #28617b;color:#9beaff;padding:8px 12px;border-radius:30px}
+.ebr-v9-main-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ebr-v9-tile{min-height:132px;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;padding:18px;border-radius:15px;border:1px solid #25445c;background:#0a1421;color:#f6f9ff;cursor:pointer;transition:transform .18s,border-color .18s,box-shadow .18s}
+.ebr-v9-tile:hover{transform:translateY(-3px);border-color:#40d8f5;box-shadow:0 0 18px #00bce52b}
+.ebr-v9-tile>span{font-size:25px}.ebr-v9-tile b{font-size:16px}.ebr-v9-tile small{font-size:12px;color:#9eb2c8}
+.ebr-v9-tile.blue{border-left:3px solid #37b9f2}.ebr-v9-tile.purple{border-left:3px solid #9d82ff}.ebr-v9-tile.green{border-left:3px solid #35d39a}.ebr-v9-tile.orange{border-left:3px solid #ffb35c}.ebr-v9-tile.pink{border-left:3px solid #f17bb4}.ebr-v9-tile.cyan{border-left:3px solid #43dce5}
+.ebr-v9-wide{margin-top:18px;padding:18px;border:1px solid #1b3c53;border-radius:15px;background:#070e19}
+.ebr-v9-section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.ebr-v9-section-head h3{margin:4px 0 0;color:#fff!important;font-size:19px}.ebr-v9-section-head small{color:#8fa8c0;font-size:11px}
+.ebr-v9-link-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ebr-v9-link-grid button{min-height:54px;padding:12px;border:1px solid #23465f;border-radius:10px;background:#0c1b2b;color:#eaf5ff;font-weight:700;cursor:pointer;text-align:left}
+.ebr-v9-link-grid button:hover{border-color:#3bd4ee;background:#10263a}
+#ebrAppShell.ebr-show #ebrFocusCard{position:fixed!important;right:16px!important;bottom:16px!important;top:auto!important;left:auto!important;width:270px!important;max-width:calc(100vw - 32px)!important;z-index:18000!important;margin:0!important;padding:13px!important;background:#071321!important;border:1px solid #26b7d8!important;border-radius:14px!important;box-shadow:0 8px 35px #000b,0 0 18px #00bce533!important}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-card-top{margin-bottom:4px}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-card-icon{font-size:16px}
+#ebrAppShell.ebr-show #ebrFocusCard h3{font-size:14px;margin:4px 0;color:#fff!important}
+#ebrAppShell.ebr-show #ebrFocusCard>p{display:none!important}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-timer-display{font-size:31px!important;line-height:1.15;margin:7px 0;color:#fff!important}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-timer-controls{display:flex;gap:5px;flex-wrap:wrap}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-time-label{display:none}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-timer-controls input{width:55px!important;padding:6px!important;font-size:12px}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-timer-controls button{font-size:11px;padding:7px 8px}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-focus-status{font-size:10px;margin-top:6px;min-height:12px}
+#ebrAppShell.ebr-show .ebr-live-dot{font-size:9px}
+#ebrAppShell.ebr-show .feature-storyboard,#ebrAppShell.ebr-show .iit-panel,#ebrAppShell.ebr-show .iit-grid,#ebrAppShell.ebr-show .iit-photo{display:none!important}
+#ebrAppShell.ebr-show footer.ebr-v9-footer{display:block!important;margin:28px 0 0 230px;padding:24px 20px 90px;text-align:center;background:#050912!important;color:#aabbd0!important;border-top:1px solid #1b3b52}
+.ebr-v9-footer .ebr-footer-links{display:flex;justify-content:center;gap:10px 18px;flex-wrap:wrap;margin:12px 0}
+.ebr-v9-footer button{border:0;background:none;color:#bdeaff;text-decoration:underline;cursor:pointer;font:inherit;font-size:12px}
+.ebr-v9-footer p{margin:7px 0;color:#9eb0c4!important;font-size:12px}
+html[data-theme="light"] #ebrAppShell.ebr-show{background:#f4f7fb!important;color:#111827!important}
+html[data-theme="light"] #ebrAppShell.ebr-show #ebrTop,html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-welcome,html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-wide{background:#fff!important;border-color:#b8c6d8!important}
+html[data-theme="light"] #ebrAppShell.ebr-show #googleLogout{background:#f7f9fc!important;color:#111827!important;border-color:#aebed1!important}
+html[data-theme="light"] #ebrAppShell.ebr-show #ebrGreeting,html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-welcome h2,html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-section-head h3{color:#111827!important}
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-welcome p,html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-section-head small{color:#43536a!important}
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile{background:#fff!important;color:#111827!important;border-color:#aebed1!important}
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile small{color:#40516a!important}
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-link-grid button{background:#f7f9fc!important;color:#111827!important;border-color:#aebed1!important}
+html[data-theme="light"] #ebrAppShell.ebr-show #ebrFocusCard{background:#fff!important;border-color:#177e9c!important}
+html[data-theme="light"] #ebrAppShell.ebr-show #ebrFocusCard h3,html[data-theme="light"] #ebrAppShell.ebr-show #ebrFocusCard .ebr-timer-display{color:#111827!important}
+html[data-theme="light"] #ebrAppShell.ebr-show footer.ebr-v9-footer{background:#fff!important;color:#334155!important;border-color:#b8c6d8!important}
+html[data-theme="light"] #ebrAppShell.ebr-show footer.ebr-v9-footer p{color:#334155!important}
+@media(max-width:850px){#ebrAppShell.ebr-show #ebrTop{margin-left:12px!important}#ebrAppShell.ebr-show main{margin-left:0!important;padding:8px 12px 28px!important}.ebr-v9-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ebr-v9-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#ebrAppShell.ebr-show footer.ebr-v9-footer{margin-left:0}}
+@media(max-width:520px){.ebr-v9-welcome{padding:15px;align-items:flex-start}.ebr-v9-exam{display:none}.ebr-v9-main-grid{grid-template-columns:1fr 1fr;gap:9px}.ebr-v9-tile{min-height:118px;padding:13px}.ebr-v9-tile b{font-size:14px}.ebr-v9-tile small{font-size:10px}.ebr-v9-wide{padding:13px}.ebr-v9-section-head{align-items:flex-start;flex-direction:column}.ebr-v9-link-grid{grid-template-columns:1fr 1fr}#ebrAppShell.ebr-show #ebrFocusCard{right:10px!important;bottom:10px!important;width:245px!important}}
+</style>
+
 </head>
 <body class="ebr-on-landing">
 <div id="ebrPublicWrap">
@@ -1718,6 +1786,26 @@ body.theme-bw .tile,body.theme-bw .card,body.theme-bw .panel,body.theme-bw .entr
  </div>
 </div>
 <header><div class="login-area"><button id="googleLogin" type="button">Continue with Google</button><button hidden="" id="googleLogout" type="button">Sign Out</button><p id="loginStatus" role="status">Google Login के लिए HTTPS वेबसाइट खोलें।</p></div><h1>📖 Error Book Refresh</h1><p>JEE Preparation • Learn from your mistakes</p></header><nav class="top-nav"><button data-go="home" type="button">⌂ Home</button><button data-go="study" type="button">📖 Study Section</button><button data-go="tests" type="button">📝 Test Series</button><button data-go="journal" type="button">📕 My Error Book</button><button data-go="notes" type="button">🗒 Notes</button><button data-go="revision" type="button">📅 Revision Plan</button><button data-go="ask" type="button">💬 Ask Any Question</button><button data-go="news" type="button">📰 JEE News</button><button data-go="privacy" type="button">🔒 Privacy</button></nav><main><div id="navigation"></div><div id="homeScreen">
+<section id="ebrDashboardV9" aria-label="Main dashboard">
+  <div class="ebr-v9-welcome"><div><span class="ebr-v9-eyebrow">ERROR BOOK REFRESH</span><h2>Your Study Space</h2><p>Learn • Practice • Revise • Succeed</p></div><span class="ebr-v9-exam" id="ebrV9Exam">JEE PREPARATION</span></div>
+  <div class="ebr-v9-main-grid">
+    <button class="ebr-v9-tile blue" data-go="study"><span>📖</span><b>Study Section</b><small>Subjects, chapters & study PDFs</small></button>
+    <button class="ebr-v9-tile purple" data-go="tests"><span>📝</span><b>Test Series</b><small>Full syllabus, chapter & part tests</small></button>
+    <button class="ebr-v9-tile green" data-go="notes"><span>🗒️</span><b>Notes</b><small>Your personal study notes</small></button>
+    <button class="ebr-v9-tile orange" id="ebrV9OpenPyq"><span>📚</span><b>PYQ</b><small>Previous-year papers by subject</small></button>
+    <button class="ebr-v9-tile pink" data-go="journal"><span>📕</span><b>My Mockbook</b><small>Save and review your mistakes</small></button>
+    <button class="ebr-v9-tile cyan" data-go="revision"><span>🎯</span><b>Focus & Plan</b><small>Plan your next study session</small></button>
+  </div>
+  <section class="ebr-v9-wide"><div class="ebr-v9-section-head"><div><span class="ebr-v9-eyebrow">STUDY RESOURCES</span><h3>Quick Links</h3></div><small>Useful PDFs and reference material</small></div>
+    <div class="ebr-v9-link-grid">
+      <button data-resource="syllabus">📘 JEE Syllabus</button><button data-resource="formula">🧮 Important Formulae</button><button data-resource="quicknotes">💡 Quick Notes</button><button data-resource="pyq">📚 Previous Year Papers</button>
+    </div>
+  </section>
+  <section class="ebr-v9-wide"><div class="ebr-v9-section-head"><div><span class="ebr-v9-eyebrow">EXAM PREPARATION</span><h3>Government Tests</h3></div><small>Practice for competitive government exams</small></div>
+    <div class="ebr-v9-link-grid"><button data-go="tests">📋 SSC Tests</button><button data-go="tests">🚆 Railway Tests</button><button data-go="tests">🏛️ Other Government Exams</button></div>
+  </section>
+</section>
+
 <div id="ebrHomeUpgrade" aria-label="Study dashboard tools">
   <div class="ebr-home-heading">
     <div><span class="ebr-kicker">YOUR STUDY COMMAND CENTER</span><h2>Welcome to Your Study Space</h2><p>Plan your session, practice previous-year questions and keep moving forward.</p></div>
@@ -7140,6 +7228,60 @@ lockPDFs();
     var exam=byId('ebrExamNow');
     if(exam&&window.MutationObserver)new MutationObserver(syncExam).observe(exam,{childList:true,characterData:true,subtree:true});
     draw();
+  });
+})();
+</script>
+
+
+<script id="ebr-index9-behavior">
+(function(){
+  function ready(fn){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fn);else fn();}
+  ready(function(){
+    var shell=document.getElementById('ebrAppShell');
+    var timerCard=document.getElementById('ebrFocusCard');
+    var topBar=document.getElementById('ebrTop'), logout=document.getElementById('googleLogout');
+    if(topBar&&logout&&logout.parentNode!==topBar)topBar.appendChild(logout);
+    if(shell&&timerCard&&timerCard.parentNode!==shell){shell.appendChild(timerCard);}
+    var home=document.getElementById('homeScreen');
+    if(home){var topHero=home.querySelector(':scope > .hero-art');var dashboard=home.querySelector('#ebrDashboardV9');if(topHero&&dashboard)dashboard.insertBefore(topHero,dashboard.firstChild);}
+    var side=document.getElementById('ebrSidebar');
+    if(side){
+      var oldJournal=side.querySelector('[data-go="journal"]');
+      if(oldJournal)oldJournal.textContent='📕 My Mockbook';
+      var oldNotes=side.querySelector('[data-go="notes"]');
+      if(oldNotes)oldNotes.textContent='🗒 Notes';
+      var addNav=function(label,attr,value){var b=document.createElement('button');b.type='button';b.className='ebr-nav';b.textContent=label;b.setAttribute(attr,value);side.insertBefore(b,side.querySelector('.ebr-theme-box'));};
+      if(!side.querySelector('[data-resource="pyq"]'))addNav('📚 PYQ','data-resource','pyq');
+      if(!side.querySelector('[data-resource="syllabus"]'))addNav('🔗 Quick Links','data-resource','syllabus');
+      if(!side.querySelector('[data-go="govtests"]'))addNav('🏛️ Government Tests','data-go','tests');
+      if(!side.querySelector('[data-go="focusplan"]'))addNav('🎯 Focus & Plan','data-go','revision');
+      // Keep the requested study-first order in the sidebar.
+      var order=['study','tests','notes','pyq','journal','focusplan','quicklinks','govtests','home','ask','news','privacy'];
+      side.querySelectorAll('button.ebr-nav').forEach(function(b){var key=b.getAttribute('data-resource')==='pyq'?'pyq':b.getAttribute('data-resource')==='syllabus'?'quicklinks':b.getAttribute('data-go');var n=order.indexOf(key);b.style.order=String(n<0?99:n+1);});
+      var brand=side.querySelector('.ebr-brand');if(brand)brand.style.order='0';
+      var theme=side.querySelector('.ebr-theme-box');if(theme)theme.style.order='100';
+    }
+    var footer=document.createElement('footer');
+    footer.className='ebr-v9-footer';
+    footer.innerHTML='<strong>Error Book Refresh</strong><div class="ebr-footer-links"><button data-go="home">Home</button><button data-go="study">Learn</button><button data-go="tests">Practice</button><button data-go="revision">Revise</button><button data-go="notes">Features</button><button data-go="ask">Community</button><button data-go="ask">Help Center</button><button data-go="privacy">About Us</button><button data-go="ask">Contact Us</button></div><p>Learn • Practice • Revise • Success</p><p>© 2026 Error Book Refresh. All Rights Reserved.</p>';
+    if(shell&&!shell.querySelector('.ebr-v9-footer'))shell.appendChild(footer);
+    var pyq=document.getElementById('ebrV9OpenPyq');
+    if(pyq)pyq.addEventListener('click',function(){
+      var btn=document.querySelector('[data-resource="pyq"]');
+      if(btn)btn.click();
+      else if(typeof window.navigate==='function')window.navigate('resources');
+    });
+    function updateExam(){
+      var source=document.getElementById('ebrExamNow'), target=document.getElementById('ebrV9Exam');
+      if(source&&target)target.textContent=(source.textContent||'JEE').trim().toUpperCase()+' PREPARATION';
+    }
+    updateExam();
+    var source=document.getElementById('ebrExamNow');
+    if(source&&window.MutationObserver)new MutationObserver(updateExam).observe(source,{childList:true,subtree:true,characterData:true});
+    // Keep the timer available while navigating to any app page.
+    if(timerCard){timerCard.setAttribute('aria-label','Floating focus timer');}
+    // Hide any remaining promotional photo galleries in the logged-in home.
+    document.querySelectorAll('#homeScreen .feature-storyboard, #homeScreen .iit-panel').forEach(function(el){el.style.display='none';});
   });
 })();
 </script>
