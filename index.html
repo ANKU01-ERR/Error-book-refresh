@@ -1156,6 +1156,59 @@ html[data-theme="light"] #ebrAppShell.ebr-show footer.ebr-v9-footer p{color:#334
 @media(max-width:520px){.ebr-v9-welcome{padding:15px;align-items:flex-start}.ebr-v9-exam{display:none}.ebr-v9-main-grid{grid-template-columns:1fr 1fr;gap:9px}.ebr-v9-tile{min-height:118px;padding:13px}.ebr-v9-tile b{font-size:14px}.ebr-v9-tile small{font-size:10px}.ebr-v9-wide{padding:13px}.ebr-v9-section-head{align-items:flex-start;flex-direction:column}.ebr-v9-link-grid{grid-template-columns:1fr 1fr}#ebrAppShell.ebr-show #ebrFocusCard{right:10px!important;bottom:10px!important;width:245px!important}}
 </style>
 
+
+<style id="ebr-index10-layout">
+/* Center the workspace: balanced breathing room on both sides of the content. */
+#ebrAppShell.ebr-show #ebrSidebar{width:196px!important;padding:12px 9px!important}
+#ebrAppShell.ebr-show main{margin-left:196px!important;margin-right:0!important;width:calc(100% - 196px)!important;max-width:1500px!important;padding:12px clamp(18px,3vw,46px) 42px!important;box-sizing:border-box!important}
+#ebrAppShell.ebr-show #ebrTop{margin:0 clamp(18px,3vw,46px) 12px 214px!important;padding-right:310px!important;max-width:none!important}
+#ebrDashboardV9{width:100%;max-width:1360px!important;margin:8px auto 36px!important}
+.ebr-v9-main-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:18px!important}
+.ebr-v9-tile{min-height:180px!important;padding:25px 22px!important;border-radius:17px!important}
+.ebr-v9-tile>span{font-size:34px!important}.ebr-v9-tile b{font-size:20px!important}.ebr-v9-tile small{font-size:14px!important;line-height:1.45}
+.ebr-v9-link-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+.ebr-v9-link-grid button{min-height:68px!important;padding:16px!important;font-size:14px!important}
+/* Keep the coin and a small live focus clock together at the top-right. */
+#ebrAppShell.ebr-show #ebrCoinBadge{top:9px!important;right:12px!important;padding:7px 12px!important;z-index:19010!important}
+#ebrAppShell.ebr-show #ebrFocusCard{position:fixed!important;top:8px!important;right:105px!important;bottom:auto!important;left:auto!important;width:190px!important;max-width:calc(100vw - 175px)!important;padding:7px 10px!important;margin:0!important;border-radius:24px!important;z-index:19000!important;background:#071321!important;border:1px solid #26b7d8!important;box-shadow:0 4px 18px #0009!important;cursor:pointer}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-card-top{display:flex!important;gap:6px!important;margin:0!important;justify-content:space-between!important}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-card-icon{font-size:13px!important}
+#ebrAppShell.ebr-show #ebrFocusCard h3{font-size:11px!important;margin:0!important;display:inline!important}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-live-dot{font-size:8px!important;padding:2px 6px!important}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-timer-display{font-size:19px!important;letter-spacing:1px!important;text-align:center!important;padding:0!important;margin:2px 0!important;line-height:1.1!important}
+#ebrAppShell.ebr-show #ebrFocusCard>p,#ebrAppShell.ebr-show #ebrFocusCard .ebr-focus-status{display:none!important}
+#ebrAppShell.ebr-show #ebrFocusCard .ebr-timer-controls{display:none!important}
+#ebrAppShell.ebr-show #ebrFocusCard.ebr-focus-expanded{width:260px!important;max-width:calc(100vw - 24px)!important;border-radius:14px!important;cursor:default}
+#ebrAppShell.ebr-show #ebrFocusCard.ebr-focus-expanded .ebr-timer-controls{display:flex!important;gap:5px!important;justify-content:center!important;margin-top:7px!important}
+#ebrAppShell.ebr-show #ebrFocusCard.ebr-focus-expanded .ebr-timer-controls input{width:48px!important;padding:5px!important;font-size:11px!important}
+#ebrAppShell.ebr-show #ebrFocusCard.ebr-focus-expanded .ebr-timer-controls button{font-size:10px!important;padding:6px 7px!important}
+#ebrAppShell.ebr-show #ebrFocusCard.ebr-focus-expanded .ebr-time-label{display:none!important}
+#ebrAppShell.ebr-show #ebrFocusCard.ebr-focus-expanded .ebr-focus-status{display:block!important;font-size:10px!important;margin:5px 0 0!important;min-height:0!important}
+/* Correct sidebar order and spacing; the Home button stays first. */
+#ebrAppShell.ebr-show #ebrSidebar{display:flex!important;flex-direction:column!important}
+#ebrAppShell.ebr-show #ebrSidebar button.ebr-nav{font-size:14px!important;padding:12px 11px!important;min-height:42px!important}
+#ebrAppShell.ebr-show #ebrSidebar .ebr-brand{flex:0 0 auto!important}
+html[data-theme="light"] #ebrAppShell.ebr-show #ebrFocusCard{background:#fff!important;color:#111827!important}
+html[data-theme="light"] #ebrAppShell.ebr-show #ebrFocusCard h3,html[data-theme="light"] #ebrAppShell.ebr-show #ebrFocusCard .ebr-timer-display{color:#111827!important}
+@media(max-width:900px){
+ #ebrAppShell.ebr-show #ebrSidebar{width:250px!important}
+ #ebrAppShell.ebr-show main{margin-left:0!important;width:100%!important;padding:12px 18px 35px!important}
+ #ebrAppShell.ebr-show #ebrTop{margin:0 12px 12px!important;padding-right:245px!important}
+ .ebr-v9-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .ebr-v9-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ .ebr-v9-main-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .ebr-v9-tile{min-height:145px!important;padding:15px 12px!important}
+ .ebr-v9-tile>span{font-size:27px!important}.ebr-v9-tile b{font-size:15px!important}.ebr-v9-tile small{font-size:11px!important}
+ .ebr-v9-link-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #ebrAppShell.ebr-show #ebrFocusCard{right:91px!important;width:150px!important;max-width:calc(100vw - 150px)!important}
+ #ebrAppShell.ebr-show #ebrFocusCard .ebr-timer-display{font-size:17px!important}
+ #ebrAppShell.ebr-show #ebrCoinBadge{right:8px!important;padding:6px 9px!important}
+ #ebrAppShell.ebr-show #ebrTop{padding-right:12px!important;margin-top:46px!important}
+}
+</style>
+
 </head>
 <body class="ebr-on-landing">
 <div id="ebrPublicWrap">
@@ -1847,6 +1900,8 @@ html[data-theme="light"] #ebrAppShell.ebr-show footer.ebr-v9-footer p{color:#334
 <div><button class="ebr-action" id="ebrHelp">Get Answer</button> <button class="ebr-action" id="ebrChatGPT">Open ChatGPT</button></div>
 <p class="ebr-muted" id="ebrAiNote">यह वेबसाइट अभी सुरक्षित AI API से कनेक्ट नहीं है। सामान्य guidance यहीं दिखेगा; AI tutor चालू करने के लिए अलग सुरक्षित backend चाहिए।</p><div id="ebrAnswer" class="ebr-answer" role="status">अपना सवाल लिखकर Get Study Guidance दबाएँ।</div>
 </section>
+<section class="hidden ebr-extra" id="privacyScreen"><h2>🔒 Privacy Policy</h2><div id="ebrPrivacyCopy"></div></section>
+<section class="hidden ebr-extra" id="aboutScreen"><h2>📘 About Error Book Refresh</h2><p>Error Book Refresh एक study workspace है जहाँ विद्यार्थी Study Section, Test Series, Notes, PYQ, My Mockbook और Focus & Plan को एक जगह इस्तेमाल कर सकते हैं।</p><p><strong>Learn • Practice • Revise • Success</strong></p><p>यह प्लेटफॉर्म आपकी तैयारी को व्यवस्थित रखने और गलतियों से सीखने में मदद करने के लिए बनाया गया है।</p></section>
 <section class="hidden" id="resourcesScreen"><h2 id="resourceTitle">Quick Links</h2><p class="hint">Subject चुनकर अपनी PDF खोलें।</p><div class="grid" id="resourceList"></div></section><section class="hidden" id="studyScreen"><h2>Study Section</h2><p class="hint">Subject चुनें, फिर Chapter और PDF खोलें।</p><div class="grid" id="studySubjects"><button class="tile" data-study="Physics">⚡ Physics</button><button class="tile" data-study="Chemistry">🧪 Chemistry</button><button class="tile" data-study="Maths">📐 Maths</button></div><div class="hidden" id="studyDetail"><div class="grid" id="studyContent"></div></div><div class="grid" id="studyLibrary"></div></section><section class="hidden" id="testsScreen"><h2>Test Series</h2><div id="testApp"></div></section><section class="hidden" id="journalScreen"><h2>My Error Journal</h2><div class="panel"><label for="subject">Subject</label><select id="subject"><option>Physics</option><option>Chemistry</option><option>Maths</option></select><label for="chapter">JEE Chapter</label><select class="chapter-options" id="chapter"></select><label for="note">Topic / Question (अपना नाम लिखें)</label><input id="note" maxlength="500" placeholder="जैसे Rotation Q5 / आपका Topic"/><label for="photo">Question की फोटो (वैकल्पिक, 5 MB से कम)</label><input accept="image/*" id="photo" type="file"/><button id="save" type="button">SAVE TO ERROR BOOK 💾</button><p id="status" role="status">पहले Google से login करें।</p></div><h2>📂 Saved Errors</h2><p class="hint">पहले Subject खोलें → Chapter चुनें → अपनी सेव की हुई फोटो और Topic देखें।</p><div id="errorBreadcrumb"></div><div id="gallery"></div></section><section class="hidden" id="notesScreen"><h2>🗒 My Notes</h2><p class="hint">Subject चुनें, अपनी PDF या फोटो अपलोड करें और बाद में खोलकर देखें।</p><div class="grid"><button class="tile" data-folder="Physics">⚡ Physics</button><button class="tile" data-folder="Chemistry">🧪 Chemistry</button><button class="tile" data-folder="Maths">📐 Maths</button></div><div aria-live="polite" class="folder-output"></div></section><section class="hidden" id="revisionScreen"><h2>📅 Revision Plan</h2><p class="hint">Subject चुनें — अपना Revision Plan यहाँ तैयार करें।</p><div class="grid"><button class="tile" data-folder="Physics">⚡ Physics</button><button class="tile" data-folder="Chemistry">🧪 Chemistry</button><button class="tile" data-folder="Maths">📐 Maths</button></div><div aria-live="polite" class="folder-output"></div></section><section class="ebr-extra ebr-pagehide" id="ebrLoginGate" aria-live="polite"><h2 id="ebrGateTitle">🔒 Login ज़रूरी है</h2><p id="ebrGateText"></p><button class="ebr-action" id="ebrGateLogin" type="button">Continue with Google</button></section>
 <section class="ebr-extra" id="ebrNews"><h2>📰 JEE Latest News & Official Updates</h2><p>ताज़ा परीक्षा सूचनाओं के लिए आधिकारिक वेबसाइट खोलें। यहाँ बिना पुष्टि के कोई तारीख या परिणाम नहीं दिखाया जाता।</p><div class="ebr-extra-grid"><div class="ebr-tile"><h3>JEE Main · NTA</h3><p>परीक्षा, आवेदन, एडमिट कार्ड, परिणाम</p><a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">Official JEE Main notices ↗</a></div><div class="ebr-tile"><h3>JEE Advanced</h3><p>Eligibility, dates और आधिकारिक announcements</p><a href="https://jeeadv.ac.in/" target="_blank" rel="noopener noreferrer">Official JEE Advanced ↗</a></div><div class="ebr-tile"><h3>JoSAA Counselling</h3><p>Seat allocation और counselling notices</p><a href="https://josaa.nic.in/" target="_blank" rel="noopener noreferrer">Official JoSAA ↗</a></div></div><small>यह लाइव न्यूज़ फ़ीड नहीं है। अपडेट देखने के लिए आधिकारिक लिंक खोलें।</small></section><section class="ebr-extra" id="ebrPrivacy"><h2>🔒 Privacy Policy · Error Book Refresh</h2><p><strong>Effective:</strong> 19 October 2026. यह एक शैक्षिक वेबसाइट है। Google से लॉगिन करने पर Firebase Authentication आपका account identifier, नाम, email और profile जानकारी संभाल सकता है।</p><p>My Error Book में आपके द्वारा सेव की गई entries और उनसे जुड़ी photos Firebase Firestore में आपके account से जुड़ सकती हैं। कुछ study notes, checklist और coins इसी browser के local storage/IndexedDB में रह सकते हैं। Browser data साफ करने पर local records खो सकते हैं।</p><p>Leaderboard में शामिल होना वैकल्पिक है। शामिल होने पर आपका display name और coins अन्य visitors को दिख सकते हैं। Leave Leaderboard से अपनी सार्वजनिक entry हटाने का विकल्प है। Coins self-reported हैं, verified academic score नहीं।</p><p>PDF और official news links अन्य वेबसाइटों पर ले जाते हैं; उन सेवाओं की privacy policies अलग हैं। इस वेबसाइट में अभी third-party AI tutor का सुरक्षित integration सक्रिय नहीं है।</p><p>अपने डेटा की पहुँच या deletion के लिए वेबसाइट के संचालक से संपर्क करें। प्रकाशन से पहले संचालक अपना संपर्क email और लागू कानूनी विवरण जोड़ें: <strong>PASTE_CONTACT_EMAIL_HERE</strong>.</p><p><strong>महत्त्वपूर्ण:</strong> Firestore Security Rules में हर छात्र को केवल अपना private data पढ़ने/लिखने की अनुमति देनी होगी। यह पेज अपने आप server-side सुरक्षा नहीं बनाता।</p></section></main><footer>© Error Book Refresh | JEE</footer>
 <div class="hidden" id="studyTemplates"><div class="grid"><!-- ============ PHYSICS ============ -->
@@ -5778,7 +5833,7 @@ const TESTS = {
 const $=id=>document.getElementById(id);let page='home',studySubject=null,testType=null,testSubject=null;
 function navigate(next){page=next;studySubject=null;testType=null;testSubject=null;render();}
 function back(){if(page==='study'&&studySubject)studySubject=null;else if(page==='tests'&&testSubject)testSubject=null;else if(page==='tests'&&testType)testType=null;else page='home';render();}
-function render(){['homeScreen','studyScreen','testsScreen','journalScreen','notesScreen','revisionScreen','resourcesScreen','askScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==({home:'homeScreen',study:'studyScreen',tests:'testsScreen',journal:'journalScreen',notes:'notesScreen',revision:'revisionScreen',resources:'resourcesScreen',ask:'askScreen'}[page])));$('navigation').innerHTML=page==='home'?'':'<button class="back" id="backButton">← Back</button>';$('backButton')?.addEventListener('click',back);$('studySubjects').classList.toggle('hidden',!!studySubject);$('studyDetail').classList.toggle('hidden',!studySubject);if(studySubject){const original=[...$('studyTemplates').querySelectorAll('details.subject')].find(x=>x.querySelector('summary')?.textContent.includes(studySubject));$('studyContent').replaceChildren();if(original){const clone=original.cloneNode(true);clone.open=true;clone.querySelector('summary').textContent='📚 '+studySubject; $('studyContent').appendChild(clone);}}renderTests();document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===page));window.scrollTo(0,0)}
+function render(){['homeScreen','studyScreen','testsScreen','journalScreen','notesScreen','revisionScreen','resourcesScreen','askScreen','privacyScreen','aboutScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==({home:'homeScreen',study:'studyScreen',tests:'testsScreen',journal:'journalScreen',notes:'notesScreen',revision:'revisionScreen',resources:'resourcesScreen',ask:'askScreen',privacy:'privacyScreen',about:'aboutScreen'}[page])));$('navigation').innerHTML=page==='home'?'':'<button class="back" id="backButton">← Back</button>';$('backButton')?.addEventListener('click',back);$('studySubjects').classList.toggle('hidden',!!studySubject);$('studyDetail').classList.toggle('hidden',!studySubject);if(studySubject){const original=[...$('studyTemplates').querySelectorAll('details.subject')].find(x=>x.querySelector('summary')?.textContent.includes(studySubject));$('studyContent').replaceChildren();if(original){const clone=original.cloneNode(true);clone.open=true;clone.querySelector('summary').textContent='📚 '+studySubject; $('studyContent').appendChild(clone);}}renderTests();document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===page));window.scrollTo(0,0)}
 function renderTests(){
  const root=$('testApp');root.replaceChildren();
  const ex=EBR.cur(),isJee=!!ex.legacy;
@@ -6319,7 +6374,15 @@ function updateAdminChapters() {
 }
 
 admExam?.addEventListener("change", updateAdminHierarchy);
-admCategory?.addEventListener("change", updateAdminHierarchy);
+admCategory?.addEventListener("change", function(){
+  updateAdminHierarchy();
+  const urlLabel=admUrl?.closest('label');
+  if(urlLabel){
+    const banner=admCategory.value==='banner';
+    urlLabel.firstChild.textContent=banner?'Image URL (direct HTTPS)':'PDF या Resource Link (Google Drive / URL)';
+    if(admUrl)admUrl.placeholder=banner?'https://your-image-host.com/exam-banner.jpg':'PDF link या resource URL';
+  }
+});
 admSubject?.addEventListener("change", updateAdminChapters);
 admSlot?.addEventListener("change", () => {
   if (admSlot.value !== "custom") admTitle.value = admSlot.value;
@@ -6337,6 +6400,16 @@ function applyLiveContentToSite(items) {
     const url = item.url || "";
     const title = item.title || "";
 
+    // Admin-published banner image URL is scoped to the selected exam.
+    if (cat === "banner" && url) {
+      const hero = document.querySelector('#ebrDashboardV9 > .hero-art');
+      const activeExam = (window.EBR && EBR.exam) || localStorage.getItem('ebr-selected-exam') || 'jee';
+      if (hero && exId === activeExam && /^https?:\/\//i.test(url)) {
+        hero.style.backgroundImage = 'url("' + url.replace(/["\\]/g, '') + '")';
+        hero.classList.remove('hidden');
+        hero.dataset.examBanner = exId;
+      }
+    }
     if (!url) return;
 
     if (exId === "jee") {
@@ -6804,7 +6877,12 @@ lockPDFs();
   if(boxes[1]){var bs=boxes[1].querySelectorAll('button'),subs=EBR.subjects();
    bs.forEach(function(b,i){if(subs[i])b.textContent=subs[i]+' — Chapter Tests →';});}
   var iit=document.querySelector('.iit-panel');if(iit)iit.classList.toggle('hidden',!ex.legacy);
-  var hero=document.querySelector('.hero-art');if(hero)hero.classList.toggle('hidden',!ex.legacy);
+  var hero=document.querySelector('#ebrDashboardV9 > .hero-art')||document.querySelector('.hero-art');
+  if(hero){
+    var hasExamBanner=hero.dataset.examBanner===ex.id;
+    hero.classList.toggle('hidden',!ex.legacy&&!hasExamBanner);
+    if(hasExamBanner)hero.classList.remove('hidden');
+  }
   /* news / official links */
   var sec=$('ebrNews'),btn=document.querySelector('#ebrSidebar button[data-go="news"]');
   if(ex.legacy){sec.innerHTML=NEWS_HTML;sec.classList.remove('hidden');if(btn){btn.hidden=false;btn.textContent='📰 JEE News';}}
@@ -6931,7 +7009,7 @@ lockPDFs();
         <option value="quicknotes">Quick Notes PDF</option>
        </optgroup>
        <optgroup label="📢 General">
-        <option value="banner">Website Notice / Banner</option>
+        <option value="banner">Exam-wise Home Banner Image</option>
        </optgroup>
       </select>
      </label>
@@ -6957,7 +7035,7 @@ lockPDFs();
      </label>
 
      <label>PDF या Resource Link (Google Drive / URL)
-      <input id="ebrAdmUrl" type="url" placeholder="https://drive.google.com/...">
+      <input id="ebrAdmUrl" type="url" placeholder="PDF link या image का direct https:// URL">
      </label>
     </div>
 
@@ -6969,6 +7047,7 @@ lockPDFs();
      <button id="ebrContentSave" type="button" style="background:#16a34a;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer">✅ Save & Publish Live</button>
      <button id="ebrContentRefresh" type="button" style="background:#475569;color:#fff;border:none;padding:12px 18px;border-radius:10px;cursor:pointer">🔄 Refresh List</button>
     </div>
+    <p class="admin-muted">Banner बदलने के लिए ऊपर Exam चुनें, Category में Exam-wise Home Banner Image चुनें और उस exam की image का direct HTTPS URL डालकर Save & Publish Live करें। हर exam का banner अलग रहेगा।</p>
     <p id="ebrAdminMessage" class="admin-muted" aria-live="polite" style="margin-top:10px;font-weight:600"></p>
    </div>
 
@@ -7255,16 +7334,46 @@ lockPDFs();
       if(!side.querySelector('[data-resource="syllabus"]'))addNav('🔗 Quick Links','data-resource','syllabus');
       if(!side.querySelector('[data-go="govtests"]'))addNav('🏛️ Government Tests','data-go','tests');
       if(!side.querySelector('[data-go="focusplan"]'))addNav('🎯 Focus & Plan','data-go','revision');
-      // Keep the requested study-first order in the sidebar.
-      var order=['study','tests','notes','pyq','journal','focusplan','quicklinks','govtests','home','ask','news','privacy'];
-      side.querySelectorAll('button.ebr-nav').forEach(function(b){var key=b.getAttribute('data-resource')==='pyq'?'pyq':b.getAttribute('data-resource')==='syllabus'?'quicklinks':b.getAttribute('data-go');var n=order.indexOf(key);b.style.order=String(n<0?99:n+1);});
+      // Home first, then the three-by-three study navigation groups.
+      if(!side.querySelector('[data-go="home"]'))addNav('⌂ Home','data-go','home');
+      if(!side.querySelector('[data-go="privacy"]'))addNav('🔒 Privacy','data-go','privacy');
+      if(!side.querySelector('[data-go="ask"]'))addNav('💬 Help / Contact','data-go','ask');
+      var order=['home','study','tests','notes','pyq','journal','quicklinks','govtests','focusplan','ask','news','privacy'];
+      side.querySelectorAll('button.ebr-nav').forEach(function(b){
+        var key=b.getAttribute('data-resource')==='pyq'?'pyq':b.getAttribute('data-resource')==='syllabus'?'quicklinks':(b.getAttribute('data-go')==='journal'?'journal':b.getAttribute('data-go'));
+        var n=order.indexOf(key);b.style.order=String(n<0?99:n+1);
+        if(!b.dataset.ebrBound){b.dataset.ebrBound='1';b.addEventListener('click',function(){
+          if(b.hasAttribute('data-resource')){if(typeof window.openResource==='function')window.openResource(b.getAttribute('data-resource'));else{var resource=b.getAttribute('data-resource');var target=document.getElementById('resourcesScreen');if(target){target.classList.remove('hidden');}}}
+          else if(typeof window.navigate==='function')window.navigate(b.getAttribute('data-go'));
+          side.classList.remove('open');
+        });}
+      });
       var brand=side.querySelector('.ebr-brand');if(brand)brand.style.order='0';
       var theme=side.querySelector('.ebr-theme-box');if(theme)theme.style.order='100';
     }
     var footer=document.createElement('footer');
     footer.className='ebr-v9-footer';
-    footer.innerHTML='<strong>Error Book Refresh</strong><div class="ebr-footer-links"><button data-go="home">Home</button><button data-go="study">Learn</button><button data-go="tests">Practice</button><button data-go="revision">Revise</button><button data-go="notes">Features</button><button data-go="ask">Community</button><button data-go="ask">Help Center</button><button data-go="privacy">About Us</button><button data-go="ask">Contact Us</button></div><p>Learn • Practice • Revise • Success</p><p>© 2026 Error Book Refresh. All Rights Reserved.</p>';
+    footer.innerHTML='<strong>Error Book Refresh</strong><div class="ebr-footer-links"><button data-go="home">Home</button><button data-go="study">Learn</button><button data-go="tests">Practice</button><button data-go="revision">Revise</button><button data-go="notes">Features</button><button data-go="ask">Community</button><button data-go="ask">Help Center</button><button data-go="about">About Us</button><button data-go="ask">Contact Us</button></div><p>Learn • Practice • Revise • Success</p><p>© 2026 Error Book Refresh. All Rights Reserved.</p>';
     if(shell&&!shell.querySelector('.ebr-v9-footer'))shell.appendChild(footer);
+    footer.querySelectorAll('[data-go]').forEach(function(btn){btn.addEventListener('click',function(){
+      var route=btn.getAttribute('data-go');
+      if(typeof window.navigate==='function')window.navigate(route);
+      if(route==='ask'){
+        var ask=document.getElementById('askScreen');
+        if(ask){ask.classList.remove('hidden');ask.scrollIntoView({behavior:'smooth',block:'start'});}
+      }
+      if(route==='privacy'){
+        var source=document.getElementById('ebrPrivacy'),dest=document.getElementById('ebrPrivacyCopy');
+        if(source&&dest&&!dest.childElementCount)dest.innerHTML=source.innerHTML;
+      }
+    });});
+    var timerCard=document.getElementById('ebrFocusCard');
+    if(timerCard){
+      timerCard.addEventListener('click',function(ev){if(!ev.target.closest('button,input,label'))timerCard.classList.toggle('ebr-focus-expanded');});
+      var top=document.querySelector('#ebrFocusCard .ebr-card-top');
+      if(top){top.setAttribute('title','Tap to open or close Focus Timer controls');top.style.cursor='pointer';}
+    }
+    // Keep the hero image exam-specific; the Admin's published banner URL is used by applyLiveContentToSite.
     var pyq=document.getElementById('ebrV9OpenPyq');
     if(pyq)pyq.addEventListener('click',function(){
       var btn=document.querySelector('[data-resource="pyq"]');
