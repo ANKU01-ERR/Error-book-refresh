@@ -4560,6 +4560,7 @@ logoutButton.addEventListener("click", async () => {
 
 onAuthStateChanged(auth, async user => {
   currentUser = user;
+  if (typeof refreshAdminState === "function") refreshAdminState();
   window.ebrSignedIn = !!user; window.ebrAuthReady = true;
   try { if (window.ebrOnAuth) window.ebrOnAuth(user); } catch (e) { console.error(e); }
   if (user) {
@@ -4576,6 +4577,66 @@ onAuthStateChanged(auth, async user => {
     savedEntries = []; errorSubject = null; errorChapter = null; renderErrorFolders();
   }
 });
+
+
+// Admin content manager (Google Auth + Firestore). Server-side rules are required.
+const ADMIN_EMAIL = "ankukr824207@gmail.com";
+const adminPanel = document.getElementById("ebrAdminPanel");
+const adminLauncher = document.getElementById("ebrAdminLauncher");
+const adminLoginBox = document.getElementById("ebrAdminLoginBox");
+const adminWork = document.getElementById("ebrAdminWork");
+const adminMessage = document.getElementById("ebrAdminMessage");
+const adminList = document.getElementById("ebrAdminList");
+function isEbrAdmin(){ return !!currentUser && (currentUser.email || "").toLowerCase() === ADMIN_EMAIL; }
+function adminSay(t){ if(adminMessage) adminMessage.textContent=t; }
+adminLauncher?.addEventListener("click",()=>{
+  if(!isEbrAdmin()) return;
+  adminPanel.style.display="block";
+  refreshAdminState();
+});
+// Admin launcher is visible only after the authorized Admin Google account signs in.
+document.getElementById("ebrAdminClose")?.addEventListener("click",()=>{adminPanel.style.display="none";});
+document.getElementById("ebrAdminLogin")?.addEventListener("click",()=>{loginButton.click();});
+function refreshAdminState(){
+ const ok=isEbrAdmin();
+ if(adminLauncher) adminLauncher.hidden=!ok;
+ if(!ok && adminPanel) adminPanel.style.display="none";
+ adminLoginBox.hidden=ok; adminWork.hidden=!ok;
+ if(ok){document.getElementById("ebrAdminIdentity").textContent="Logged in as: "+currentUser.email;loadAdminContent();}
+ else {adminSay(currentUser?"यह Google account Admin नहीं है।":"Admin Dashboard देखने के लिए Admin Google account से login करें।");}
+}
+async function loadAdminContent(){
+ if(!isEbrAdmin()) return;
+ adminList.replaceChildren();
+ try{
+  const snap=await getDocs(collection(db,"siteContent"));
+  if(snap.empty){adminList.textContent="अभी कोई content नहीं है।";return;}
+  snap.forEach(d=>{
+   const v=d.data(), card=document.createElement("div");card.className="admin-item";
+   const h=document.createElement("strong");h.textContent=(v.section||"Other")+" — "+(v.title||"Untitled");card.append(h);
+   if(v.details){const p=document.createElement("p");p.textContent=v.details;card.append(p);}
+   if(v.url){const a=document.createElement("a");a.href=v.url;a.textContent="Open resource";a.target="_blank";a.rel="noopener noreferrer";a.style.color="#93c5fd";card.append(a);}
+   const del=document.createElement("button");del.type="button";del.textContent="Delete";del.style.background="#b91c1c";
+   del.addEventListener("click",async()=>{if(!isEbrAdmin())return;if(!confirm("यह content delete करें?"))return;try{await deleteDoc(doc(db,"siteContent",d.id));adminSay("Content delete हो गया।");loadAdminContent();}catch(e){adminSay("Delete नहीं हुआ: "+e.message);}});
+   const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.style.background="#475569";
+   edit.addEventListener("click",()=>{document.getElementById("ebrContentType").value=v.section||"Other";document.getElementById("ebrContentTitle").value=v.title||"";document.getElementById("ebrContentDetails").value=v.details||"";document.getElementById("ebrContentUrl").value=v.url||"";adminSay("ऊपर विवरण बदलकर Save करें; पुरानी entry हटाकर नई entry सेव करें।");del.click();});
+   card.append(document.createElement("br"),edit,del);adminList.append(card);
+  });
+ }catch(e){adminList.textContent="Content नहीं पढ़ पाया: "+e.message+". Firestore Rules में siteContent की admin permission सेट करनी होगी।";}
+}
+document.getElementById("ebrContentSave")?.addEventListener("click",async()=>{
+ if(!isEbrAdmin()){adminSay("Admin permission नहीं है।");return;}
+ const section=document.getElementById("ebrContentType").value;
+ const title=document.getElementById("ebrContentTitle").value.trim();
+ const details=document.getElementById("ebrContentDetails").value.trim();
+ const url=document.getElementById("ebrContentUrl").value.trim();
+ if(!title||(!details&&!url)){adminSay("Title और Details या Resource URL भरें।");return;}
+ const b=document.getElementById("ebrContentSave");b.disabled=true;
+ try{await addDoc(collection(db,"siteContent"),{section,title,details,url,updatedBy:currentUser.uid,updatedAt:serverTimestamp()});adminSay("Content Firestore में save हो गया।");document.getElementById("ebrContentTitle").value="";document.getElementById("ebrContentDetails").value="";document.getElementById("ebrContentUrl").value="";await loadAdminContent();}
+ catch(e){adminSay("Save नहीं हुआ: "+e.message+". पहले नीचे दिए गए Firestore Rules लागू करने होंगे।");}
+ finally{b.disabled=false;}
+});
+document.getElementById("ebrContentRefresh")?.addEventListener("click",loadAdminContent);
 </script>
 <style>
 .notes-uploader{margin-top:18px}.notes-uploader input{margin:8px 0 12px}.notes-list{display:grid;gap:12px;margin-top:18px}.note-record{background:#0a2846;border:1px solid #376089;border-radius:12px;padding:15px;overflow-wrap:anywhere}.note-record button{margin:8px 8px 0 0}.note-record a{color:#9ed7ff}.notes-info{color:#c9d8e9;font-size:13px}
@@ -4912,4 +4973,34 @@ lockPDFs();
  render();
 })();
 </script>
+
+<style>
+#ebrAdminLauncher{position:fixed;right:16px;bottom:16px;z-index:9998;background:#7c3aed;color:#fff;border:1px solid #a78bfa;box-shadow:0 8px 28px #0008}
+#ebrAdminPanel{position:fixed;inset:0;z-index:9999;background:#09090deF;overflow:auto;padding:22px;display:none}
+#ebrAdminPanel .admin-wrap{max-width:980px;margin:25px auto;background:#171720;border:1px solid #454553;border-radius:18px;padding:22px;color:#fff}
+#ebrAdminPanel input,#ebrAdminPanel select,#ebrAdminPanel textarea{width:100%;margin:7px 0 13px;padding:12px;border-radius:8px;border:1px solid #555;background:#0f1017;color:#fff}
+#ebrAdminPanel textarea{min-height:100px}#ebrAdminPanel .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ebrAdminPanel .admin-item{border:1px solid #41414d;border-radius:10px;padding:13px;margin:10px 0;overflow-wrap:anywhere}
+#ebrAdminPanel .admin-item button{margin:8px 7px 0 0}#ebrAdminPanel .admin-muted{color:#bbb;font-size:13px}
+@media(max-width:650px){#ebrAdminPanel .admin-grid{grid-template-columns:1fr}#ebrAdminPanel{padding:8px}#ebrAdminPanel .admin-wrap{padding:14px;margin:8px auto}}
+</style>
+<button id="ebrAdminLauncher" type="button" hidden aria-label="Open Admin Dashboard">⚙️ Admin</button>
+<div id="ebrAdminPanel" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+ <div class="admin-wrap">
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">⚙️ Error Book Refresh — Admin</h2><p class="admin-muted">केवल अधिकृत Admin account के लिए</p></div><button id="ebrAdminClose" type="button">बंद करें ✕</button></div>
+  <div id="ebrAdminLoginBox"><p>Admin Dashboard खोलने के लिए अपने Admin Google account से login करें।</p><button id="ebrAdminLogin" type="button">Google से Admin Login</button></div>
+  <div id="ebrAdminWork" hidden>
+   <p id="ebrAdminIdentity" class="admin-muted"></p>
+   <h3>वेबसाइट कंटेंट जोड़ें</h3>
+   <div class="admin-grid"><label>Section<select id="ebrContentType"><option>Full Syllabus Test</option><option>Chapter Wise Test</option><option>Part Syllabus Test</option><option>Physics Notes</option><option>Chemistry Notes</option><option>Maths Notes</option><option>Revision Notes</option><option>Important Formulas</option><option>JEE Syllabus</option><option>Website Banner / Text</option><option>Other</option></select></label><label>Title<input id="ebrContentTitle" placeholder="जैसे Full Syllabus Test 1"></label></div>
+   <label>Details<textarea id="ebrContentDetails" placeholder="विवरण / प्रश्न / समाधान / नोट्स"></textarea></label>
+   <label>PDF या Resource URL (वैकल्पिक)<input id="ebrContentUrl" type="url" placeholder="https://..."></label>
+   <button id="ebrContentSave" type="button">Save Content</button> <button id="ebrContentRefresh" type="button" style="background:#475569">Refresh List</button>
+   <p id="ebrAdminMessage" class="admin-muted" aria-live="polite"></p>
+   <h3>Saved Content</h3><div id="ebrAdminList"><p class="admin-muted">List लोड हो रही है…</p></div>
+   <p class="admin-muted">ध्यान दें: यह शुरुआती कंटेंट मैनेजर है। PDF फाइल सीधे अपलोड करने और वेबसाइट के हर मौजूदा सेक्शन को लाइव डेटा से चलाने के लिए अगला चरण Firebase Storage और public-page integration है।</p>
+  </div>
+ </div>
+</div>
+
 </body></html>
