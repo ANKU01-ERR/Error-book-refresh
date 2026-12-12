@@ -4579,7 +4579,7 @@ onAuthStateChanged(auth, async user => {
 });
 
 
-// Admin content manager (Google Auth + Firestore). Server-side rules are required.
+// ===== ADVANCED ADMIN CONTENT MANAGER & LIVE SYNC =====
 const ADMIN_EMAIL = "ankukr824207@gmail.com";
 const adminPanel = document.getElementById("ebrAdminPanel");
 const adminLauncher = document.getElementById("ebrAdminLauncher");
@@ -4587,56 +4587,352 @@ const adminLoginBox = document.getElementById("ebrAdminLoginBox");
 const adminWork = document.getElementById("ebrAdminWork");
 const adminMessage = document.getElementById("ebrAdminMessage");
 const adminList = document.getElementById("ebrAdminList");
-function isEbrAdmin(){ return !!currentUser && (currentUser.email || "").toLowerCase() === ADMIN_EMAIL; }
-function adminSay(t){ if(adminMessage) adminMessage.textContent=t; }
-adminLauncher?.addEventListener("click",()=>{
-  if(!isEbrAdmin()) return;
-  adminPanel.style.display="block";
+
+const admExam = document.getElementById("ebrAdmExam");
+const admCategory = document.getElementById("ebrAdmCategory");
+const admSlotWrap = document.getElementById("ebrAdmSlotWrap");
+const admSlot = document.getElementById("ebrAdmSlot");
+const admSubWrap = document.getElementById("ebrAdmSubWrap");
+const admSubject = document.getElementById("ebrAdmSubject");
+const admChapWrap = document.getElementById("ebrAdmChapWrap");
+const admChapter = document.getElementById("ebrAdmChapter");
+const admTitle = document.getElementById("ebrAdmTitle");
+const admDetails = document.getElementById("ebrAdmDetails");
+const admUrl = document.getElementById("ebrAdmUrl");
+const admFilterExam = document.getElementById("ebrAdmFilterExam");
+
+let liveSiteItems = [];
+
+function isEbrAdmin() {
+  return !!currentUser && (currentUser.email || "").toLowerCase() === ADMIN_EMAIL;
+}
+function adminSay(t, ok = true) {
+  if (!adminMessage) return;
+  adminMessage.textContent = t;
+  adminMessage.style.color = ok ? "#86efac" : "#fca5a5";
+}
+
+// सभी Exams लोड करें (JEE, NEET, SSC CGL, CHSL, Railway, UPSC, BPSC, Bank, Defence, CUET, CLAT, CAT, CTET)
+function initAdminExams() {
+  if (!admExam || !window.EBR) return;
+  admExam.replaceChildren();
+  admFilterExam.replaceChildren();
+  const allOpt = document.createElement("option");
+  allOpt.value = "all";
+  allOpt.textContent = "सभी Exams (All)";
+  admFilterExam.append(allOpt);
+
+  EBR.list.forEach(ex => {
+    const o1 = document.createElement("option");
+    o1.value = ex.id;
+    o1.textContent = `${ex.emoji} ${ex.short} (${ex.full})`;
+    admExam.append(o1);
+
+    const o2 = document.createElement("option");
+    o2.value = ex.id;
+    o2.textContent = `${ex.emoji} ${ex.short}`;
+    admFilterExam.append(o2);
+  });
+  const otherOpt = document.createElement("option");
+  otherOpt.value = "other_exam";
+  otherOpt.textContent = "📌 Other Competitive Exam";
+  admExam.append(otherOpt);
+}
+
+// Test 1, 2, 3... स्लॉट भरें
+function populateTestSlots(examId, cat) {
+  admSlot.replaceChildren();
+  const isJee = examId === "jee";
+  const count = cat === "full_test" ? (isJee ? 30 : 20) : 16;
+  const labelPrefix = cat === "full_test"
+    ? (isJee ? "Full Syllabus Test " : "Full Mock Test ")
+    : "Part Syllabus Test ";
+
+  for (let i = 1; i <= count; i++) {
+    const o = document.createElement("option");
+    o.value = labelPrefix + i;
+    o.textContent = `${i}. ${labelPrefix}${i}`;
+    admSlot.append(o);
+  }
+  const customOpt = document.createElement("option");
+  customOpt.value = "custom";
+  customOpt.textContent = "➕ नया नाम (Custom Title लिखें)";
+  admSlot.append(customOpt);
+}
+
+// Subject और Chapter अपडेट करें
+function updateAdminHierarchy() {
+  const examId = admExam.value;
+  const cat = admCategory.value;
+
+  const needsSlot = (cat === "full_test" || cat === "part_test");
+  const needsSubject = ["chapter_test", "study_chapter", "syllabus", "formula", "pyq", "quicknotes", "revision_notes"].includes(cat);
+  const needsChapter = (cat === "chapter_test" || cat === "study_chapter");
+
+  admSlotWrap.hidden = !needsSlot;
+  admSubWrap.hidden = !needsSubject;
+  admChapWrap.hidden = !needsChapter;
+
+  if (needsSlot) {
+    populateTestSlots(examId, cat);
+    if (admSlot.value !== "custom") admTitle.value = admSlot.value;
+  }
+
+  if (needsSubject) {
+    admSubject.replaceChildren();
+    const subs = (examId !== "other_exam" && window.EBR) ? EBR.subjects(examId) : ["General Studies", "Mathematics", "Reasoning", "English", "Science", "Other"];
+    subs.forEach(s => {
+      const o = document.createElement("option");
+      o.value = s;
+      o.textContent = (window.EBR ? EBR.emoji(s) + " " : "") + s;
+      admSubject.append(o);
+    });
+    updateAdminChapters();
+  }
+}
+
+function updateAdminChapters() {
+  const examId = admExam.value;
+  const sub = admSubject.value;
+  admChapter.replaceChildren();
+
+  const chMap = (examId !== "other_exam" && window.EBR) ? (EBR.chapters(examId)[sub] || {}) : {};
+  const entries = Object.entries(chMap);
+  if (!entries.length) {
+    const o = document.createElement("option");
+    o.value = "General";
+    o.textContent = "General / All Chapters";
+    admChapter.append(o);
+    return;
+  }
+  entries.forEach(([group, chapters]) => {
+    const og = document.createElement("optgroup");
+    og.label = group;
+    chapters.forEach(ch => {
+      const o = document.createElement("option");
+      o.value = ch;
+      o.textContent = ch;
+      og.append(o);
+    });
+    admChapter.append(og);
+  });
+}
+
+admExam?.addEventListener("change", updateAdminHierarchy);
+admCategory?.addEventListener("change", updateAdminHierarchy);
+admSubject?.addEventListener("change", updateAdminChapters);
+admSlot?.addEventListener("change", () => {
+  if (admSlot.value !== "custom") admTitle.value = admSlot.value;
+  else admTitle.value = "";
+});
+
+// लाइव डेटा को वेबसाइट के सभी सेक्शन में जोड़ना
+function applyLiveContentToSite(items) {
+  liveSiteItems = items;
+  items.forEach(item => {
+    const exId = item.exam || "jee";
+    const cat = item.category || "";
+    const sub = item.subject || "";
+    const ch = item.chapter || "";
+    const url = item.url || "";
+    const title = item.title || "";
+
+    if (!url) return;
+
+    if (exId === "jee") {
+      if (cat === "full_test" && window.TESTS) TESTS.full[title] = url;
+      if (cat === "part_test" && window.TESTS) TESTS.part[title] = url;
+      if (cat === "chapter_test" && window.TESTS && TESTS.chapter[sub]) TESTS.chapter[sub][ch] = url;
+      if (["syllabus", "formula", "pyq", "quicknotes"].includes(cat) && window.QUICK_LINK_PDFS && QUICK_LINK_PDFS[cat]) {
+        QUICK_LINK_PDFS[cat][sub] = url;
+      }
+      if (cat === "study_chapter") {
+        const tpl = document.getElementById("studyTemplates");
+        if (tpl) {
+          tpl.querySelectorAll("details.chapter").forEach(det => {
+            const sum = det.querySelector("summary")?.textContent || "";
+            if (sum.toLowerCase().includes(ch.toLowerCase())) {
+              const ul = det.querySelector("ul.pdfs");
+              if (ul) {
+                ul.innerHTML = `<li><a href="${url}" target="_blank" rel="noopener noreferrer">📄 ${title || ch + " - Notes"}</a></li>`;
+              }
+            }
+          });
+        }
+      }
+    } else if (window.EBR_EXAM_LINKS) {
+      if (!EBR_EXAM_LINKS[exId]) EBR_EXAM_LINKS[exId] = { study: {}, tests: { full: {}, chapter: {} }, quick: {} };
+      if (cat === "full_test") EBR_EXAM_LINKS[exId].tests.full[title] = url;
+      if (cat === "chapter_test") {
+        if (!EBR_EXAM_LINKS[exId].tests.chapter[sub]) EBR_EXAM_LINKS[exId].tests.chapter[sub] = {};
+        EBR_EXAM_LINKS[exId].tests.chapter[sub][ch] = url;
+      }
+      if (cat === "study_chapter") {
+        if (!EBR_EXAM_LINKS[exId].study[sub]) EBR_EXAM_LINKS[exId].study[sub] = {};
+        EBR_EXAM_LINKS[exId].study[sub][ch] = url;
+      }
+      if (["syllabus", "formula", "pyq", "quicknotes"].includes(cat)) {
+        if (!EBR_EXAM_LINKS[exId].quick[cat]) EBR_EXAM_LINKS[exId].quick[cat] = {};
+        EBR_EXAM_LINKS[exId].quick[cat][sub] = url;
+      }
+    }
+  });
+  if (typeof window.ebrApplyExam === "function" && window.EBR) {
+    window.ebrApplyExam(EBR.exam, false);
+  }
+}
+
+async function syncPublicSiteContent() {
+  try {
+    const snap = await getDocs(collection(db, "siteContent"));
+    const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    applyLiveContentToSite(items);
+    if (isEbrAdmin()) renderAdminList(items);
+  } catch (e) {
+    console.warn("Live siteContent sync skipped:", e.message);
+  }
+}
+
+const CAT_LABELS = {
+  full_test: "📋 Full Syllabus / Mock Test",
+  part_test: "📑 Part Syllabus Test",
+  chapter_test: "📚 Chapter Wise Test",
+  study_chapter: "📖 Study Section (Chapter Notes PDF)",
+  syllabus: "📚 Syllabus PDF",
+  formula: "🧮 Important Formulas PDF",
+  pyq: "📝 Previous Year Papers (PYQ)",
+  quicknotes: "💡 Quick Notes PDF",
+  revision_notes: "🗂 Revision Notes",
+  banner: "📢 Website Banner / Notice"
+};
+
+function renderAdminList(items) {
+  if (!adminList) return;
+  adminList.replaceChildren();
+  const filter = admFilterExam?.value || "all";
+  const filtered = filter === "all" ? items : items.filter(x => (x.exam || "jee") === filter);
+
+  if (!filtered.length) {
+    adminList.textContent = "इस श्रेणी में अभी कोई content सेव नहीं है।";
+    return;
+  }
+  filtered.forEach(v => {
+    const card = document.createElement("div");
+    card.className = "admin-item";
+    const badge = `[${(v.exam || "JEE").toUpperCase()}] ${CAT_LABELS[v.category] || v.section || "Content"}`;
+    const subInfo = [v.subject, v.chapter].filter(Boolean).join(" → ");
+
+    const h = document.createElement("strong");
+    h.textContent = `${badge} — ${v.title || "Untitled"}`;
+    card.append(h);
+
+    if (subInfo) {
+      const meta = document.createElement("div");
+      meta.className = "admin-muted";
+      meta.textContent = "📂 स्थान: " + subInfo;
+      card.append(meta);
+    }
+    if (v.details) {
+      const p = document.createElement("p");
+      p.textContent = v.details;
+      card.append(p);
+    }
+    if (v.url) {
+      const a = document.createElement("a");
+      a.href = v.url;
+      a.textContent = "🔗 Open PDF / Link ↗";
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.style.color = "#93c5fd";
+      card.append(a);
+    }
+    const del = document.createElement("button");
+    del.type = "button";
+    del.textContent = "🗑 Delete";
+    del.style.background = "#b91c1c";
+    del.addEventListener("click", async () => {
+      if (!isEbrAdmin() || !confirm("यह content delete करें?")) return;
+      try {
+        await deleteDoc(doc(db, "siteContent", v.id));
+        adminSay("✅ Content delete हो गया।");
+        await syncPublicSiteContent();
+      } catch (e) {
+        adminSay("Delete नहीं हुआ: " + e.message, false);
+      }
+    });
+    card.append(document.createElement("br"), del);
+    adminList.append(card);
+  });
+}
+
+adminLauncher?.addEventListener("click", () => {
+  if (!isEbrAdmin()) return;
+  adminPanel.style.display = "block";
   refreshAdminState();
 });
-// Admin launcher is visible only after the authorized Admin Google account signs in.
-document.getElementById("ebrAdminClose")?.addEventListener("click",()=>{adminPanel.style.display="none";});
-document.getElementById("ebrAdminLogin")?.addEventListener("click",()=>{loginButton.click();});
-function refreshAdminState(){
- const ok=isEbrAdmin();
- if(adminLauncher) adminLauncher.hidden=!ok;
- if(!ok && adminPanel) adminPanel.style.display="none";
- adminLoginBox.hidden=ok; adminWork.hidden=!ok;
- if(ok){document.getElementById("ebrAdminIdentity").textContent="Logged in as: "+currentUser.email;loadAdminContent();}
- else {adminSay(currentUser?"यह Google account Admin नहीं है।":"Admin Dashboard देखने के लिए Admin Google account से login करें।");}
-}
-async function loadAdminContent(){
- if(!isEbrAdmin()) return;
- adminList.replaceChildren();
- try{
-  const snap=await getDocs(collection(db,"siteContent"));
-  if(snap.empty){adminList.textContent="अभी कोई content नहीं है।";return;}
-  snap.forEach(d=>{
-   const v=d.data(), card=document.createElement("div");card.className="admin-item";
-   const h=document.createElement("strong");h.textContent=(v.section||"Other")+" — "+(v.title||"Untitled");card.append(h);
-   if(v.details){const p=document.createElement("p");p.textContent=v.details;card.append(p);}
-   if(v.url){const a=document.createElement("a");a.href=v.url;a.textContent="Open resource";a.target="_blank";a.rel="noopener noreferrer";a.style.color="#93c5fd";card.append(a);}
-   const del=document.createElement("button");del.type="button";del.textContent="Delete";del.style.background="#b91c1c";
-   del.addEventListener("click",async()=>{if(!isEbrAdmin())return;if(!confirm("यह content delete करें?"))return;try{await deleteDoc(doc(db,"siteContent",d.id));adminSay("Content delete हो गया।");loadAdminContent();}catch(e){adminSay("Delete नहीं हुआ: "+e.message);}});
-   const edit=document.createElement("button");edit.type="button";edit.textContent="Edit";edit.style.background="#475569";
-   edit.addEventListener("click",()=>{document.getElementById("ebrContentType").value=v.section||"Other";document.getElementById("ebrContentTitle").value=v.title||"";document.getElementById("ebrContentDetails").value=v.details||"";document.getElementById("ebrContentUrl").value=v.url||"";adminSay("ऊपर विवरण बदलकर Save करें; पुरानी entry हटाकर नई entry सेव करें।");del.click();});
-   card.append(document.createElement("br"),edit,del);adminList.append(card);
-  });
- }catch(e){adminList.textContent="Content नहीं पढ़ पाया: "+e.message+". Firestore Rules में siteContent की admin permission सेट करनी होगी।";}
-}
-document.getElementById("ebrContentSave")?.addEventListener("click",async()=>{
- if(!isEbrAdmin()){adminSay("Admin permission नहीं है।");return;}
- const section=document.getElementById("ebrContentType").value;
- const title=document.getElementById("ebrContentTitle").value.trim();
- const details=document.getElementById("ebrContentDetails").value.trim();
- const url=document.getElementById("ebrContentUrl").value.trim();
- if(!title||(!details&&!url)){adminSay("Title और Details या Resource URL भरें।");return;}
- const b=document.getElementById("ebrContentSave");b.disabled=true;
- try{await addDoc(collection(db,"siteContent"),{section,title,details,url,updatedBy:currentUser.uid,updatedAt:serverTimestamp()});adminSay("Content Firestore में save हो गया।");document.getElementById("ebrContentTitle").value="";document.getElementById("ebrContentDetails").value="";document.getElementById("ebrContentUrl").value="";await loadAdminContent();}
- catch(e){adminSay("Save नहीं हुआ: "+e.message+". पहले नीचे दिए गए Firestore Rules लागू करने होंगे।");}
- finally{b.disabled=false;}
+document.getElementById("ebrAdminClose")?.addEventListener("click", () => {
+  adminPanel.style.display = "none";
 });
-document.getElementById("ebrContentRefresh")?.addEventListener("click",loadAdminContent);
+document.getElementById("ebrAdminLogin")?.addEventListener("click", () => {
+  loginButton.click();
+});
+admFilterExam?.addEventListener("change", () => renderAdminList(liveSiteItems));
+
+function refreshAdminState() {
+  const ok = isEbrAdmin();
+  if (adminLauncher) adminLauncher.hidden = !ok;
+  if (!ok && adminPanel) adminPanel.style.display = "none";
+  if (adminLoginBox) adminLoginBox.hidden = ok;
+  if (adminWork) adminWork.hidden = !ok;
+  if (ok) {
+    document.getElementById("ebrAdminIdentity").textContent = "✅ Admin Verified: " + currentUser.email;
+    initAdminExams();
+    updateAdminHierarchy();
+    renderAdminList(liveSiteItems);
+  }
+}
+
+document.getElementById("ebrContentSave")?.addEventListener("click", async () => {
+  if (!isEbrAdmin()) { adminSay("Admin permission नहीं है।", false); return; }
+  const exam = admExam.value;
+  const category = admCategory.value;
+  const subject = admSubWrap.hidden ? "" : admSubject.value;
+  const chapter = admChapWrap.hidden ? "" : admChapter.value;
+  const title = (admTitle.value.trim() || (!admSlotWrap.hidden && admSlot.value !== "custom" ? admSlot.value : "")).trim();
+  const details = admDetails.value.trim();
+  const url = admUrl.value.trim();
+
+  if (!title && !chapter) { adminSay("कृपया Title या Test नंबर चुनें।", false); return; }
+  if (!url && !details) { adminSay("कृपया PDF लिंक या विवरण (Details) भरें।", false); return; }
+
+  const btn = document.getElementById("ebrContentSave");
+  btn.disabled = true;
+  try {
+    await addDoc(collection(db, "siteContent"), {
+      exam,
+      category,
+      section: CAT_LABELS[category] || category,
+      subject,
+      chapter,
+      title: title || chapter,
+      details,
+      url,
+      updatedBy: currentUser.uid,
+      updatedAt: serverTimestamp()
+    });
+    adminSay("✅ सेव हो गया! वेबसाइट पर लाइव अपडेट कर दिया गया है।");
+    admDetails.value = "";
+    admUrl.value = "";
+    await syncPublicSiteContent();
+  } catch (e) {
+    adminSay("Save नहीं हुआ: " + e.message, false);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById("ebrContentRefresh")?.addEventListener("click", syncPublicSiteContent);
+syncPublicSiteContent();
 </script>
 <style>
 .notes-uploader{margin-top:18px}.notes-uploader input{margin:8px 0 12px}.notes-list{display:grid;gap:12px;margin-top:18px}.note-record{background:#0a2846;border:1px solid #376089;border-radius:12px;padding:15px;overflow-wrap:anywhere}.note-record button{margin:8px 8px 0 0}.note-record a{color:#9ed7ff}.notes-info{color:#c9d8e9;font-size:13px}
@@ -4975,30 +5271,112 @@ lockPDFs();
 </script>
 
 <style>
-#ebrAdminLauncher{position:fixed;right:16px;bottom:16px;z-index:9998;background:#7c3aed;color:#fff;border:1px solid #a78bfa;box-shadow:0 8px 28px #0008}
-#ebrAdminPanel{position:fixed;inset:0;z-index:9999;background:#09090deF;overflow:auto;padding:22px;display:none}
-#ebrAdminPanel .admin-wrap{max-width:980px;margin:25px auto;background:#171720;border:1px solid #454553;border-radius:18px;padding:22px;color:#fff}
-#ebrAdminPanel input,#ebrAdminPanel select,#ebrAdminPanel textarea{width:100%;margin:7px 0 13px;padding:12px;border-radius:8px;border:1px solid #555;background:#0f1017;color:#fff}
-#ebrAdminPanel textarea{min-height:100px}#ebrAdminPanel .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-#ebrAdminPanel .admin-item{border:1px solid #41414d;border-radius:10px;padding:13px;margin:10px 0;overflow-wrap:anywhere}
-#ebrAdminPanel .admin-item button{margin:8px 7px 0 0}#ebrAdminPanel .admin-muted{color:#bbb;font-size:13px}
-@media(max-width:650px){#ebrAdminPanel .admin-grid{grid-template-columns:1fr}#ebrAdminPanel{padding:8px}#ebrAdminPanel .admin-wrap{padding:14px;margin:8px auto}}
+#ebrAdminLauncher{position:fixed;right:16px;bottom:16px;z-index:9998;background:linear-gradient(135deg,#7c3aed,#4f46e5);color:#fff;border:1px solid #a78bfa;box-shadow:0 8px 28px #0008;padding:12px 18px;border-radius:999px;font-weight:700;cursor:pointer}
+#ebrAdminPanel{position:fixed;inset:0;z-index:9999;background:rgba(9,11,20,0.96);overflow:auto;padding:20px;display:none}
+#ebrAdminPanel .admin-wrap{max-width:960px;margin:16px auto;background:#131726;border:1px solid #334155;border-radius:18px;padding:24px;color:#f8fafc;box-shadow:0 20px 50px #000a}
+#ebrAdminPanel label{display:block;font-weight:600;font-size:14px;color:#cbd5e1;margin-top:8px}
+#ebrAdminPanel input,#ebrAdminPanel select,#ebrAdminPanel textarea{width:100%;margin:6px 0 12px;padding:11px 13px;border-radius:10px;border:1px solid #475569;background:#0b0f19;color:#fff;font-size:15px}
+#ebrAdminPanel textarea{min-height:85px}
+#ebrAdminPanel .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#ebrAdminPanel .admin-step-box{background:#0f172a;border:1px solid #1e293b;border-radius:14px;padding:16px;margin:14px 0}
+#ebrAdminPanel .admin-item{background:#0f172a;border:1px solid #334155;border-radius:12px;padding:14px;margin:10px 0;overflow-wrap:anywhere}
+#ebrAdminPanel .admin-item button{margin:8px 8px 0 0;padding:7px 14px;border-radius:8px;border:none;color:#fff;cursor:pointer}
+#ebrAdminPanel .admin-muted{color:#94a3b8;font-size:13px}
+@media(max-width:650px){#ebrAdminPanel .admin-grid{grid-template-columns:1fr}#ebrAdminPanel{padding:8px}#ebrAdminPanel .admin-wrap{padding:14px}}
 </style>
-<button id="ebrAdminLauncher" type="button" hidden aria-label="Open Admin Dashboard">⚙️ Admin</button>
+
+<button id="ebrAdminLauncher" type="button" hidden aria-label="Open Admin Dashboard">⚙️ Admin Panel</button>
+
 <div id="ebrAdminPanel" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
  <div class="admin-wrap">
-  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><div><h2 style="margin:0">⚙️ Error Book Refresh — Admin</h2><p class="admin-muted">केवल अधिकृत Admin account के लिए</p></div><button id="ebrAdminClose" type="button">बंद करें ✕</button></div>
-  <div id="ebrAdminLoginBox"><p>Admin Dashboard खोलने के लिए अपने Admin Google account से login करें।</p><button id="ebrAdminLogin" type="button">Google से Admin Login</button></div>
+  <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #1e293b;padding-bottom:14px">
+   <div>
+    <h2 style="margin:0">⚙️ Error Book Refresh — Admin Studio</h2>
+    <p class="admin-muted" style="margin:4px 0 0">केवल अधिकृत Admin Email के लिए • सभी Exams और Sections का लाइव नियंत्रण</p>
+   </div>
+   <button id="ebrAdminClose" type="button" style="background:#334155;color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer">बंद करें ✕</button>
+  </div>
+
+  <div id="ebrAdminLoginBox" style="padding:20px 0">
+   <p>Admin Dashboard खोलने के लिए अपने Admin Google account से login करें।</p>
+   <button id="ebrAdminLogin" type="button">Google से Admin Login</button>
+  </div>
+
   <div id="ebrAdminWork" hidden>
    <p id="ebrAdminIdentity" class="admin-muted"></p>
-   <h3>वेबसाइट कंटेंट जोड़ें</h3>
-   <div class="admin-grid"><label>Section<select id="ebrContentType"><option>Full Syllabus Test</option><option>Chapter Wise Test</option><option>Part Syllabus Test</option><option>Physics Notes</option><option>Chemistry Notes</option><option>Maths Notes</option><option>Revision Notes</option><option>Important Formulas</option><option>JEE Syllabus</option><option>Website Banner / Text</option><option>Other</option></select></label><label>Title<input id="ebrContentTitle" placeholder="जैसे Full Syllabus Test 1"></label></div>
-   <label>Details<textarea id="ebrContentDetails" placeholder="विवरण / प्रश्न / समाधान / नोट्स"></textarea></label>
-   <label>PDF या Resource URL (वैकल्पिक)<input id="ebrContentUrl" type="url" placeholder="https://..."></label>
-   <button id="ebrContentSave" type="button">Save Content</button> <button id="ebrContentRefresh" type="button" style="background:#475569">Refresh List</button>
-   <p id="ebrAdminMessage" class="admin-muted" aria-live="polite"></p>
-   <h3>Saved Content</h3><div id="ebrAdminList"><p class="admin-muted">List लोड हो रही है…</p></div>
-   <p class="admin-muted">ध्यान दें: यह शुरुआती कंटेंट मैनेजर है। PDF फाइल सीधे अपलोड करने और वेबसाइट के हर मौजूदा सेक्शन को लाइव डेटा से चलाने के लिए अगला चरण Firebase Storage और public-page integration है।</p>
+
+   <div class="admin-step-box">
+    <h3 style="margin-top:0">📤 नया कंटेंट / PDF / टेस्ट अपलोड करें</h3>
+
+    <div class="admin-grid">
+     <label>1️⃣ किस Exam के लिए डालना है?
+      <select id="ebrAdmExam"></select>
+     </label>
+
+     <label>2️⃣ किस Section / Category में डालना है?
+      <select id="ebrAdmCategory">
+       <optgroup label="📝 Test Series">
+        <option value="full_test">Full Syllabus / Full Mock Test (1, 2, 3...)</option>
+        <option value="part_test">Part Syllabus Test (1, 2, 3...)</option>
+        <option value="chapter_test">Chapter Wise Test</option>
+       </optgroup>
+       <optgroup label="📖 Study & Notes">
+        <option value="study_chapter">Study Section — Chapter Wise PDF Notes</option>
+        <option value="revision_notes">Revision Notes</option>
+       </optgroup>
+       <optgroup label="📚 Quick Links & Resources">
+        <option value="syllabus">Syllabus PDF</option>
+        <option value="formula">Important Formulas PDF</option>
+        <option value="pyq">Previous Year Papers (PYQ)</option>
+        <option value="quicknotes">Quick Notes PDF</option>
+       </optgroup>
+       <optgroup label="📢 General">
+        <option value="banner">Website Notice / Banner</option>
+       </optgroup>
+      </select>
+     </label>
+    </div>
+
+    <div class="admin-grid">
+     <label id="ebrAdmSlotWrap">3️⃣ कौन-सा Test नंबर (1, 2, 3...) चुनें:
+      <select id="ebrAdmSlot"></select>
+     </label>
+
+     <label id="ebrAdmSubWrap" hidden>3️⃣ कौन-सा Subject चुनें:
+      <select id="ebrAdmSubject"></select>
+     </label>
+
+     <label id="ebrAdmChapWrap" hidden>4️⃣ कौन-सा Chapter चुनें:
+      <select id="ebrAdmChapter"></select>
+     </label>
+    </div>
+
+    <div class="admin-grid">
+     <label>Title / शीर्षक
+      <input id="ebrAdmTitle" placeholder="जैसे: Full Syllabus Test 1 या Electrostatics Notes">
+     </label>
+
+     <label>PDF या Resource Link (Google Drive / URL)
+      <input id="ebrAdmUrl" type="url" placeholder="https://drive.google.com/...">
+     </label>
+    </div>
+
+    <label>विवरण / निर्देश (वैकल्पिक)
+     <textarea id="ebrAdmDetails" placeholder="टेस्ट सिलेबस, प्रश्न संख्या या नोट्स का संक्षिप्त विवरण..."></textarea>
+    </label>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+     <button id="ebrContentSave" type="button" style="background:#16a34a;color:#fff;border:none;padding:12px 20px;border-radius:10px;font-weight:700;cursor:pointer">✅ Save & Publish Live</button>
+     <button id="ebrContentRefresh" type="button" style="background:#475569;color:#fff;border:none;padding:12px 18px;border-radius:10px;cursor:pointer">🔄 Refresh List</button>
+    </div>
+    <p id="ebrAdminMessage" class="admin-muted" aria-live="polite" style="margin-top:10px;font-weight:600"></p>
+   </div>
+
+   <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:20px">
+    <h3 style="margin:0">📂 अपलोड किया गया कंटेंट (Saved Content)</h3>
+    <select id="ebrAdmFilterExam" style="width:auto;margin:0;padding:8px 12px"></select>
+   </div>
+   <div id="ebrAdminList"><p class="admin-muted">List लोड हो रही है…</p></div>
   </div>
  </div>
 </div>
