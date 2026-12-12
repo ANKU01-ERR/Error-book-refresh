@@ -5944,7 +5944,7 @@ import {
   getFirestore, collection, addDoc, query, where, getDocs, deleteDoc, doc,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js";
-import { getStorage, ref as storageRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.12.5/firebase-storage.js";
+
 
 const firebaseConfig = {
   apiKey: "AIzaSyCLQ3bpMA7Of9aGcWBU2wwiUV52xyKWAF0",
@@ -5959,7 +5959,8 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
-const storage = getStorage(app);
+const EBR_GITHUB_UPLOAD_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbx02JwGG4AK7sbSND5-eMQgs0Z9M4Vst-XB5TEEvMKw-_LdK4sEPBKB6WRa2VRCRStS/exec";
+
 const provider = new GoogleAuthProvider();
 
 const loginButton = document.getElementById("googleLogin");
@@ -6592,11 +6593,21 @@ document.getElementById("ebrContentSave")?.addEventListener("click", async () =>
   const btn=document.getElementById("ebrContentSave");btn.disabled=true;
   try{
     const uploadFile=async(file,kind)=>{
-      const safeName=String(file.name||kind).replace(/[^a-zA-Z0-9._-]/g,'_').slice(-100);
-      const path=`siteContent/${currentUser.uid}/${Date.now()}_${Math.random().toString(36).slice(2,8)}_${safeName}`;
-      const target=storageRef(storage,path);
-      await uploadBytes(target,file,{contentType:file.type|| (kind==='banner'?'image/jpeg':'application/pdf'),customMetadata:{uploadedBy:currentUser.uid,exam,category}});
-      return {url:await getDownloadURL(target),storagePath:path,fileName:file.name,contentType:file.type||''};
+      if(!EBR_GITHUB_UPLOAD_WEBAPP_URL.startsWith('https://script.google.com/macros/s/')) throw new Error('पहले Apps Script Web App URL HTML में सेट करें।');
+      if(file.size>8*1024*1024) throw new Error('फाइल 8 MB से छोटी रखें।');
+      const base64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(',')[1]||'');reader.onerror=()=>reject(new Error('File पढ़ी नहीं जा सकी।'));reader.readAsDataURL(file);});
+      const requestId=(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random());
+      const payload={requestId,idToken:await currentUser.getIdToken(true),fileName:file.name,contentType:file.type||(kind==='banner'?'image/jpeg':'application/pdf'),exam,category,base64};
+      const result=await new Promise((resolve,reject)=>{
+        const iframe=document.createElement('iframe');iframe.name='ebrUploadFrame_'+requestId;iframe.style.display='none';
+        const form=document.createElement('form');form.method='POST';form.action=EBR_GITHUB_UPLOAD_WEBAPP_URL;form.target=iframe.name;form.style.display='none';
+        const field=document.createElement('input');field.type='hidden';field.name='payload';field.value=JSON.stringify(payload);form.appendChild(field);
+        const timer=setTimeout(()=>finish(new Error('Upload में समय लग रहा है। कृपया Admin में Refresh करके जाँचें।')),120000);
+        const listener=(event)=>{const data=event.data;if(!data||data.requestId!==requestId||typeof data.ok!=='boolean')return; if(data.ok)finish(null,data);else finish(new Error(data.error||'GitHub upload failed.'));};
+        function finish(error,data){clearTimeout(timer);window.removeEventListener('message',listener);form.remove();iframe.remove();if(error)reject(error);else resolve(data);}
+        window.addEventListener('message',listener);document.body.append(iframe,form);form.submit();
+      });
+      return {url:result.url,storagePath:result.path,fileName:result.fileName,contentType:result.contentType};
     };
     const payloads=[];
     if(bannerFiles.length){
@@ -6607,11 +6618,11 @@ document.getElementById("ebrContentSave")?.addEventListener("click", async () =>
     for(const item of payloads){
       await addDoc(collection(db,"siteContent"),{exam,category,section:CAT_LABELS[category]||category,subject,chapter,title:item.title,details,url:item.url,storagePath:item.storagePath||'',fileName:item.fileName||'',contentType:item.contentType||'',updatedBy:currentUser.uid,updatedAt:serverTimestamp()});
     }
-    adminSay("✅ "+payloads.length+" file/content Firebase Storage और website में publish हो गया। नीचे list में preview दिखेगा।");
+    adminSay("✅ "+payloads.length+" file/content GitHub और website में publish हो गया। नीचे list में preview दिखेगा।");
     admDetails.value="";admUrl.value="";if(imageInput)imageInput.value="";if(pdfInput)pdfInput.value="";
     await syncPublicSiteContent();
     if(typeof render==='function'&&['quicknotes','syllabus','formula','pyq','study_chapter','chapter_test','full_test','part_test'].includes(category)){try{render();}catch(e){}}
-  }catch(e){console.error('Admin upload error:',e);adminSay("Upload / Publish नहीं हुआ: "+e.message+(String(e.code||'').includes('storage')?" — Firebase Storage Rules जाँचें।":""),false);}
+  }catch(e){console.error('Admin upload error:',e);adminSay("Upload / Publish नहीं हुआ: "+e.message,false);}
   finally{btn.disabled=false;}
 });
 document.getElementById("ebrContentRefresh")?.addEventListener("click", syncPublicSiteContent);
@@ -7055,11 +7066,11 @@ lockPDFs();
      </label>
      <label id="ebrAdmPdfWrap">📄 Upload PDF file (या ऊपर PDF link डालें)
       <input id="ebrAdmPdfFile" type="file" accept="application/pdf,.pdf">
-      <small>PDF Firebase Storage में upload होकर चुने गए Exam / Subject / Chapter में दिखाई देगी।</small>
+      <small>PDF GitHub में upload होकर चुने गए Exam / Subject / Chapter में दिखाई देगी।</small>
      </label>
      <label id="ebrAdmImageWrap" hidden>🖼️ Add your photo / Banner Image (एक बार में कई फोटो चुन सकते हैं)
       <input id="ebrAdmImageFile" type="file" accept="image/*" multiple>
-      <small>हर फोटो Firebase Storage में सेव होगी और selected exam के banner में बारी-बारी से दिखेगी।</small>
+      <small>हर फोटो GitHub में सेव होगी और selected exam के banner में बारी-बारी से दिखेगी।</small>
      </label>
     </div>
 
