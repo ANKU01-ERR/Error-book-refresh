@@ -7605,7 +7605,7 @@ lockPDFs();
    const dash=$('ebrDashboardV9');if(!dash||$('ebrExamBannerCarousel'))return;
    const box=document.createElement('div');box.id='ebrExamBannerCarousel';box.setAttribute('aria-label','Exam banner slideshow');
    box.innerHTML='<img alt="Exam banner" class="ebr-banner-current"><img alt="Exam banner"><div class="ebr-banner-shade" id="ebrBannerCaption"></div><button id="ebrBannerPrev" type="button" aria-label="Previous banner">‹</button><button id="ebrBannerNext" type="button" aria-label="Next banner">›</button><div id="ebrBannerDots"></div>';
-   const welcome=dash.querySelector('.ebr-v9-welcome');if(welcome)welcome.insertAdjacentElement('beforebegin',box);else dash.prepend(box);
+   const welcome=dash.querySelector('.ebr-v9-welcome');if(welcome)welcome.insertAdjacentElement('afterend',box);else dash.prepend(box);
    $('ebrBannerPrev').addEventListener('click',()=>showBanner(-1));$('ebrBannerNext').addEventListener('click',()=>showBanner(1));
  }
  let bannerItems=[],bannerIndex=0,bannerTimer=null;
@@ -7637,9 +7637,6 @@ lockPDFs();
  window.ebrApplyAdminBanner=collectBanners;
  window.addEventListener('ebr-site-content-updated',collectBanners);
  window.addEventListener('storage',collectBanners);
- ensureBanner();setTimeout(collectBanners,1000);setTimeout(collectBanners,2600);
- const contentObserver=new MutationObserver(()=>{if(!$('ebrExamBannerCarousel'))ensureBanner();});
- if($('ebrDashboardV9'))contentObserver.observe($('ebrDashboardV9'),{childList:true});
  /* Topper card and all available ranks */
  function decorateTopper(){
    const section=$('ebrLeaderboard'),list=$('ebrLeaderboardList');if(!section||!list)return;
