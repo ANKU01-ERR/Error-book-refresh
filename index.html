@@ -7637,6 +7637,10 @@ lockPDFs();
  window.ebrApplyAdminBanner=collectBanners;
  window.addEventListener('ebr-site-content-updated',collectBanners);
  window.addEventListener('storage',collectBanners);
+ /* Initialize the universal uploaded banner after the dashboard is available. */
+ ensureBanner();collectBanners();
+ if(!document.getElementById('ebrExamBannerCarousel')){setTimeout(function(){ensureBanner();collectBanners();},500);setTimeout(function(){ensureBanner();collectBanners();},1500);}
+
  /* Topper card and all available ranks */
  function decorateTopper(){
    const section=$('ebrLeaderboard'),list=$('ebrLeaderboardList');if(!section||!list)return;
