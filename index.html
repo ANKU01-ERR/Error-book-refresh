@@ -1209,6 +1209,64 @@ html[data-theme="light"] #ebrAppShell.ebr-show #ebrFocusCard h3,html[data-theme=
 }
 </style>
 
+
+<style id="ebr-mobile-responsive-overrides">
+/* Responsive layout repair: preserve desktop design while fitting phones */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+img,video,iframe,canvas,svg{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+#ebrPublicWrap,#ebrAppShell,#ebrAppShell.ebr-show,#ebrAdminPanel,.nav-container,
+main,header,footer,.container,.dashboard,.dashboard-content,.content,.section,
+.panel,.card,.ebr-extra,.feature-storyboard{min-width:0;max-width:100%}
+#ebrAppShell.ebr-show{width:100%;overflow-x:clip}
+.dashboard-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));align-items:stretch}
+.dashboard-cards>.dash-card{width:100%;min-width:0;max-width:100%;grid-column:auto!important;min-height:0}
+.dash-card{overflow-wrap:anywhere}
+.iit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.iit-grid>*{min-width:0;max-width:100%}
+.iit-photo img{width:100%;height:clamp(125px,28vw,205px);object-fit:cover}
+.extras,.ebr-extra-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.feature-story-scroll{width:100%;max-width:100%;overflow-x:hidden}
+.feature-story-scroll img{width:100%;min-width:0!important;height:auto;object-fit:contain}
+#ebrExamBannerCarousel{width:100%;max-width:100%;height:clamp(150px,42vw,310px);min-height:150px}
+#ebrAdminPanel{width:100%;overflow-wrap:anywhere}
+#ebrAdminPanel input,#ebrAdminPanel select,#ebrAdminPanel textarea{min-width:0;width:100%}
+#ebrAdminPanel [style*="display:flex"]{min-width:0;flex-wrap:wrap}
+#ebrAdminList{width:100%;min-width:0;overflow-wrap:anywhere}
+table{display:block;width:100%;max-width:100%;overflow-x:auto}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:700px){
+ body{font-size:15px}
+ header{padding-left:14px!important;padding-right:14px!important}
+ header h1{font-size:clamp(23px,7vw,34px)!important;line-height:1.2}
+ .nav-container{padding-left:12px;padding-right:12px}
+ .dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .dash-card{padding:14px 10px;min-height:0}
+ .dash-card h3{font-size:clamp(13px,3.7vw,16px);overflow-wrap:anywhere}
+ .dash-card p{font-size:12px}
+ .welcome{width:100%;min-width:0;display:block}
+ .motto{min-width:0;width:100%;border-left:0;border-top:1px solid #376089;margin-top:12px;padding:12px 0 0}
+ .top-nav{display:flex;flex-wrap:wrap;gap:6px}
+ .top-nav button{flex:1 1 auto;min-width:0;white-space:normal}
+ .panel,.ebr-extra,.feature-storyboard{padding:14px!important;margin-left:0!important;margin-right:0!important}
+ .iit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .iit-photo img{height:clamp(115px,32vw,180px)}
+ .iit-photo strong{font-size:14px}
+ .extras,.ebr-extra-grid{grid-template-columns:1fr}
+ .feature-story-row{margin:12px 0 18px}
+ #ebrAdminPanel{padding:12px!important}
+ #ebrAdminPanel label{width:100%;min-width:0}
+ #ebrAdminPanel button{max-width:100%;white-space:normal}
+}
+@media(max-width:380px){
+ .dashboard-cards{grid-template-columns:minmax(0,1fr)}
+ .iit-grid{grid-template-columns:minmax(0,1fr)}
+ .top-nav button{flex-basis:100%}
+}
+</style>
+
 </head>
 <body class="ebr-on-landing">
 <div id="ebrPublicWrap">
