@@ -1267,6 +1267,31 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
 }
 </style>
 
+
+<style id="ebr-focus-studio-style">
+#focusScreen{max-width:1180px;margin:20px auto 70px!important;padding:24px!important}
+.ebr-focus-page-head{margin-bottom:20px}.ebr-focus-page-head h2{font-size:30px;margin:10px 0;color:var(--text,#f3f7ff)}.ebr-focus-page-head p{color:var(--muted,#a9bbd0)}
+.ebr-focus-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.ebr-focus-panel{background:linear-gradient(145deg,#0b1b2d,#101c31);border:1px solid #23516a;border-radius:18px;padding:22px;color:#edf7ff;box-shadow:0 10px 30px #0004}
+.ebr-focus-panel h3{font-size:19px;margin:0 0 18px;color:#fff}
+.ebr-focus-panel label{display:block;font-size:13px;font-weight:700;margin:13px 0 7px;color:#c9dced}
+.ebr-focus-panel .ebr-field{width:100%;box-sizing:border-box;background:#071321!important;color:#fff!important;border:1px solid #31516a!important;border-radius:10px;padding:12px!important}
+.ebr-focus-panel input[type=range]{width:100%;accent-color:#4bd6ee}
+.ebr-focus-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.ebr-focus-actions .ebr-action{margin:0}.ebr-focus-actions .secondary{background:#17283a!important;border:1px solid #3d5a73!important;color:#e9f5ff!important}
+.ebr-focus-note{font-size:12px;line-height:1.6;color:#9eb6ca;margin:13px 0 0}
+.ebr-music-panel{text-align:center;display:flex;flex-direction:column;align-items:stretch}
+.ebr-music-orb{width:86px;height:86px;border-radius:50%;display:grid;place-items:center;margin:4px auto 16px;font-size:42px;color:#c9f7ff;background:radial-gradient(circle at 35% 30%,#48cce9,#174c71 65%,#0b1a2b);box-shadow:0 0 35px #32c8e866}
+.ebr-focus-kicker{font-size:10px;letter-spacing:2px;color:#62d8ed;font-weight:900}
+.ebr-music-panel h3{margin:7px 0 5px}.ebr-music-panel>p{font-size:13px;line-height:1.6;color:#adc2d5}
+.ebr-music-toggle{display:flex!important;align-items:center;justify-content:center;gap:8px}.ebr-music-toggle input{accent-color:#37cce8;width:17px;height:17px}
+.ebr-focus-music-status{font-size:12px;color:#78e6ca;margin-top:10px}
+.ebr-focus-how{margin-top:18px}.ebr-focus-how p{color:#b8cadd;font-size:13px;line-height:1.65}.ebr-focus-how b{color:#fff}
+@media(max-width:760px){#focusScreen{padding:14px!important}.ebr-focus-layout{grid-template-columns:1fr}.ebr-focus-page-head h2{font-size:24px}}
+html[data-theme="light"] #focusScreen .ebr-focus-page-head h2{color:#142033}
+html[data-theme="light"] #focusScreen .ebr-focus-page-head p{color:#53657b}
+</style>
+
 </head>
 <body class="ebr-on-landing">
 <div id="ebrPublicWrap">
@@ -1870,6 +1895,7 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
  <div class="ebr-side-exam" id="ebrSideExam"></div>
  <button class="ebr-nav" data-go="home" type="button">⌂ Home</button>
  <button class="ebr-nav" data-go="study" type="button">📖 Study Section</button>
+ <button class="ebr-nav" data-go="focus" type="button">🎧 Focus Studio</button>
  <button class="ebr-nav" data-go="tests" type="button">📝 Test Series</button>
  <button class="ebr-nav" data-go="journal" type="button">📕 My Error Book</button>
  <button class="ebr-nav" data-go="notes" type="button">🗒 Notes</button>
@@ -1951,6 +1977,58 @@ pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
 <div><button class="ebr-action" id="ebrHelp">Get Answer</button> <button class="ebr-action" id="ebrChatGPT">Open ChatGPT</button></div>
 <p class="ebr-muted" id="ebrAiNote">यह वेबसाइट अभी सुरक्षित AI API से कनेक्ट नहीं है। सामान्य guidance यहीं दिखेगा; AI tutor चालू करने के लिए अलग सुरक्षित backend चाहिए।</p><div id="ebrAnswer" class="ebr-answer" role="status">अपना सवाल लिखकर Get Study Guidance दबाएँ।</div>
 </section>
+
+<section class="hidden ebr-extra" id="focusScreen" aria-label="Focus Studio">
+  <div class="ebr-focus-page-head">
+    <span class="pill-tag">FOCUS • MUSIC • DEEP WORK</span>
+    <h2>🎧 Focus Studio</h2>
+    <p>अपना task चुनें, समय सेट करें और शांत instrumental music के साथ पढ़ाई शुरू करें।</p>
+  </div>
+  <div class="ebr-focus-layout">
+    <section class="ebr-focus-panel">
+      <h3>🎯 अपना Focus Session सेट करें</h3>
+      <label for="ebrFocusTask">आज किस काम पर focus करना है?</label>
+      <input id="ebrFocusTask" class="ebr-field" type="text" maxlength="100" placeholder="जैसे: Physics – Electrostatics revision">
+      <label for="ebrFocusTarget">किस पर focus करना चाहते हैं?</label>
+      <select id="ebrFocusTarget" class="ebr-field">
+        <option value="study">Study / Offline work</option>
+        <option value="youtube">YouTube</option>
+        <option value="chrome">Chrome / Browser</option>
+        <option value="website">Other Website</option>
+        <option value="application">Windows Application</option>
+      </select>
+      <div id="ebrFocusUrlWrap">
+        <label for="ebrFocusUrl">Website URL (अगर लागू हो)</label>
+        <input id="ebrFocusUrl" class="ebr-field" type="url" placeholder="https://www.youtube.com">
+      </div>
+      <label for="ebrFocusSessionMinutes">कितनी देर focus करना चाहते हैं? (मिनट)</label>
+      <input id="ebrFocusSessionMinutes" class="ebr-field" type="number" min="1" max="600" value="50">
+      <div class="ebr-focus-actions">
+        <button type="button" class="ebr-action" id="ebrFocusApply">▶ Start Focus Session</button>
+        <button type="button" class="ebr-action secondary" id="ebrFocusLaunch">↗ Open Website</button>
+      </div>
+      <p class="ebr-focus-note" id="ebrFocusTargetNote">Session timer वेबसाइट के अंदर चलेगा।</p>
+    </section>
+    <section class="ebr-focus-panel ebr-music-panel">
+      <div class="ebr-music-orb">♫</div>
+      <span class="ebr-focus-kicker">BACKGROUND INSTRUMENTAL</span>
+      <h3>Deep Focus Ambient</h3>
+      <p>हल्का piano-style pluck और warm ambient chords — timer शुरू होते ही music बजेगा और Pause पर रुक जाएगा।</p>
+      <label class="ebr-music-toggle"><input type="checkbox" id="ebrFocusMusicEnabled" checked> Timer के साथ music चलाएँ</label>
+      <label for="ebrFocusVolume">Music Volume</label>
+      <input id="ebrFocusVolume" type="range" min="0" max="100" value="42">
+      <div class="ebr-focus-music-status" id="ebrMusicStatus">Music ready · Start दबाने पर बजेगा</div>
+      <p class="ebr-focus-note">पहली बार आवाज़ शुरू करने के लिए Start पर click करना जरूरी है।</p>
+    </section>
+  </div>
+  <section class="ebr-focus-panel ebr-focus-how">
+    <h3>🔐 Website और Application पर समय सीमा कैसे काम करेगी?</h3>
+    <p><b>Website:</b> चुनी हुई website को नए tab में खोला जा सकता है और Focus Timer आपके तय समय की गिनती करेगा।</p>
+    <p><b>Windows Application / Chrome:</b> वेबसाइट application खोलने या समय पूरा होने पर उसे बंद करने की अनुमति नहीं देती। इसलिए यहाँ timer और reminder मिलेगा, लेकिन app अपने-आप बंद नहीं होगा।</p>
+    <p><b>Strict blocking:</b> YouTube या दूसरे websites को सच में रोकने और Windows apps को समय पूरा होते ही बंद करने के लिए अलग browser extension या Windows app चाहिए।</p>
+  </section>
+</section>
+
 <section class="hidden ebr-extra" id="privacyScreen"><h2>🔒 Privacy Policy</h2><div id="ebrPrivacyCopy"></div></section>
 <section class="hidden ebr-extra" id="aboutScreen"><span class="pill-tag">About Us</span><h2>Why Error Book Refresh Exists</h2><p>Many students take plenty of tests but lose marks because they do not systematically review past mistakes. <strong>Error Book Refresh</strong> is built to close that gap.</p><p>Our goal is to give competitive exam aspirants a clean, fast and organized workspace where learning, mock tests, error tracking and study resources come together.</p><p><strong>Learn • Practice • Revise • Success</strong></p></section>
 <section class="hidden ebr-extra" id="featuresScreen"><span class="pill-tag">Features</span><h2>Everything You Need for Better Preparation</h2><div class="ebr-extra-grid"><article class="ebr-tile"><h3>📖 Study Section</h3><p>Choose your exam, subject and chapter to access study material.</p></article><article class="ebr-tile"><h3>📝 Test Series</h3><p>Practice full syllabus, part syllabus and chapter-wise tests.</p></article><article class="ebr-tile"><h3>📕 My Notebook</h3><p>Save mistakes and revisit them to improve your accuracy.</p></article><article class="ebr-tile"><h3>🗒 Notes</h3><p>Keep your personal notes organized by subject.</p></article><article class="ebr-tile"><h3>📚 PYQ & Quick Links</h3><p>Open previous-year papers, syllabus and formula resources.</p></article><article class="ebr-tile"><h3>⏱️ Focus Timer</h3><p>Run a focused study session and track your study coins.</p></article></div></section>
@@ -5887,7 +5965,7 @@ const TESTS = {
 const $=id=>document.getElementById(id);let page='home',studySubject=null,testType=null,testSubject=null;
 function navigate(next){page=next;studySubject=null;testType=null;testSubject=null;render();}
 function back(){if(page==='study'&&studySubject)studySubject=null;else if(page==='tests'&&testSubject)testSubject=null;else if(page==='tests'&&testType)testType=null;else page='home';render();}
-function render(){['homeScreen','studyScreen','testsScreen','journalScreen','notesScreen','revisionScreen','resourcesScreen','askScreen','privacyScreen','aboutScreen','helpCenterScreen','contactScreen','featuresScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==({home:'homeScreen',study:'studyScreen',tests:'testsScreen',journal:'journalScreen',notes:'notesScreen',revision:'revisionScreen',resources:'resourcesScreen',ask:'askScreen',privacy:'privacyScreen',about:'aboutScreen',help:'helpCenterScreen',contact:'contactScreen',features:'featuresScreen'}[page])));$('navigation').innerHTML=page==='home'?'':'<button class="back" id="backButton">← Back</button>';$('backButton')?.addEventListener('click',back);$('studySubjects').classList.toggle('hidden',!!studySubject);$('studyDetail').classList.toggle('hidden',!studySubject);if(studySubject){const original=[...$('studyTemplates').querySelectorAll('details.subject')].find(x=>x.querySelector('summary')?.textContent.includes(studySubject));$('studyContent').replaceChildren();if(original){const clone=original.cloneNode(true);clone.open=true;clone.querySelector('summary').textContent='📚 '+studySubject; $('studyContent').appendChild(clone);}}renderTests();document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===page));window.scrollTo(0,0)}
+function render(){['homeScreen','studyScreen','testsScreen','journalScreen','notesScreen','revisionScreen','resourcesScreen','askScreen','focusScreen','privacyScreen','aboutScreen','helpCenterScreen','contactScreen','featuresScreen'].forEach(id=>$(id).classList.toggle('hidden',id!==({home:'homeScreen',study:'studyScreen',tests:'testsScreen',journal:'journalScreen',notes:'notesScreen',revision:'revisionScreen',resources:'resourcesScreen',ask:'askScreen',focus:'focusScreen',privacy:'privacyScreen',about:'aboutScreen',help:'helpCenterScreen',contact:'contactScreen',features:'featuresScreen'}[page])));$('navigation').innerHTML=page==='home'?'':'<button class="back" id="backButton">← Back</button>';$('backButton')?.addEventListener('click',back);$('studySubjects').classList.toggle('hidden',!!studySubject);$('studyDetail').classList.toggle('hidden',!studySubject);if(studySubject){const original=[...$('studyTemplates').querySelectorAll('details.subject')].find(x=>x.querySelector('summary')?.textContent.includes(studySubject));$('studyContent').replaceChildren();if(original){const clone=original.cloneNode(true);clone.open=true;clone.querySelector('summary').textContent='📚 '+studySubject; $('studyContent').appendChild(clone);}}renderTests();document.querySelectorAll('[data-go]').forEach(b=>b.classList.toggle('active',b.dataset.go===page));window.scrollTo(0,0)}
 function renderTests(){
  const root=$('testApp');root.replaceChildren();
  const ex=EBR.cur(),isJee=!!ex.legacy;
@@ -7309,7 +7387,7 @@ lockPDFs();
 
 <script id="ebr-index8-tools">
 (function(){
-  var remaining=25*60, timer=null, running=false;
+  var remaining=25*60, timer=null, running=false, audioCtx=null, master=null, padNodes=[], musicLoop=null;
   function byId(id){return document.getElementById(id);}
   function fmt(sec){var m=Math.floor(sec/60),s=sec%60;return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');}
   function draw(){
@@ -7317,8 +7395,52 @@ lockPDFs();
     var pause=byId('ebrFocusPause'),start=byId('ebrFocusStart');
     if(pause)pause.disabled=!running;
     if(start)start.textContent=running?'▶ Running':'▶ Start';
+    var dot=document.querySelector('#ebrFocusCard .ebr-live-dot');
+    if(dot)dot.textContent=running?'FOCUSING':(remaining===0?'DONE':'READY');
   }
-  function stopInterval(){if(timer){clearInterval(timer);timer=null;}running=false;draw();}
+  function musicEnabled(){var c=byId('ebrFocusMusicEnabled');return !c||c.checked;}
+  function volume(){var v=byId('ebrFocusVolume');return v?Math.max(0,Math.min(100,Number(v.value)||0))/100:0.42;}
+  function updateMusicStatus(t){var e=byId('ebrMusicStatus');if(e)e.textContent=t;}
+  function stopMusic(){
+    if(musicLoop){clearInterval(musicLoop);musicLoop=null;}
+    padNodes.forEach(function(n){try{n.stop();}catch(e){}try{n.disconnect();}catch(e){}});
+    padNodes=[];
+    if(master){try{master.gain.setTargetAtTime(0,audioCtx.currentTime,0.08);}catch(e){}}
+    updateMusicStatus('Music paused');
+  }
+  function playPluck(freq,when){
+    if(!audioCtx||!master)return;
+    var osc=audioCtx.createOscillator(),g=audioCtx.createGain();
+    osc.type='sine';osc.frequency.setValueAtTime(freq,when);
+    g.gain.setValueAtTime(0.0001,when);g.gain.exponentialRampToValueAtTime(0.12,when+0.025);g.gain.exponentialRampToValueAtTime(0.0001,when+1.15);
+    osc.connect(g);g.connect(master);osc.start(when);osc.stop(when+1.2);
+  }
+  function startMusic(){
+    if(!musicEnabled()){updateMusicStatus('Music off');return;}
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC){updateMusicStatus('इस browser में audio उपलब्ध नहीं है');return;}
+      if(!audioCtx)audioCtx=new AC();
+      if(audioCtx.state==='suspended')audioCtx.resume();
+      if(!master){master=audioCtx.createGain();master.connect(audioCtx.destination);}
+      master.gain.cancelScheduledValues(audioCtx.currentTime);
+      master.gain.setTargetAtTime(volume()*0.52,audioCtx.currentTime,0.12);
+      if(!padNodes.length){
+        [130.81,164.81,196.00].forEach(function(freq,i){
+          var o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+          o.type=i===1?'triangle':'sine';o.frequency.value=freq;filter.type='lowpass';filter.frequency.value=650;
+          g.gain.value=i===0?0.12:0.065;o.connect(filter);filter.connect(g);g.connect(master);o.start();padNodes.push(o);
+        });
+      }
+      if(!musicLoop){
+        var notes=[261.63,329.63,392.00,329.63,293.66,349.23,440.00,349.23],idx=0;
+        musicLoop=setInterval(function(){if(!audioCtx||!master)return;playPluck(notes[idx%notes.length],audioCtx.currentTime+0.02);idx++;},760);
+        playPluck(notes[0],audioCtx.currentTime+0.03);
+      }
+      updateMusicStatus('♫ Instrumental music playing');
+    }catch(e){updateMusicStatus('Audio शुरू नहीं हो पाया — फिर से Start दबाएँ');}
+  }
+  function stopInterval(){if(timer){clearInterval(timer);timer=null;}running=false;stopMusic();draw();}
   function reset(){
     stopInterval();
     var v=Math.max(1,Math.min(600,parseInt((byId('ebrFocusMinutes')||{}).value,10)||25));
@@ -7330,9 +7452,15 @@ lockPDFs();
     if(remaining<=0)reset();
     running=true;draw();
     var st=byId('ebrFocusStatus');if(st)st.textContent='Focus session running. Stay with your task.';
+    startMusic();
     timer=setInterval(function(){
       remaining=Math.max(0,remaining-1);draw();
-      if(remaining===0){stopInterval();if(st)st.textContent='Session complete! Great work — take a short break.';try{if('Notification'in window&&Notification.permission==='granted')new Notification('Focus session complete',{body:'Great work. Take a short break.'});}catch(e){}}
+      if(remaining===0){
+        stopInterval();
+        if(st)st.textContent='Session complete! Great work — take a short break.';
+        updateMusicStatus('Session complete · Music stopped');
+        try{if('Notification'in window&&Notification.permission==='granted')new Notification('Focus session complete',{body:'Great work. Take a short break.'});}catch(e){}
+      }
     },1000);
   }
   function pause(){
@@ -7343,9 +7471,7 @@ lockPDFs();
   }
   function openPyq(){
     var st=byId('resourcesScreen');
-    if(typeof window.navigate==='function'){
-      try{window.navigate('resources');}catch(e){}
-    }
+    if(typeof window.navigate==='function'){try{window.navigate('resources');}catch(e){}}
     if(st){st.classList.remove('hidden');st.scrollIntoView({behavior:'smooth',block:'start'});}
     var status=byId('ebrFocusStatus');
     if(status)status.textContent='PYQ resources: Admin-published exam-wise PYQ PDFs and links are available in Important / Quick Links.';
@@ -7354,6 +7480,45 @@ lockPDFs();
     var e=byId('ebrExamNow'),t=byId('ebrPyqExamText');
     if(e&&t)t.textContent='Open previous-year papers and practice resources for '+e.textContent.replace('▼','').trim()+'.';
   }
+  function targetNote(){
+    var type=byId('ebrFocusTarget'),note=byId('ebrFocusTargetNote'),wrap=byId('ebrFocusUrlWrap'),url=byId('ebrFocusUrl');
+    if(!type)return;
+    var v=type.value;
+    if(wrap)wrap.style.display=(v==='youtube'||v==='website')?'block':'none';
+    if(url&&v==='youtube'&&!url.value)url.value='https://www.youtube.com';
+    if(note){
+      note.textContent=v==='application'?'Windows apps को browser page से launch या auto-close नहीं किया जा सकता; timer और reminder चलेगा।':
+        v==='chrome'?'यह timer Chrome/browser session track करेगा; Chrome को अपने-आप बंद नहीं कर सकता।':
+        (v==='youtube'||v==='website')?'Website नए tab में खुलेगी; समय पूरा होने पर reminder मिलेगा, site अपने-आप बंद नहीं होगी।':
+        'Session timer वेबसाइट के अंदर चलेगा।';
+    }
+  }
+  function applyFocus(){
+    var mins=Math.max(1,Math.min(600,parseInt((byId('ebrFocusSessionMinutes')||{}).value,10)||50));
+    var mi=byId('ebrFocusMinutes');if(mi)mi.value=mins;
+    var task=(byId('ebrFocusTask')||{}).value||'';
+    reset();
+    start();
+    var st=byId('ebrFocusStatus');
+    if(st)st.textContent='Focusing'+(task?' · '+task:'')+' · '+mins+' minutes. Keep going!';
+
+  }
+  function launchTarget(){
+    var type=byId('ebrFocusTarget'),url=(byId('ebrFocusUrl')||{}).value||'';
+    if(!type)return;
+    if(type.value==='youtube'&&!url)url='https://www.youtube.com';
+    if(type.value==='youtube'||type.value==='website'){
+      if(!url){alert('पहले Website URL डालें।');return;}
+      try{var u=new URL(url);if(!/^https?:$/.test(u.protocol))throw new Error('bad');window.open(u.href,'_blank','noopener');}
+      catch(e){alert('कृपया सही http या https Website URL डालें।');}
+    }else if(type.value==='application'){
+      alert('Browser security के कारण HTML वेबसाइट Windows application को launch नहीं कर सकती। आप app को manually खोलें; Focus Timer चलता रहेगा।');
+    }else if(type.value==='chrome'){
+      alert('आप अभी Chrome/browser में हैं। Focus Timer इसी browser tab में चलता रहेगा।');
+    }else{
+      if(typeof window.navigate==='function')window.navigate('home');
+    }
+  }
   document.addEventListener('DOMContentLoaded',function(){
     var a=byId('ebrFocusStart'),b=byId('ebrFocusPause'),c=byId('ebrFocusReset'),d=byId('ebrFocusMinutes'),p=byId('ebrOpenPyq');
     if(a)a.addEventListener('click',start);
@@ -7361,6 +7526,12 @@ lockPDFs();
     if(c)c.addEventListener('click',reset);
     if(d)d.addEventListener('change',reset);
     if(p)p.addEventListener('click',openPyq);
+    var apply=byId('ebrFocusApply'),launch=byId('ebrFocusLaunch'),target=byId('ebrFocusTarget'),vol=byId('ebrFocusVolume'),music=byId('ebrFocusMusicEnabled');
+    if(apply)apply.addEventListener('click',applyFocus);
+    if(launch)launch.addEventListener('click',launchTarget);
+    if(target){target.addEventListener('change',targetNote);targetNote();}
+    if(vol)vol.addEventListener('input',function(){if(master&&audioCtx)master.gain.setTargetAtTime(volume()*0.52,audioCtx.currentTime,0.08);});
+    if(music)music.addEventListener('change',function(){if(!music.checked)stopMusic();else if(running)startMusic();});
     syncExam();
     var exam=byId('ebrExamNow');
     if(exam&&window.MutationObserver)new MutationObserver(syncExam).observe(exam,{childList:true,characterData:true,subtree:true});
@@ -7391,9 +7562,10 @@ lockPDFs();
       if(!side.querySelector('[data-resource="pyq"]'))addNav('📚 PYQ','data-resource','pyq');
       if(!side.querySelector('[data-resource="syllabus"]'))addNav('🔗 Quick Links','data-resource','syllabus');
       if(!side.querySelector('[data-go="home"]'))addNav('⌂ Home','data-go','home');
+       if(!side.querySelector('[data-go="focus"]'))addNav('🎧 Focus Studio','data-go','focus');
       if(!side.querySelector('[data-go="help"]'))addNav('🛟 Help Center','data-go','help');
       side.querySelectorAll('button.ebr-nav').forEach(function(b){var g=b.getAttribute('data-go');if(['govtests','privacy','revision','focusplan','ask'].includes(g))b.remove();});
-      var order=['home','study','tests','notes','pyq','journal','quicklinks','help','news'];
+      var order=['home','study','focus','tests','notes','pyq','journal','quicklinks','help','news'];
       side.querySelectorAll('button.ebr-nav').forEach(function(b){
         var key=b.getAttribute('data-resource')==='pyq'?'pyq':b.getAttribute('data-resource')==='syllabus'?'quicklinks':(b.getAttribute('data-go')==='journal'?'journal':b.getAttribute('data-go'));
         var n=order.indexOf(key);b.style.order=String(n<0?99:n+1);
