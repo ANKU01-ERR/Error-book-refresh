@@ -2071,6 +2071,23 @@ html[data-theme="light"] #focusScreen .ebr-focus-page-head p{color:#53657b}
     </ol>
   </div>
 </section>
+<div id="ebrPrivateChat" class="ebr-chat-overlay" hidden>
+  <div class="ebr-chat-window" role="dialog" aria-modal="true" aria-labelledby="ebrChatTitle">
+    <header><strong id="ebrChatTitle">Personal Chat</strong><button type="button" id="ebrChatClose" aria-label="Close chat">✕</button></header>
+    <div id="ebrChatMessages" class="ebr-chat-messages" aria-live="polite"></div>
+    <form id="ebrChatForm"><input id="ebrChatInput" maxlength="2000" autocomplete="off" placeholder="अपना message लिखें…" required><button type="submit">Send</button></form>
+    <small id="ebrChatStatus">Private messages are stored in Firebase.</small>
+  </div>
+</div>
+<style>
+.ebr-chat-overlay{position:fixed;inset:0;z-index:99999;background:#0009;display:flex;align-items:center;justify-content:center;padding:14px}
+.ebr-chat-overlay[hidden]{display:none!important}.ebr-chat-window{width:min(460px,100%);height:min(620px,85vh);background:#101c2b;color:#fff;border:1px solid #e5b954;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 60px #0008}
+.ebr-chat-window header{display:flex;justify-content:space-between;align-items:center;padding:14px;background:#173657}.ebr-chat-window button{cursor:pointer;border:0;border-radius:8px;padding:9px 13px;font-weight:700}.ebr-chat-window header button{background:transparent;color:white;font-size:18px}
+.ebr-chat-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:9px}.ebr-chat-msg{max-width:85%;padding:9px 12px;border-radius:12px;background:#263d56;overflow-wrap:anywhere}.ebr-chat-msg.mine{align-self:flex-end;background:#185b48}.ebr-chat-msg small{display:block;opacity:.7;font-size:10px;margin-top:4px}
+#ebrChatForm{display:flex;gap:8px;padding:12px;border-top:1px solid #ffffff25}#ebrChatInput{min-width:0;flex:1;padding:11px;border-radius:8px;border:1px solid #789;background:#fff;color:#111}#ebrChatForm button{background:#ffd36c;color:#17202b}
+#ebrChatStatus{padding:0 12px 10px;color:#c8d8e8}.ebr-chat-entry{margin-left:10px!important;padding:6px 10px!important;background:#ffd36c!important;color:#1d260e!important}
+</style>
+
 <section class="hidden" id="studyScreen"><h2>Study Section</h2><p class="hint">Subject चुनें, फिर Chapter और PDF खोलें।</p><div class="grid" id="studySubjects"><button class="tile" data-study="Physics">⚡ Physics</button><button class="tile" data-study="Chemistry">🧪 Chemistry</button><button class="tile" data-study="Maths">📐 Maths</button></div><div class="hidden" id="studyDetail"><div class="grid" id="studyContent"></div></div><div class="grid" id="studyLibrary"></div></section><section class="hidden" id="testsScreen"><h2>Test Series</h2><div id="testApp"></div></section><section class="hidden" id="journalScreen"><h2>My Error Journal</h2><div class="panel"><label for="subject">Subject</label><select id="subject"><option>Physics</option><option>Chemistry</option><option>Maths</option></select><label for="chapter">JEE Chapter</label><select class="chapter-options" id="chapter"></select><label for="note">Topic / Question (अपना नाम लिखें)</label><input id="note" maxlength="500" placeholder="जैसे Rotation Q5 / आपका Topic"/><label for="photo">Question की फोटो (वैकल्पिक, 5 MB से कम)</label><input accept="image/*" id="photo" type="file"/><button id="save" type="button">SAVE TO ERROR BOOK 💾</button><p id="status" role="status">पहले Google से login करें।</p></div><h2>📂 Saved Errors</h2><p class="hint">पहले Subject खोलें → Chapter चुनें → अपनी सेव की हुई फोटो और Topic देखें।</p><div id="errorBreadcrumb"></div><div id="gallery"></div></section><section class="hidden" id="notesScreen"><h2>🗒 Notes Library</h2><p class="hint">Exam चुनें और Physics, Chemistry, Maths या Other के Owner द्वारा अपलोड किए गए Notes देखें।</p><div class="grid"><button class="tile" data-folder="Physics">⚡ Physics</button><button class="tile" data-folder="Chemistry">🧪 Chemistry</button><button class="tile" data-folder="Maths">📐 Maths</button><button class="tile" data-folder="Other">📚 Other</button></div><div aria-live="polite" class="folder-output"></div></section><section class="hidden" id="revisionScreen"><h2>📅 Revision Plan</h2><p class="hint">Subject चुनें — अपना Revision Plan यहाँ तैयार करें।</p><div class="grid"><button class="tile" data-folder="Physics">⚡ Physics</button><button class="tile" data-folder="Chemistry">🧪 Chemistry</button><button class="tile" data-folder="Maths">📐 Maths</button></div><div aria-live="polite" class="folder-output"></div></section><section class="ebr-extra ebr-pagehide" id="ebrLoginGate" aria-live="polite"><h2 id="ebrGateTitle">🔒 Login ज़रूरी है</h2><p id="ebrGateText"></p><button class="ebr-action" id="ebrGateLogin" type="button">Continue with Google</button></section>
 <section class="ebr-extra" id="ebrNews"><h2>📰 JEE Latest News & Official Updates</h2><p>ताज़ा परीक्षा सूचनाओं के लिए आधिकारिक वेबसाइट खोलें। यहाँ बिना पुष्टि के कोई तारीख या परिणाम नहीं दिखाया जाता।</p><div class="ebr-extra-grid"><div class="ebr-tile"><h3>JEE Main · NTA</h3><p>परीक्षा, आवेदन, एडमिट कार्ड, परिणाम</p><a href="https://jeemain.nta.nic.in/" target="_blank" rel="noopener noreferrer">Official JEE Main notices ↗</a></div><div class="ebr-tile"><h3>JEE Advanced</h3><p>Eligibility, dates और आधिकारिक announcements</p><a href="https://jeeadv.ac.in/" target="_blank" rel="noopener noreferrer">Official JEE Advanced ↗</a></div><div class="ebr-tile"><h3>JoSAA Counselling</h3><p>Seat allocation और counselling notices</p><a href="https://josaa.nic.in/" target="_blank" rel="noopener noreferrer">Official JoSAA ↗</a></div></div><small>यह लाइव न्यूज़ फ़ीड नहीं है। अपडेट देखने के लिए आधिकारिक लिंक खोलें।</small></section><section class="ebr-extra" id="ebrPrivacy"><h2>🔒 Privacy Policy · Error Book Refresh</h2><p><strong>Effective:</strong> 19 October 2026. यह एक शैक्षिक वेबसाइट है। Google से लॉगिन करने पर Firebase Authentication आपका account identifier, नाम, email और profile जानकारी संभाल सकता है।</p><p>My Error Book में आपके द्वारा सेव की गई entries और उनसे जुड़ी photos Firebase Firestore में आपके account से जुड़ सकती हैं। कुछ study notes, checklist और coins इसी browser के local storage/IndexedDB में रह सकते हैं। Browser data साफ करने पर local records खो सकते हैं।</p><p>Leaderboard में शामिल होना वैकल्पिक है। शामिल होने पर आपका display name और coins अन्य visitors को दिख सकते हैं। Leave Leaderboard से अपनी सार्वजनिक entry हटाने का विकल्प है। Coins self-reported हैं, verified academic score नहीं।</p><p>PDF और official news links अन्य वेबसाइटों पर ले जाते हैं; उन सेवाओं की privacy policies अलग हैं। इस वेबसाइट में अभी third-party AI tutor का सुरक्षित integration सक्रिय नहीं है।</p><p>अपने डेटा की पहुँच या deletion के लिए वेबसाइट के संचालक से संपर्क करें। प्रकाशन से पहले संचालक अपना संपर्क email और लागू कानूनी विवरण जोड़ें: <strong>PASTE_CONTACT_EMAIL_HERE</strong>.</p><p><strong>महत्त्वपूर्ण:</strong> Firestore Security Rules में हर छात्र को केवल अपना private data पढ़ने/लिखने की अनुमति देनी होगी। यह पेज अपने आप server-side सुरक्षा नहीं बनाता।</p></section></main><footer>© Error Book Refresh | JEE</footer>
 <div class="hidden" id="studyTemplates"><div class="grid"><!-- ============ PHYSICS ============ -->
@@ -6851,7 +6868,7 @@ function update(){status.textContent=boxes.filter(x=>x.checked).length+' / 3 goa
 <script type="module" id="ebr-leaderboard-module">
 import {getApps} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
 import {getAuth,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js';
-import {getFirestore,collection,doc,setDoc,deleteDoc,getDocs,onSnapshot,serverTimestamp} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+import {getFirestore,collection,doc,setDoc,deleteDoc,getDocs,onSnapshot,serverTimestamp,addDoc,query,orderBy} from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
 
 const status=document.getElementById('ebrLeaderboardStatus'), list=document.getElementById('ebrLeaderboardList');
 let user=null;
@@ -6908,7 +6925,15 @@ function renderRanked(ranked){
     const li=document.createElement('li');
     const name=String(data.name||'Student').slice(0,45);
     const sec=Math.max(0,Math.floor(Number(data.studySeconds)||0));
-    li.textContent='Rank #'+(i+1)+' · '+name+' — ⏱️ '+fmtMinutes(sec);
+    const label=document.createElement('span');
+    label.textContent='Rank #'+(i+1)+' · '+name+' — ⏱️ '+fmtMinutes(sec);
+    li.append(label);
+    if(user && data.id!==user.uid){
+      const chatBtn=document.createElement('button');
+      chatBtn.type='button';chatBtn.className='ebr-chat-entry';chatBtn.textContent='💬 Chat';
+      chatBtn.addEventListener('click',()=>openPrivateChat(data.id,name));
+      li.append(chatBtn);
+    }
     if(user&&data.id===user.uid)li.style.fontWeight='bold';
     list.append(li);
   });
@@ -6968,6 +6993,59 @@ function startLive(){
     console.warn('onSnapshot failed',e);
   }
 }
+
+
+let activeChatUnsub=null, activeChatId=null, activeChatPeer=null;
+const chatOverlay=document.getElementById('ebrPrivateChat');
+const chatMessages=document.getElementById('ebrChatMessages');
+const chatStatus=document.getElementById('ebrChatStatus');
+async function openPrivateChat(peerUid,peerName){
+  if(!user){tell('Personal chat के लिए पहले Google Login करें।');return;}
+  if(!peerUid||peerUid===user.uid)return;
+  activeChatPeer=peerUid;
+  activeChatId=[user.uid,peerUid].sort().join('__');
+  document.getElementById('ebrChatTitle').textContent='💬 '+peerName;
+  chatOverlay.hidden=false;chatMessages.replaceChildren();
+  chatStatus.textContent='Connecting to secure Firebase chat…';
+  if(activeChatUnsub){activeChatUnsub();activeChatUnsub=null;}
+  try{
+    const db=getDb();
+    await setDoc(doc(db,'privateChats',activeChatId),{
+      participantIds:[user.uid,peerUid].sort(),updatedAt:serverTimestamp()
+    },{merge:true});
+    const q=query(collection(db,'privateChats',activeChatId,'messages'),orderBy('createdAt','asc'));
+    activeChatUnsub=onSnapshot(q,(snap)=>{
+      chatMessages.replaceChildren();
+      snap.forEach(d=>{
+        const m=d.data(), bubble=document.createElement('div');
+        bubble.className='ebr-chat-msg'+(m.fromUid===user.uid?' mine':'');
+        const body=document.createElement('span');body.textContent=String(m.text||'');
+        const meta=document.createElement('small');meta.textContent=m.fromUid===user.uid?'You':'Student';
+        bubble.append(body,meta);chatMessages.append(bubble);
+      });
+      chatMessages.scrollTop=chatMessages.scrollHeight;
+      chatStatus.textContent='Live private chat · Messages visible only to participants (with correct Firestore rules).';
+    },err=>{chatStatus.textContent='Chat load failed: '+err.message;});
+  }catch(err){chatStatus.textContent='Firebase chat unavailable: '+err.message;}
+}
+document.getElementById('ebrChatClose')?.addEventListener('click',()=>{
+  chatOverlay.hidden=true;if(activeChatUnsub){activeChatUnsub();activeChatUnsub=null;}
+});
+chatOverlay?.addEventListener('click',e=>{if(e.target===chatOverlay)document.getElementById('ebrChatClose').click();});
+document.getElementById('ebrChatForm')?.addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!user||!activeChatId||!activeChatPeer)return;
+  const input=document.getElementById('ebrChatInput'), message=input.value.trim();
+  if(!message)return;
+  input.disabled=true;
+  try{
+    await addDoc(collection(getDb(),'privateChats',activeChatId,'messages'),{
+      fromUid:user.uid,toUid:activeChatPeer,text:message,createdAt:serverTimestamp()
+    });
+    input.value='';chatStatus.textContent='Message sent.';
+  }catch(err){chatStatus.textContent='Message send failed: '+err.message;}
+  finally{input.disabled=false;input.focus();}
+});
 
 document.getElementById('ebrJoinLeaderboard')?.addEventListener('click',async()=>{
   if(!user){tell('पहले Continue with Google से login करें।');return;}
