@@ -6874,27 +6874,59 @@ const status=document.getElementById('ebrLeaderboardStatus'), list=document.getE
 let user=null;
 let unsubLive=null;
 const FOCUS_TIME_KEY='ebr-focus-study-seconds-v1';
+const FOCUS_DATE_KEY='ebr-focus-study-date-v1';
 const OPTIN_KEY='ebr-focus-lb-optin';
 
 function tell(message){if(status)status.textContent=message;}
 function getDb(){const app=getApps()[0];if(!app)throw new Error('Firebase अभी तैयार नहीं है।');return getFirestore(app);}
 
-function getFocusSeconds(){
+/** Local calendar day in Asia/Kolkata (IST) as YYYY-MM-DD — focus time renews every day. */
+function todayFocusDate(){
+  try{
+    return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  }catch(e){
+    const d=new Date();
+    // fallback: shift ~IST (+5:30) then UTC date
+    const ist=new Date(d.getTime()+5.5*60*60*1000);
+    return ist.toISOString().slice(0,10);
+  }
+}
+function ensureDailyFocusRenew(){
+  const today=todayFocusDate();
+  let stored='';
+  try{stored=localStorage.getItem(FOCUS_DATE_KEY)||'';}catch(e){stored='';}
+  if(stored!==today){
+    try{
+      localStorage.setItem(FOCUS_DATE_KEY,today);
+      localStorage.setItem(FOCUS_TIME_KEY,'0');
+    }catch(e){}
+    try{window.__ebrFocusStudySeconds=0;}catch(e){}
+    return 0;
+  }
   try{return Math.max(0,Math.floor(Number(localStorage.getItem(FOCUS_TIME_KEY)||0)||0));}catch(e){return 0;}
 }
+function getFocusSeconds(){
+  return ensureDailyFocusRenew();
+}
 function setFocusSeconds(sec){
+  const today=todayFocusDate();
   sec=Math.max(0,Math.floor(Number(sec)||0));
-  try{localStorage.setItem(FOCUS_TIME_KEY,String(sec));}catch(e){}
+  try{
+    localStorage.setItem(FOCUS_DATE_KEY,today);
+    localStorage.setItem(FOCUS_TIME_KEY,String(sec));
+  }catch(e){}
   const el=document.getElementById('ebrMyFocusTime');
   if(el){
     const m=Math.floor(sec/60), s=sec%60;
-    el.textContent='आपका Focus Time: '+m+' मिनट'+(s?(' '+s+' सेकंड'):'');
+    el.textContent='आज का Focus Time: '+m+' मिनट'+(s?(' '+s+' सेकंड'):'')+' · रोज नया';
   }
   try{window.__ebrFocusStudySeconds=sec;}catch(e){}
   return sec;
 }
 function addFocusSeconds(delta){
   if(!delta||delta<=0)return getFocusSeconds();
+  // renew first so seconds always attach to *today*
+  ensureDailyFocusRenew();
   return setFocusSeconds(getFocusSeconds()+delta);
 }
 function fmtMinutes(sec){
@@ -6953,7 +6985,14 @@ async function refresh(){
   setFocusSeconds(getFocusSeconds());
   try{
     const snap=await getDocs(collection(getDb(),'focusLeaderboard'));
-    const ranked=snap.docs.map(d=>({id:d.id,...d.data(),studySeconds:Math.max(0,Math.floor(Number(d.data().studySeconds)||0))}))
+    const today=todayFocusDate();
+    const ranked=snap.docs.map(d=>{
+      const data=d.data()||{};
+      const isToday=(String(data.focusDate||'')===today);
+      const sec=isToday?Math.max(0,Math.floor(Number(data.studySeconds)||0)):0;
+      return {id:d.id,...data,studySeconds:sec,focusDate:data.focusDate||''};
+    })
+      .filter(x=>x.studySeconds>0)
       .sort((a,b)=>b.studySeconds-a.studySeconds||String(a.name||'').localeCompare(String(b.name||'')));
     renderRanked(ranked);
   }catch(e){
@@ -6964,11 +7003,13 @@ async function refresh(){
 async function pushMyRank(force){
   if(!user)return;
   if(!force&&!isOptedIn())return;
-  const sec=getFocusSeconds();
+  const sec=getFocusSeconds(); // already daily-renewed
+  const focusDate=todayFocusDate();
   try{
     await setDoc(doc(getDb(),'focusLeaderboard',user.uid),{
       name:loginName(),
       studySeconds:sec,
+      focusDate:focusDate,
       updatedAt:serverTimestamp()
     },{merge:true});
     try{localStorage.setItem(OPTIN_KEY,'1');}catch(e){}
@@ -6982,7 +7023,14 @@ function startLive(){
   try{
     const q=collection(getDb(),'focusLeaderboard');
     unsubLive=onSnapshot(q,(snap)=>{
-      const ranked=snap.docs.map(d=>({id:d.id,...d.data(),studySeconds:Math.max(0,Math.floor(Number(d.data().studySeconds)||0))}))
+      const today=todayFocusDate();
+      const ranked=snap.docs.map(d=>{
+        const data=d.data()||{};
+        const isToday=(String(data.focusDate||'')===today);
+        const sec=isToday?Math.max(0,Math.floor(Number(data.studySeconds)||0)):0;
+        return {id:d.id,...data,studySeconds:sec,focusDate:data.focusDate||''};
+      })
+        .filter(x=>x.studySeconds>0)
         .sort((a,b)=>b.studySeconds-a.studySeconds||String(a.name||'').localeCompare(String(b.name||'')));
       renderRanked(ranked);
     },(err)=>{
@@ -7077,6 +7125,21 @@ window.ebrAddFocusStudySeconds=function(delta){
 };
 window.ebrGetFocusStudySeconds=getFocusSeconds;
 window.ebrPushFocusRank=function(){return pushMyRank(false);};
+window.ebrTodayFocusDate=todayFocusDate;
+// Auto-renew focus time when the IST calendar day changes (tab left open overnight)
+(function ebrWatchDailyFocusRenew(){
+  let last=todayFocusDate();
+  setInterval(function(){
+    const t=todayFocusDate();
+    if(t!==last){
+      last=t;
+      ensureDailyFocusRenew();
+      setFocusSeconds(0);
+      try{pushMyRank(false);}catch(e){}
+      try{if(typeof refresh==='function')refresh();}catch(e){}
+    }
+  }, 30000);
+})();
 
 function attachAuth(){
   const app=getApps()[0];
