@@ -2060,7 +2060,7 @@ html[data-theme="light"] #focusScreen .ebr-focus-page-head p{color:#53657b}
     <h2>🏆 Focus Study Leaderboard</h2>
     <p>जितनी देर Focus Timer चलाया — उसी समय के हिसाब से लाइव रैंकिंग। नाम वही जो Google Login पर है।</p>
   </div>
-<section id="ebrLeaderboard" aria-label="Focus Study Time Leaderboard"><h2>🏆 Live Focus Study Leaderboard</h2><p>फोकस सेशन में जितनी देर पढ़ाई की — उसी समय के हिसाब से लाइव रैंकिंग। नाम वही दिखेगा जो Google Login पर है।</p><small>⏱️ रैंकिंग कुल Focus Study Time (मिनट) पर आधारित है। टाइमर चलने पर समय जुड़ता रहता है और लीडरबोर्ड अपडेट होता है।</small><p><button type="button" id="ebrJoinLeaderboard">🏅 Join / Update My Rank</button><button type="button" id="ebrRefreshLeaderboard">🔄 Refresh Rankings</button><button type="button" id="ebrLeaveLeaderboard">Leave Leaderboard</button></p><p class="ebr-lb-status" id="ebrLeaderboardStatus" role="status">Google Login के बाद रैंकिंग में शामिल हो सकते हैं। फोकस टाइमर चलाएँ — समय अपने-आप रैंक में जुड़ जाएगा।</p><p id="ebrMyFocusTime" class="ebr-muted" style="margin:8px 0;font-weight:600;">आपका Focus Time: 0 मिनट</p><ol id="ebrLeaderboardList"><li>रैंकिंग लोड करने के लिए Refresh दबाएँ।</li></ol><small>Join करने पर केवल आपका Login नाम, Rank और कुल Focus Study Time सार्वजनिक दिखेंगे। Email सार्वजनिक नहीं होगा। Join करना वैकल्पिक है। Firestore में focusLeaderboard collection की Security Rules चाहिए।</small></section>
+<section id="ebrLeaderboard" aria-label="Focus Study Time Leaderboard"><h2>🏆 Live Focus Study Leaderboard</h2><p>फोकस सेशन में जितनी देर पढ़ाई की — उसी समय के हिसाब से लाइव रैंकिंग। नाम वही दिखेगा जो Google Login पर है।</p><small>⏱️ रैंकिंग कुल Focus Study Time (मिनट) पर आधारित है। टाइमर चलने पर समय जुड़ता रहता है और लीडरबोर्ड अपडेट होता है।</small><p><button type="button" id="ebrJoinLeaderboard">🏅 Join / Update My Rank</button><button type="button" id="ebrRefreshLeaderboard">🔄 Refresh Rankings</button><button type="button" id="ebrLeaveLeaderboard">Leave Leaderboard</button><button type="button" id="ebrChatPassword">🔐 Chat Password</button></p><p class="ebr-lb-status" id="ebrLeaderboardStatus" role="status">Google Login के बाद रैंकिंग में शामिल हो सकते हैं। फोकस टाइमर चलाएँ — समय अपने-आप रैंक में जुड़ जाएगा।</p><p id="ebrMyFocusTime" class="ebr-muted" style="margin:8px 0;font-weight:600;">आपका Focus Time: 0 मिनट</p><ol id="ebrLeaderboardList"><li>रैंकिंग लोड करने के लिए Refresh दबाएँ।</li></ol><small>Join करने पर केवल आपका Login नाम, Rank और कुल Focus Study Time सार्वजनिक दिखेंगे। Email सार्वजनिक नहीं होगा। Join करना वैकल्पिक है। Firestore में focusLeaderboard collection की Security Rules चाहिए।</small></section>
   <div class="panel" style="margin-top:16px">
     <h3>कैसे काम करता है?</h3>
     <ol style="line-height:1.7;padding-left:20px">
@@ -2076,7 +2076,7 @@ html[data-theme="light"] #focusScreen .ebr-focus-page-head p{color:#53657b}
     <header><strong id="ebrChatTitle">Personal Chat</strong><button type="button" id="ebrChatClose" aria-label="Close chat">✕</button></header>
     <div id="ebrChatMessages" class="ebr-chat-messages" aria-live="polite"></div>
     <form id="ebrChatForm"><input id="ebrChatInput" maxlength="2000" autocomplete="off" placeholder="अपना message लिखें…" required><button type="submit">Send</button></form>
-    <small id="ebrChatStatus">Private messages are stored in Firebase.</small>
+    <small id="ebrChatStatus">Optional Chat Password आपके इस browser पर लागू होता है। Private chat के लिए Firebase Security Rules भी सही होने चाहिए।</small>
   </div>
 </div>
 <style>
@@ -6099,6 +6099,24 @@ const QUICK_LINK_PDFS = {
     Maths: "Paste the PDF link here"
   }
 };
+
+const OFFICIAL_RESOURCE_PORTALS={
+ jee:{syllabus:[['JEE Main Syllabus & Notices','https://jeemain.nta.nic.in/'],['JEE Advanced Syllabus & Archive','https://jeeadv.ac.in/']],pyq:[['JEE Main Question Papers / Answer Keys','https://jeemain.nta.nic.in/'],['JEE Advanced Previous Papers','https://jeeadv.ac.in/']]},
+ neet:{syllabus:[['NEET UG Syllabus & Bulletin','https://neet.nta.nic.in/']],pyq:[['NEET UG Question Papers / Answer Keys','https://neet.nta.nic.in/']]},
+ ssc_cgl:{syllabus:[['SSC CGL Official Notices & Syllabus','https://ssc.gov.in/']],pyq:[['SSC Question Paper / Answer-Key Notices','https://ssc.gov.in/']]},
+ ssc_chsl:{syllabus:[['SSC CHSL Official Notices & Syllabus','https://ssc.gov.in/']],pyq:[['SSC Question Paper / Answer-Key Notices','https://ssc.gov.in/']]},
+ railway:{syllabus:[['RRB Recruitment Notifications & Syllabus','https://www.rrbapply.gov.in/']],pyq:[['RRB Official Recruitment / Answer-Key Portal','https://www.rrbapply.gov.in/']]},
+ upsc:{syllabus:[['UPSC Examination Notifications & Syllabus','https://upsc.gov.in/']],pyq:[['UPSC Previous Question Papers (year-wise)','https://upsc.gov.in/examinations/previous-question-papers']]},
+ bpsc:{syllabus:[['BPSC Official Syllabus & Notifications','https://bpsc.bih.nic.in/']],pyq:[['BPSC Question Papers / Answer Keys','https://bpsc.bih.nic.in/']]},
+ pcs:{syllabus:[['State PCS — choose your State Commission','https://uppsc.up.nic.in/']],pyq:[['UPPSC Official Question Papers / Notices','https://uppsc.up.nic.in/']]},
+ bank:{syllabus:[['IBPS Recruitment Notifications','https://www.ibps.in/'],['SBI Careers & Recruitment','https://sbi.co.in/web/careers']],pyq:[['IBPS Official Recruitment / Handouts','https://www.ibps.in/'],['SBI Official Careers','https://sbi.co.in/web/careers']]},
+ defence:{syllabus:[['UPSC NDA / CDS Examination Notifications','https://upsc.gov.in/']],pyq:[['UPSC NDA / CDS Previous Question Papers','https://upsc.gov.in/examinations/previous-question-papers']]},
+ cuet:{syllabus:[['CUET UG Syllabus & Bulletin','https://cuet.nta.nic.in/']],pyq:[['CUET UG Question Papers / Answer Keys','https://cuet.nta.nic.in/']]},
+ clat:{syllabus:[['CLAT Official Consortium Portal','https://consortiumofnlus.ac.in/']],pyq:[['CLAT Question Papers & Answer Keys','https://consortiumofnlus.ac.in/']]},
+ cat:{syllabus:[['CAT Official Information & Exam Pattern','https://iimcat.ac.in/']],pyq:[['CAT Official Question / Response Notices','https://iimcat.ac.in/']]},
+ ctet:{syllabus:[['CTET Information Bulletin & Syllabus','https://ctet.nic.in/']],pyq:[['CTET Previous Question Papers & Answer Keys','https://ctet.nic.in/']]}
+};
+const SCHOOL_SYLLABUS_PORTALS=[['CBSE Curriculum — Classes 6–12','https://cbseacademic.nic.in/'],['NCERT Textbooks — Class 6, 8 and 12','https://ncert.nic.in/textbook.php']];
 const RESOURCE_TITLES={syllabus:'📚 JEE Syllabus',formula:'🧮 Important Formulae',pyq:'📝 Previous Year Papers',quicknotes:'💡 Quick Notes'};
 function openResource(kind){
   const ex=EBR.cur();
@@ -6120,6 +6138,15 @@ function openResource(kind){
     });
   }else if(data){
     Object.entries(data).forEach(([subject,link])=>{const card=document.createElement('article');card.className='resource-card';const title=document.createElement('h3');title.textContent=EBR.emoji(subject)+' '+subject;card.append(title);addPdf(card,link);root.append(card);});
+  }
+  if(kind==='syllabus'||kind==='pyq'){
+    const card=document.createElement('article');card.className='resource-card ebr-official-resource';
+    const h=document.createElement('h3');h.textContent=kind==='syllabus'?'🏛️ Official Syllabus & Curriculum Portals':'📚 Official Previous Year Paper Portals';card.append(h);
+    const portals=((OFFICIAL_RESOURCE_PORTALS[ex.id]||{})[kind]||[]);
+    portals.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='↗ '+label; a.style.display='block';a.style.margin='9px 0';card.append(a);});
+    if(kind==='pyq'){const note=document.createElement('p');note.textContent='2024, 2025 और 2026 के papers/answer-key notices संबंधित official portal पर देखें। कुछ परीक्षाओं में question paper केवल candidate login या सीमित objection-window में मिलता है; सभी exams के तीन साल के PDFs सार्वजनिक रूप से उपलब्ध नहीं होते।';card.append(note);}
+    if(kind==='syllabus'){const note=document.createElement('p');note.textContent='School classes के लिए CBSE curriculum और NCERT textbook portals भी नीचे दिए गए हैं। सही academic session और subject चुनें।';card.append(note);SCHOOL_SYLLABUS_PORTALS.forEach(([label,url])=>{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='📘 '+label;a.style.display='block';a.style.margin='8px 0';card.append(a);});}
+    root.append(card);
   }
   render();
 }
@@ -6873,6 +6900,8 @@ import {getFirestore,collection,doc,setDoc,deleteDoc,getDocs,onSnapshot,serverTi
 const status=document.getElementById('ebrLeaderboardStatus'), list=document.getElementById('ebrLeaderboardList');
 let user=null;
 let unsubLive=null;
+let focusTimerRunning=false;
+let focusHeartbeat=null;
 const FOCUS_TIME_KEY='ebr-focus-study-seconds-v1';
 const FOCUS_DATE_KEY='ebr-focus-study-date-v1';
 const OPTIN_KEY='ebr-focus-lb-optin';
@@ -6967,13 +6996,13 @@ function renderRanked(ranked){
       else if(typeof ts==='number') d=new Date(ts);
       if(d && !isNaN(d.getTime())){
         const minsAgo=(Date.now()-d.getTime())/60000;
-        isActive=minsAgo<=8;
+        isActive=data.focusActive===true && minsAgo<=1.5;
         lastSeenStr=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
       }
     }catch(e){}
     const statusBadge=document.createElement('span');
     statusBadge.className=isActive?'ebr-active-badge':'ebr-inactive-badge';
-    statusBadge.textContent=isActive?'🟢 Active (Studying)':'⚪ Inactive';
+    statusBadge.textContent=isActive?'🟢 Active · Timer Running':'⚪ Inactive';
     statusBadge.title=isActive?'Last activity: '+lastSeenStr:'Last seen: '+(lastSeenStr||'earlier');
     const label=document.createElement('span');
     label.innerHTML='Rank #'+(i+1)+' · <b>'+name+'</b> — ⏱️ '+fmtMinutes(sec)+(lastSeenStr?' · 🕒 '+lastSeenStr:'');
@@ -7029,7 +7058,8 @@ async function pushMyRank(force){
       name:loginName(),
       studySeconds:sec,
       focusDate:focusDate,
-      updatedAt:serverTimestamp()
+      updatedAt:serverTimestamp(),
+      focusActive:focusTimerRunning===true
     },{merge:true});
     try{localStorage.setItem(OPTIN_KEY,'1');}catch(e){}
   }catch(e){
@@ -7062,6 +7092,30 @@ function startLive(){
 }
 
 
+// Optional per-student chat access lock. The hash is stored only in this browser/device;
+// this is a UI privacy gate, NOT server-side authentication. Firestore rules remain mandatory.
+async function ebrHashPassword(value){
+  const bytes=new TextEncoder().encode(value);
+  const digest=await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(digest)).map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+function ebrChatLockKey(){return 'ebr-chat-lock-v1-'+(user&&user.uid||'guest');}
+document.getElementById('ebrChatPassword')?.addEventListener('click',async()=>{
+  if(!user){tell('Chat Password सेट करने के लिए पहले Google Login करें।');return;}
+  const key=ebrChatLockKey();let current='';try{current=localStorage.getItem(key)||'';}catch(e){}
+  if(current){
+    const action=prompt('Chat Password बदलने/हटाने के लिए वर्तमान password डालें।');if(action===null)return;
+    if(await ebrHashPassword(action)!==current){alert('गलत password।');return;}
+    const next=prompt('नया password लिखें। खाली छोड़ने पर lock हट जाएगा।');if(next===null)return;
+    if(!next.trim()){localStorage.removeItem(key);alert('इस browser में Chat Password lock हटा दिया गया।');return;}
+    if(next.length<4){alert('कम-से-कम 4 characters रखें।');return;}
+    localStorage.setItem(key,await ebrHashPassword(next));alert('Chat Password बदल दिया गया।');
+  }else{
+    const next=prompt('अपना Chat Password बनाएँ (कम-से-कम 4 characters)। इसे याद रखें।');if(next===null)return;
+    if(next.length<4){alert('कम-से-कम 4 characters रखें।');return;}
+    localStorage.setItem(key,await ebrHashPassword(next));alert('Chat Password सेट हो गया। अब Chat खोलने से पहले यही password माँगा जाएगा।');
+  }
+});
 let activeChatUnsub=null, activeChatId=null, activeChatPeer=null;
 const chatOverlay=document.getElementById('ebrPrivateChat');
 const chatMessages=document.getElementById('ebrChatMessages');
@@ -7069,6 +7123,8 @@ const chatStatus=document.getElementById('ebrChatStatus');
 async function openPrivateChat(peerUid,peerName){
   if(!user){tell('Personal chat के लिए पहले Google Login करें।');return;}
   if(!peerUid||peerUid===user.uid)return;
+  let lockHash='';try{lockHash=localStorage.getItem(ebrChatLockKey())||'';}catch(e){}
+  if(lockHash){const attempt=prompt('🔒 Personal Chat खोलने के लिए अपना Chat Password डालें।');if(attempt===null)return;if(await ebrHashPassword(attempt)!==lockHash){alert('गलत password। Chat नहीं खुली।');return;}}
   activeChatPeer=peerUid;
   activeChatId=[user.uid,peerUid].sort().join('__');
   document.getElementById('ebrChatTitle').textContent='💬 '+peerName;
@@ -7103,7 +7159,7 @@ async function openPrivateChat(peerUid,peerName){
         bubble.append(body,meta);chatMessages.append(bubble);
       });
       chatMessages.scrollTop=chatMessages.scrollHeight;
-      chatStatus.textContent='Live private chat · Messages visible only to participants (with correct Firestore rules).';
+      chatStatus.textContent='Live private chat · केवल participants के लिए, यदि Firestore Rules सही configured हैं।';
     },err=>{chatStatus.textContent='Chat load failed: '+err.message;});
   }catch(err){chatStatus.textContent='Firebase chat unavailable: '+err.message;}
 }
@@ -7150,9 +7206,15 @@ document.getElementById('ebrRefreshLeaderboard')?.addEventListener('click',refre
 window.ebrRefreshLeaderboard=refresh;
 window.ebrAddFocusStudySeconds=function(delta){
   const total=addFocusSeconds(delta);
-  // throttle network writes: every 30 focused seconds or on explicit larger chunks
-  if(delta>=5){pushMyRank(false);}
+  // Publish a heartbeat only while the actual Focus Timer is running.
+  if(focusTimerRunning && total%30===0) pushMyRank(false);
   return total;
+};
+window.ebrSetFocusRunning=function(isRunning){
+  focusTimerRunning=!!isRunning;
+  if(focusHeartbeat){clearInterval(focusHeartbeat);focusHeartbeat=null;}
+  if(focusTimerRunning){pushMyRank(false);focusHeartbeat=setInterval(()=>{if(focusTimerRunning)pushMyRank(false);},30000);}
+  else{pushMyRank(false);}
 };
 window.ebrGetFocusStudySeconds=getFocusSeconds;
 window.ebrPushFocusRank=function(){return pushMyRank(false);};
@@ -7178,7 +7240,7 @@ function attachAuth(){
   onAuthStateChanged(getAuth(app),u=>{
     user=u;
     setFocusSeconds(getFocusSeconds());
-    if(u&&isOptedIn()){pushMyRank(false);}
+    if(u&&isOptedIn()){focusTimerRunning=window.ebrFocusTimerRunning===true;pushMyRank(false);}
     startLive();
     refresh();
   });
@@ -7454,7 +7516,7 @@ lockPDFs();
  <div class="admin-wrap">
   <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #1e293b;padding-bottom:14px">
    <div>
-    <h2 style="margin:0">⚙️ Error Book Refresh — Admin Studio</h2>
+    <h2 style="margin:0">⚙️ Error Book Refresh — Admin Studio</h2><p class="ebr-admin-subtitle">Content, PDFs, tests, syllabus, PYQ और banners को Exam → Category → Subject → Chapter के क्रम में manage करें। Save के बाद Refresh List से live status जाँचें।</p>
     <p class="admin-muted" style="margin:4px 0 0">केवल अधिकृत Admin Email के लिए • सभी Exams और Sections का लाइव नियंत्रण</p>
    </div>
    <button id="ebrAdminClose" type="button" style="background:#334155;color:#fff;border:none;padding:10px 16px;border-radius:10px;cursor:pointer">बंद करें ✕</button>
@@ -7780,7 +7842,7 @@ lockPDFs();
       }else{updateMusicStatus('♫ Mountain Stream instrumental playing');}
     }catch(e){updateMusicStatus('Audio शुरू नहीं हो पाया — फिर से Start दबाएँ');}
   }
-  function stopInterval(){if(timer){clearInterval(timer);timer=null;}running=false;stopMusic();draw();}
+  function stopInterval(){if(timer){clearInterval(timer);timer=null;}running=false;window.ebrFocusTimerRunning=false;try{if(typeof window.ebrSetFocusRunning==='function')window.ebrSetFocusRunning(false);}catch(e){}stopMusic();draw();}
   function reset(){
     stopInterval();
     var song=getAudio();if(song){try{song.currentTime=0;}catch(e){}}
@@ -7791,7 +7853,7 @@ lockPDFs();
   function start(){
     if(running)return;
     if(remaining<=0)reset();
-    running=true;draw();
+    running=true;window.ebrFocusTimerRunning=true;try{if(typeof window.ebrSetFocusRunning==='function')window.ebrSetFocusRunning(true);}catch(e){}draw();
     var st=byId('ebrFocusStatus');if(st)st.textContent='Focus session running. Stay with your task.';
     startMusic();
     timer=setInterval(function(){
@@ -8480,6 +8542,19 @@ img,video,iframe,canvas{
   max-width:100%!important;
   height:auto!important;
 }
+</style>
+
+
+<style id="ebr-admin-studio-refresh">
+#ebrAdminPanel{background:linear-gradient(145deg,#081522,#102a40)!important;border:1px solid #37c9ee!important;border-radius:20px!important;box-shadow:0 18px 55px #0008!important;color:#f4f8ff!important;padding:clamp(14px,2.5vw,28px)!important}
+#ebrAdminPanel h2,#ebrAdminPanel h3{color:#8be9ff!important;letter-spacing:.2px}
+#ebrAdminPanel label{display:block;font-weight:700;margin:12px 0 6px;color:#dbeafe}
+#ebrAdminPanel input,#ebrAdminPanel select,#ebrAdminPanel textarea{width:100%;max-width:100%;min-height:42px;border:1px solid #47728d!important;border-radius:10px!important;background:#f8fafc!important;color:#102033!important;padding:10px 12px!important;box-sizing:border-box}
+#ebrAdminPanel button{border-radius:10px!important;font-weight:800!important;min-height:40px;padding:9px 14px!important}
+#ebrAdminPanel button[type=submit],#ebrAdminPanel #ebrAdmPublish{background:linear-gradient(100deg,#06b6d4,#2563eb)!important;color:white!important}
+#ebrAdminPanel .admin-item{background:#132e43!important;border:1px solid #315b76!important;border-radius:14px!important;padding:14px!important;margin:10px 0!important;overflow-wrap:anywhere}
+#ebrAdminPanel [hidden]{display:none!important}
+@media(max-width:650px){#ebrAdminPanel{margin:8px!important;padding:12px!important}#ebrAdminPanel .admin-item{padding:11px!important}}
 </style>
 
 </body></html>
