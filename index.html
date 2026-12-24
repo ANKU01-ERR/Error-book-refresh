@@ -8562,6 +8562,14 @@ img,video,iframe,canvas{
 <!-- EBR PREMIUM EXPERIENCE UPGRADE · appended without replacing existing auth/admin/backend code -->
 <style id="ebr-premium-upgrade">
 :root{--ebr-ink:#101a35;--ebr-muted:#65718b;--ebr-primary:#5b5ce2;--ebr-cyan:#22c6d8;--ebr-violet:#8b5cf6;--ebr-card:#fff;--ebr-line:#e7eaf4}
+
+/* Critical placement fix: the legacy dashboard hides direct children of #homeScreen; mount inside #ebrDashboardV9 and force this panel to render visibly. */
+#ebrDashboardV9>#ebr-premium-hub{display:block!important;visibility:visible!important;position:relative!important;z-index:2!important;width:100%!important;max-width:1320px!important;grid-column:1/-1!important;}
+#ebrDashboardV9>#ebr-premium-hub *{visibility:visible;}
+#ebrDashboardV9>#ebr-premium-hub .ep-section{display:block;}
+#ebrDashboardV9>#ebr-premium-hub .ep-grid{display:grid;}
+#ebrDashboardV9>#ebr-premium-hub .ep-two{display:grid;}
+#ebrDashboardV9>#ebr-premium-hub .ep-hero{display:grid;}
 #ebr-premium-hub{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ebr-ink);margin:22px auto 34px;max-width:1320px;padding:clamp(12px,2vw,24px);border-radius:28px;background:linear-gradient(145deg,#f6f8ff 0%,#eef7ff 48%,#f7f1ff 100%);border:1px solid #e4e9ff;box-shadow:0 22px 65px #283d7914;overflow:hidden}
 #ebr-premium-hub *{box-sizing:border-box}
 #ebr-premium-hub .ep-kicker{font-size:11px;font-weight:900;letter-spacing:1.8px;color:#5b5ce2;text-transform:uppercase}
@@ -8649,7 +8657,7 @@ const chapters={
  Maths:['Sets & Relations','Complex Numbers','Quadratic Equations','Matrices & Determinants','Sequence & Series','Binomial Theorem','Limits & Continuity','Differentiation','Integration','Straight Lines','Circles','Conic Sections','Vectors','3D Geometry','Probability']
 };
 function render(){
- const home=$('homeScreen');if(!home||$('ebr-premium-hub'))return;
+ const home=$('ebrDashboardV9');if(!home||$('ebr-premium-hub'))return;
  const html=`<section id="ebr-premium-hub" aria-label="Premium study dashboard">
  <div class="ep-hero"><div><div class="ep-kicker" id="ep-slide-tag">${slides[0].tag}</div><h2 id="ep-slide-title">${slides[0].title}</h2><p id="ep-slide-desc">${slides[0].desc}</p><div class="ep-actions"><button class="ep-btn" type="button" data-ep-scroll="ep-flash-section">Explore Formula Cards ↗</button><button class="ep-btn ep-light" type="button" data-ep-scroll="ep-focus-section">Start Focus Sprint</button></div><div class="ep-dots">${slides.map((x,i)=>`<button class="ep-dot ${i===0?'active':''}" aria-label="Slide ${i+1}" data-ep-slide="${i}"></button>`).join('')}</div></div><div class="ep-hero-art"><div class="ep-orbit"><span id="ep-slide-emoji">🚀</span></div></div></div>
  <div class="ep-section"><div class="ep-section-head"><div><div class="ep-kicker">YOUR CONSISTENCY SNAPSHOT</div><h3>Study progress at a glance</h3></div></div><div class="ep-grid">
