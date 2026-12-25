@@ -1300,137 +1300,158 @@ html[data-theme="light"] #focusScreen .ebr-focus-page-head p{color:#53657b}
 #ebrAppShell.ebr-show .ebr-v9-tile.gold b{color:#ffe5a4}
 #ebrAppShell.ebr-show #ebrLeaderboard ol{max-height:none!important}
 </style>
-<style id="ebr-colorful-enhance-v2">
-/* ===== COLORFUL ENHANCEMENT LAYER (keeps all existing JS intact) ===== */
-#ebrAppShell.ebr-show .ebr-v9-tile{
-  background: linear-gradient(145deg, #1a1035 0%, #0f172a 100%) !important;
-  border: 1px solid rgba(168,85,247,0.25) !important;
-  transition: transform .2s, box-shadow .2s !important;
+<style id="ebr-colorful-final-v3">
+/* ===== COLORFUL POLISH — does not remove any existing feature ===== */
+
+/* Soft page glow */
+html[data-theme="dark"] body,
+html[data-theme="dark"] #ebrAppShell.ebr-show {
+  background: radial-gradient(ellipse at top, #0f172a 0%, #020617 60%) !important;
 }
-#ebrAppShell.ebr-show .ebr-v9-tile:hover{
+
+/* Sidebar nav items more vibrant */
+#ebrSidebar .nav-item,
+#ebrSidebar a,
+#ebrSidebar button,
+.ebr-side-link,
+#ebrSidebar .ebr-nav-item {
+  border-radius: 12px !important;
+  transition: all 0.2s ease !important;
+}
+#ebrSidebar a:hover,
+#ebrSidebar .nav-item:hover,
+#ebrSidebar .ebr-nav-item:hover {
+  background: linear-gradient(135deg, rgba(168,85,247,0.2), rgba(236,72,153,0.15)) !important;
+  box-shadow: 0 4px 14px rgba(168,85,247,0.2) !important;
+}
+
+/* Main tiles / cards colorful */
+#ebrAppShell.ebr-show .ebr-v9-tile {
+  border-radius: 16px !important;
+  border: 1px solid rgba(148,163,184,0.15) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.25) !important;
+  transition: transform 0.2s, box-shadow 0.2s !important;
+}
+#ebrAppShell.ebr-show .ebr-v9-tile:hover {
   transform: translateY(-3px);
-  box-shadow: 0 12px 30px rgba(168,85,247,0.25) !important;
-  border-color: rgba(236,72,153,0.4) !important;
+  box-shadow: 0 14px 32px rgba(168,85,247,0.22) !important;
 }
-#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(1){background:linear-gradient(145deg,#1e1b4b,#312e81)!important;border-color:rgba(139,92,246,.35)!important}
-#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(2){background:linear-gradient(145deg,#4a044e,#701a75)!important;border-color:rgba(236,72,153,.35)!important}
-#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(3){background:linear-gradient(145deg,#0c1a3a,#1e3a5f)!important;border-color:rgba(59,130,246,.35)!important}
-#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(4){background:linear-gradient(145deg,#052e16,#14532d)!important;border-color:rgba(34,197,94,.35)!important}
-#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(5){background:linear-gradient(145deg,#431407,#7c2d12)!important;border-color:rgba(245,158,11,.35)!important}
-#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(6){background:linear-gradient(145deg,#450a0a,#7f1d1d)!important;border-color:rgba(239,68,68,.35)!important}
+#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(1) { background: linear-gradient(145deg,#1e1b4b,#312e81) !important; }
+#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(2) { background: linear-gradient(145deg,#4a044e,#701a75) !important; }
+#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(3) { background: linear-gradient(145deg,#0c1a3a,#1e3a5f) !important; }
+#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(4) { background: linear-gradient(145deg,#052e16,#14532d) !important; }
+#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(5) { background: linear-gradient(145deg,#431407,#7c2d12) !important; }
+#ebrAppShell.ebr-show .ebr-v9-tile:nth-child(6) { background: linear-gradient(145deg,#450a0a,#7f1d1d) !important; }
 
-html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(1){background:linear-gradient(145deg,#f3e8ff,#e9d5ff)!important}
-html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(2){background:linear-gradient(145deg,#fce7f3,#fbcfe8)!important}
-html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(3){background:linear-gradient(145deg,#dbeafe,#bfdbfe)!important}
-html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(4){background:linear-gradient(145deg,#dcfce7,#bbf7d0)!important}
-html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(5){background:linear-gradient(145deg,#ffedd5,#fed7aa)!important}
-html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(6){background:linear-gradient(145deg,#fee2e2,#fecaca)!important}
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(1) { background: linear-gradient(145deg,#f3e8ff,#e9d5ff) !important; }
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(2) { background: linear-gradient(145deg,#fce7f3,#fbcfe8) !important; }
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(3) { background: linear-gradient(145deg,#dbeafe,#bfdbfe) !important; }
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(4) { background: linear-gradient(145deg,#dcfce7,#bbf7d0) !important; }
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(5) { background: linear-gradient(145deg,#ffedd5,#fed7aa) !important; }
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile:nth-child(6) { background: linear-gradient(145deg,#fee2e2,#fecaca) !important; }
 html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile b,
-html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile small{color:#0f172a!important}
+html[data-theme="light"] #ebrAppShell.ebr-show .ebr-v9-tile small { color:#0f172a !important; }
 
-/* Quick Links buttons colorful */
-#ebrAppShell.ebr-show .ebr-v9-link-grid button:nth-child(1){background:linear-gradient(135deg,#7c3aed,#a855f7)!important;border:none!important;color:#fff!important}
-#ebrAppShell.ebr-show .ebr-v9-link-grid button:nth-child(2){background:linear-gradient(135deg,#db2777,#ec4899)!important;border:none!important;color:#fff!important}
-#ebrAppShell.ebr-show .ebr-v9-link-grid button:nth-child(3){background:linear-gradient(135deg,#2563eb,#3b82f6)!important;border:none!important;color:#fff!important}
-#ebrAppShell.ebr-show .ebr-v9-link-grid button:nth-child(4){background:linear-gradient(135deg,#0891b2,#06b6d4)!important;border:none!important;color:#fff!important}
-#ebrAppShell.ebr-show .ebr-v9-link-grid button:hover{filter:brightness(1.1);transform:translateY(-2px)}
-
-/* Formula Revision Cards Banner + Section */
-.ebr-formula-hero{
-  margin: 18px 0 22px;
-  padding: 26px 28px;
-  border-radius: 20px;
-  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 45%, #ec4899 100%);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  box-shadow: 0 12px 40px rgba(168,85,247,0.35);
-  position: relative;
-  overflow: hidden;
+/* Quick Links 4 buttons — colorful gradients */
+#ebrAppShell.ebr-show .ebr-v9-link-grid button {
+  border-radius: 12px !important;
+  border: none !important;
+  color: #fff !important;
+  font-weight: 700 !important;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2) !important;
+  transition: transform 0.2s, filter 0.2s !important;
 }
-.ebr-formula-hero::before{
-  content:'';
-  position:absolute; top:-40%; right:-10%;
-  width:260px; height:260px;
+#ebrAppShell.ebr-show .ebr-v9-link-grid button:nth-child(1) { background: linear-gradient(135deg,#7c3aed,#a855f7) !important; }
+#ebrAppShell.ebr-show .ebr-v9-link-grid button:nth-child(2) { background: linear-gradient(135deg,#db2777,#ec4899) !important; }
+#ebrAppShell.ebr-show .ebr-v9-link-grid button:nth-child(3) { background: linear-gradient(135deg,#2563eb,#3b82f6) !important; }
+#ebrAppShell.ebr-show .ebr-v9-link-grid button:nth-child(4) { background: linear-gradient(135deg,#0891b2,#06b6d4) !important; }
+#ebrAppShell.ebr-show .ebr-v9-link-grid button:hover { filter: brightness(1.12); transform: translateY(-2px); }
+
+/* ===== FORMULA REVISION CARDS (only this is new section) ===== */
+.ebr-frc-wrap { margin: 16px 0 24px; }
+.ebr-frc-hero {
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  padding: 24px 26px; border-radius: 18px;
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 42%, #ec4899 100%);
+  box-shadow: 0 12px 36px rgba(168,85,247,0.35);
+  position: relative; overflow: hidden;
+}
+.ebr-frc-hero::after {
+  content: ''; position: absolute; top: -30%; right: -8%; width: 220px; height: 220px;
   background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
-  pointer-events:none;
+  pointer-events: none;
 }
-.ebr-formula-hero-left{display:flex;align-items:center;gap:16px;position:relative;z-index:1}
-.ebr-formula-hero-icon{
-  width:58px;height:58px;border-radius:16px;
-  background:rgba(255,255,255,0.2); backdrop-filter:blur(6px);
-  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+.ebr-frc-hero-left { display: flex; align-items: center; gap: 14px; position: relative; z-index: 1; }
+.ebr-frc-icon {
+  width: 54px; height: 54px; border-radius: 14px;
+  background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center;
+  font-size: 1.7rem;
 }
-.ebr-formula-hero h2{font-size:1.35rem;font-weight:800;color:#fff;margin:0 0 4px}
-.ebr-formula-hero p{font-size:0.88rem;color:rgba(255,255,255,0.88);margin:0}
-.ebr-formula-hero-btn{
-  background:#fff;color:#7c3aed;font-weight:700;font-size:0.9rem;
-  padding:12px 22px;border-radius:12px;border:none;cursor:pointer;
-  box-shadow:0 4px 15px rgba(0,0,0,0.15); position:relative;z-index:1;
-  white-space:nowrap; transition:transform .2s;
+.ebr-frc-hero h2 { margin: 0 0 3px; color: #fff; font-size: 1.25rem; font-weight: 800; }
+.ebr-frc-hero p { margin: 0; color: rgba(255,255,255,0.88); font-size: 0.85rem; }
+.ebr-frc-btn {
+  background: #fff; color: #7c3aed; border: none; border-radius: 12px;
+  padding: 11px 20px; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.15); position: relative; z-index: 1;
+  white-space: nowrap; transition: transform 0.2s;
 }
-.ebr-formula-hero-btn:hover{transform:scale(1.05)}
+.ebr-frc-btn:hover { transform: scale(1.04); }
 
-.ebr-formula-section{margin:12px 0 28px}
-.ebr-formula-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.ebr-formula-tab{
-  padding:8px 16px;border-radius:20px;border:1px solid #334155;
-  background:#0f172a;color:#94a3b8;font-size:0.82rem;font-weight:600;cursor:pointer;
+.ebr-frc-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 10px; }
+.ebr-frc-tab {
+  padding: 7px 14px; border-radius: 20px; border: 1px solid #334155;
+  background: #0f172a; color: #94a3b8; font-size: 0.8rem; font-weight: 600; cursor: pointer;
 }
-.ebr-formula-tab.active{
-  background:linear-gradient(135deg,#a855f7,#ec4899);color:#fff;border-color:transparent;
-  box-shadow:0 4px 15px rgba(168,85,247,0.35);
+.ebr-frc-tab.active {
+  background: linear-gradient(135deg,#a855f7,#ec4899); color: #fff; border-color: transparent;
+  box-shadow: 0 4px 14px rgba(168,85,247,0.3);
 }
-html[data-theme="light"] .ebr-formula-tab{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
-html[data-theme="light"] .ebr-formula-tab.active{color:#fff}
+html[data-theme="light"] .ebr-frc-tab { background: #f1f5f9; color: #475569; border-color: #cbd5e1; }
+html[data-theme="light"] .ebr-frc-tab.active { color: #fff; }
 
-.ebr-formula-subjects{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
-.ebr-formula-sub{
-  padding:6px 14px;border-radius:10px;font-size:0.78rem;font-weight:600;cursor:pointer;
-  border:1px solid #334155;background:#0f172a;color:#94a3b8;
+.ebr-frc-subs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.ebr-frc-sub {
+  padding: 5px 12px; border-radius: 10px; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  border: 1px solid #334155; background: #0f172a; color: #94a3b8;
 }
-.ebr-formula-sub.active{background:rgba(168,85,247,0.25);border-color:#a855f7;color:#c4b5fd}
-html[data-theme="light"] .ebr-formula-sub{background:#fff;border-color:#cbd5e1;color:#64748b}
-html[data-theme="light"] .ebr-formula-sub.active{color:#6b21a8;background:#f3e8ff;border-color:#a855f7}
+.ebr-frc-sub.active { background: rgba(168,85,247,0.25); border-color: #a855f7; color: #c4b5fd; }
+html[data-theme="light"] .ebr-frc-sub { background: #fff; border-color: #cbd5e1; color: #64748b; }
+html[data-theme="light"] .ebr-frc-sub.active { background: #f3e8ff; color: #6b21a8; border-color: #a855f7; }
 
-.ebr-formula-grid{
-  display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;
+.ebr-frc-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px;
 }
-.ebr-fcard{
-  border-radius:16px;padding:18px;cursor:pointer;transition:transform .2s,box-shadow .2s;
-  border:1px solid transparent; color:#fff;
+.ebr-frc-card {
+  border-radius: 14px; padding: 16px; color: #fff; cursor: pointer;
+  border: 1px solid transparent; transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.22);
 }
-.ebr-fcard:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.3)}
-.ebr-fcard .ficon{font-size:1.5rem;margin-bottom:8px}
-.ebr-fcard h4{font-size:1rem;font-weight:700;margin:0 0 4px}
-.ebr-fcard p{font-size:0.78rem;opacity:0.85;margin:0 0 10px;line-height:1.4}
-.ebr-fcard .ftag{
-  display:inline-block;font-size:0.7rem;font-weight:600;
-  padding:3px 10px;border-radius:12px;background:rgba(255,255,255,0.15);
+.ebr-frc-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,0.3); }
+.ebr-frc-card .ic { font-size: 1.4rem; margin-bottom: 6px; }
+.ebr-frc-card h4 { margin: 0 0 4px; font-size: 0.95rem; font-weight: 700; }
+.ebr-frc-card p { margin: 0 0 8px; font-size: 0.75rem; opacity: 0.88; line-height: 1.4; }
+.ebr-frc-card .tg {
+  display: inline-block; font-size: 0.68rem; font-weight: 600;
+  padding: 3px 9px; border-radius: 10px; background: rgba(255,255,255,0.15);
 }
-.ebr-fcard.c1{background:linear-gradient(145deg,#1e1b4b,#4c1d95)}
-.ebr-fcard.c2{background:linear-gradient(145deg,#4a044e,#9d174d)}
-.ebr-fcard.c3{background:linear-gradient(145deg,#0c1a3a,#1e40af)}
-.ebr-fcard.c4{background:linear-gradient(145deg,#083344,#0e7490)}
-.ebr-fcard.c5{background:linear-gradient(145deg,#052e16,#15803d)}
-.ebr-fcard.c6{background:linear-gradient(145deg,#431407,#c2410c)}
-.ebr-fcard.c7{background:linear-gradient(145deg,#450a0a,#b91c1c)}
-.ebr-fcard.c8{background:linear-gradient(145deg,#1e1b4b,#4338ca)}
+.ebr-frc-card.c1 { background: linear-gradient(145deg,#1e1b4b,#4c1d95); }
+.ebr-frc-card.c2 { background: linear-gradient(145deg,#4a044e,#9d174d); }
+.ebr-frc-card.c3 { background: linear-gradient(145deg,#0c1a3a,#1e40af); }
+.ebr-frc-card.c4 { background: linear-gradient(145deg,#083344,#0e7490); }
+.ebr-frc-card.c5 { background: linear-gradient(145deg,#052e16,#15803d); }
+.ebr-frc-card.c6 { background: linear-gradient(145deg,#431407,#c2410c); }
 
-html[data-theme="light"] .ebr-fcard.c1{background:linear-gradient(145deg,#ede9fe,#ddd6fe);color:#1e1b4b}
-html[data-theme="light"] .ebr-fcard.c2{background:linear-gradient(145deg,#fce7f3,#fbcfe8);color:#4a044e}
-html[data-theme="light"] .ebr-fcard.c3{background:linear-gradient(145deg,#dbeafe,#bfdbfe);color:#0c1a3a}
-html[data-theme="light"] .ebr-fcard.c4{background:linear-gradient(145deg,#cffafe,#a5f3fc);color:#083344}
-html[data-theme="light"] .ebr-fcard.c5{background:linear-gradient(145deg,#dcfce7,#bbf7d0);color:#052e16}
-html[data-theme="light"] .ebr-fcard.c6{background:linear-gradient(145deg,#ffedd5,#fed7aa);color:#431407}
-html[data-theme="light"] .ebr-fcard.c7{background:linear-gradient(145deg,#fee2e2,#fecaca);color:#450a0a}
-html[data-theme="light"] .ebr-fcard.c8{background:linear-gradient(145deg,#e0e7ff,#c7d2fe);color:#1e1b4b}
-html[data-theme="light"] .ebr-fcard .ftag{background:rgba(0,0,0,0.08);color:inherit}
+html[data-theme="light"] .ebr-frc-card.c1 { background: linear-gradient(145deg,#ede9fe,#ddd6fe); color:#1e1b4b; }
+html[data-theme="light"] .ebr-frc-card.c2 { background: linear-gradient(145deg,#fce7f3,#fbcfe8); color:#4a044e; }
+html[data-theme="light"] .ebr-frc-card.c3 { background: linear-gradient(145deg,#dbeafe,#bfdbfe); color:#0c1a3a; }
+html[data-theme="light"] .ebr-frc-card.c4 { background: linear-gradient(145deg,#cffafe,#a5f3fc); color:#083344; }
+html[data-theme="light"] .ebr-frc-card.c5 { background: linear-gradient(145deg,#dcfce7,#bbf7d0); color:#052e16; }
+html[data-theme="light"] .ebr-frc-card.c6 { background: linear-gradient(145deg,#ffedd5,#fed7aa); color:#431407; }
+html[data-theme="light"] .ebr-frc-card .tg { background: rgba(0,0,0,0.08); color: inherit; }
 
-@media(max-width:600px){
-  .ebr-formula-hero{flex-direction:column;text-align:center}
-  .ebr-formula-hero-left{flex-direction:column}
+@media (max-width: 600px) {
+  .ebr-frc-hero { flex-direction: column; text-align: center; }
+  .ebr-frc-hero-left { flex-direction: column; }
 }
 </style>
 
@@ -2090,28 +2111,27 @@ html[data-theme="light"] .ebr-fcard .ftag{background:rgba(0,0,0,0.08);color:inhe
     </div>
   </section>
 
-  <!-- ===== FORMULA REVISION CARDS (Colorful Multi-Exam) ===== -->
-  <section class="ebr-v9-wide ebr-formula-wrap" id="ebrFormulaRevisionSection" style="border:none;background:transparent;padding:0;margin-top:8px">
-    <div class="ebr-formula-hero">
-      <div class="ebr-formula-hero-left">
-        <div class="ebr-formula-hero-icon">🧠</div>
+  <!-- ===== FORMULA REVISION CARDS (below Quick Links only) ===== -->
+  <section class="ebr-v9-wide ebr-frc-wrap" id="ebrFormulaRevisionSection" style="border:none;background:transparent;padding:0;">
+    <div class="ebr-frc-hero">
+      <div class="ebr-frc-hero-left">
+        <div class="ebr-frc-icon">🧠</div>
         <div>
           <h2>✨ Formula Revision Cards</h2>
-          <p>Physics • Chemistry • Maths • Biology • Chapter-wise colorful flip cards</p>
+          <p>Chapter-wise colorful flip cards • Exam → Subject → Chapter</p>
         </div>
       </div>
-      <button class="ebr-formula-hero-btn" type="button" onclick="document.getElementById('ebrFormulaLibrary').scrollIntoView({behavior:'smooth'})">Explore Cards →</button>
+      <button type="button" class="ebr-frc-btn" onclick="document.getElementById('ebrFrcLibrary').scrollIntoView({behavior:'smooth'})">Explore Cards →</button>
     </div>
-
-    <div id="ebrFormulaLibrary" class="ebr-formula-section">
-      <div class="ebr-formula-tabs" id="ebrFormulaExamTabs">
-        <button type="button" class="ebr-formula-tab active" data-exam="jee">JEE Main / Advanced</button>
-        <button type="button" class="ebr-formula-tab" data-exam="neet">NEET</button>
-        <button type="button" class="ebr-formula-tab" data-exam="ssc">SSC</button>
-        <button type="button" class="ebr-formula-tab" data-exam="railway">Railway</button>
+    <div id="ebrFrcLibrary">
+      <div class="ebr-frc-tabs" id="ebrFrcExamTabs">
+        <button type="button" class="ebr-frc-tab active" data-exam="jee">JEE</button>
+        <button type="button" class="ebr-frc-tab" data-exam="neet">NEET</button>
+        <button type="button" class="ebr-frc-tab" data-exam="ssc">SSC</button>
+        <button type="button" class="ebr-frc-tab" data-exam="railway">Railway</button>
       </div>
-      <div class="ebr-formula-subjects" id="ebrFormulaSubjects"></div>
-      <div class="ebr-formula-grid" id="ebrFormulaGrid"></div>
+      <div class="ebr-frc-subs" id="ebrFrcSubjects"></div>
+      <div class="ebr-frc-grid" id="ebrFrcGrid"></div>
     </div>
   </section>
 
@@ -8868,158 +8888,135 @@ const observer=new MutationObserver(()=>{if(!$('ebr-premium-hub'))render()});obs
 </script>
 
 
-<script id="ebr-formula-cards-js">
+<script id="ebr-frc-js">
 (function(){
-  const DATA = {
-    jee: {
-      subjects: ['Physics','Chemistry','Mathematics'],
-      chapters: {
-        Physics: [
-          {icon:'🔦',title:'Ray Optics',desc:'27 topics • Mirrors, Lenses, Prism, Optical Instruments'},
-          {icon:'⚡',title:'Current Electricity',desc:'Ohm, Kirchhoff, Cells, Meter Bridge'},
-          {icon:'🧲',title:'Magnetism & EMI',desc:'Moving charges, Induction, AC'},
-          {icon:'🌊',title:'Waves & Oscillations',desc:'SHM, Sound, Doppler'},
-          {icon:'⚛️',title:'Modern Physics',desc:'Photoelectric, Atoms, Nuclei'},
-          {icon:'🌡️',title:'Thermodynamics',desc:'Laws, Carnot, Kinetic Theory'}
-        ],
-        Chemistry: [
-          {icon:'🧪',title:'Chemical Bonding',desc:'VBT, MOT, Hybridisation'},
-          {icon:'⚖️',title:'Equilibrium',desc:'Ionic, Chemical, Solubility'},
-          {icon:'🔬',title:'Organic Reactions',desc:'GOC, Mechanisms, Named Rxns'},
-          {icon:'🧱',title:'p-Block & d-Block',desc:'Trends, Compounds, Properties'},
-          {icon:'💧',title:'Solutions & Electro',desc:'Colligative, Conductance'},
-          {icon:'🔥',title:'Thermodynamics (Chem)',desc:'Enthalpy, Entropy, Gibbs'}
-        ],
-        Mathematics: [
-          {icon:'📐',title:'Calculus',desc:'Limits, Derivatives, Integrals'},
-          {icon:'📊',title:'Coordinate Geometry',desc:'Straight line, Circles, Conics'},
-          {icon:'🔢',title:'Algebra',desc:'Quadratic, Sequences, Complex'},
-          {icon:'📏',title:'Vectors & 3D',desc:'Dot, Cross, Planes, Lines'},
-          {icon:'🎲',title:'Probability',desc:'Bayes, Distributions'},
-          {icon:'📈',title:'Trigonometry',desc:'Identities, Equations, Inverse'}
-        ]
-      }
-    },
-    neet: {
-      subjects: ['Physics','Chemistry','Biology'],
-      chapters: {
-        Physics: [
-          {icon:'🔦',title:'Ray Optics',desc:'Mirrors, Lenses, Human Eye'},
-          {icon:'⚡',title:'Current Electricity',desc:'Circuits & Instruments'},
-          {icon:'🌊',title:'Waves',desc:'Sound & Light waves'}
-        ],
-        Chemistry: [
-          {icon:'🧪',title:'Chemical Bonding',desc:'Core concepts for NEET'},
-          {icon:'⚖️',title:'Equilibrium',desc:'Ionic & Chemical'},
-          {icon:'🔬',title:'Organic Basics',desc:'GOC + Important Rxns'}
-        ],
-        Biology: [
-          {icon:'🧬',title:'Human Physiology',desc:'Digestion, Circulation, Neural'},
-          {icon:'🌱',title:'Plant Physiology',desc:'Photosynthesis, Respiration'},
-          {icon:'🦠',title:'Genetics & Evolution',desc:'Mendel, DNA, Darwin'},
-          {icon:'🦴',title:'Human Anatomy',desc:'Skeletal, Muscular, Systems'},
-          {icon:'🌍',title:'Ecology',desc:'Ecosystem, Biodiversity'},
-          {icon:'🧫',title:'Cell Biology',desc:'Cell structure, Division'}
-        ]
-      }
-    },
-    ssc: {
-      subjects: ['Quant','Reasoning','English','GA'],
-      chapters: {
-        Quant: [
-          {icon:'🔢',title:'Arithmetic',desc:'Percentage, Profit, SI-CI, Time'},
-          {icon:'📐',title:'Algebra & Geometry',desc:'Equations, Mensuration'},
-          {icon:'📊',title:'Data Interpretation',desc:'Tables, Graphs, Charts'}
-        ],
-        Reasoning: [
-          {icon:'🧩',title:'Verbal Reasoning',desc:'Series, Analogy, Coding'},
-          {icon:'🔲',title:'Non-Verbal',desc:'Figures, Patterns'}
-        ],
-        English: [
-          {icon:'📝',title:'Grammar & Vocab',desc:'Error, Fillers, Synonyms'},
-          {icon:'📖',title:'Comprehension',desc:'RC, Cloze, Para Jumble'}
-        ],
-        GA: [
-          {icon:'🌍',title:'Static GK',desc:'History, Geography, Polity'},
-          {icon:'📰',title:'Current Affairs',desc:'Last 6-12 months'}
-        ]
-      }
-    },
-    railway: {
-      subjects: ['Maths','Reasoning','GA','Science'],
-      chapters: {
-        Maths: [
-          {icon:'🔢',title:'Arithmetic',desc:'Core railway level maths'},
-          {icon:'📐',title:'Mensuration',desc:'2D & 3D figures'}
-        ],
-        Reasoning: [
-          {icon:'🧩',title:'Reasoning',desc:'Series, Coding, Puzzle'}
-        ],
-        GA: [
-          {icon:'🚂',title:'Railway GK',desc:'Zones, History, Current'},
-          {icon:'🌍',title:'General Awareness',desc:'Static + Current'}
-        ],
-        Science: [
-          {icon:'⚗️',title:'Physics Basics',desc:'Units, Motion, Light'},
-          {icon:'🧪',title:'Chemistry Basics',desc:'Atoms, Reactions'},
-          {icon:'🧬',title:'Biology Basics',desc:'Human body, Plants'}
-        ]
-      }
-    }
+  const DATA={
+    jee:{subjects:['Physics','Chemistry','Mathematics'],chapters:{
+      Physics:[
+        {ic:'🔦',t:'Ray Optics',d:'27 topics • Mirrors, Lenses, Prism, Optical Instruments'},
+        {ic:'⚡',t:'Current Electricity',d:'Ohm, Kirchhoff, Cells, Meter Bridge'},
+        {ic:'🧲',t:'Magnetism & EMI',d:'Moving charges, Induction, AC'},
+        {ic:'🌊',t:'Waves & Oscillations',d:'SHM, Sound, Doppler'},
+        {ic:'⚛️',t:'Modern Physics',d:'Photoelectric, Atoms, Nuclei'},
+        {ic:'🌡️',t:'Thermodynamics',d:'Laws, Carnot, Kinetic Theory'}
+      ],
+      Chemistry:[
+        {ic:'🧪',t:'Chemical Bonding',d:'VBT, MOT, Hybridisation'},
+        {ic:'⚖️',t:'Equilibrium',d:'Ionic, Chemical, Solubility'},
+        {ic:'🔬',t:'Organic Reactions',d:'GOC, Mechanisms, Named Rxns'},
+        {ic:'🧱',t:'p-Block & d-Block',d:'Trends, Compounds, Properties'},
+        {ic:'💧',t:'Solutions & Electro',d:'Colligative, Conductance'},
+        {ic:'🔥',t:'Thermodynamics (Chem)',d:'Enthalpy, Entropy, Gibbs'}
+      ],
+      Mathematics:[
+        {ic:'📐',t:'Calculus',d:'Limits, Derivatives, Integrals'},
+        {ic:'📊',t:'Coordinate Geometry',d:'Straight line, Circles, Conics'},
+        {ic:'🔢',t:'Algebra',d:'Quadratic, Sequences, Complex'},
+        {ic:'📏',t:'Vectors & 3D',d:'Dot, Cross, Planes, Lines'},
+        {ic:'🎲',t:'Probability',d:'Bayes, Distributions'},
+        {ic:'📈',t:'Trigonometry',d:'Identities, Equations, Inverse'}
+      ]
+    }},
+    neet:{subjects:['Physics','Chemistry','Biology'],chapters:{
+      Physics:[
+        {ic:'🔦',t:'Ray Optics',d:'Mirrors, Lenses, Human Eye'},
+        {ic:'⚡',t:'Current Electricity',d:'Circuits & Instruments'},
+        {ic:'🌊',t:'Waves',d:'Sound & Light waves'}
+      ],
+      Chemistry:[
+        {ic:'🧪',t:'Chemical Bonding',d:'Core concepts for NEET'},
+        {ic:'⚖️',t:'Equilibrium',d:'Ionic & Chemical'},
+        {ic:'🔬',t:'Organic Basics',d:'GOC + Important Rxns'}
+      ],
+      Biology:[
+        {ic:'🧬',t:'Human Physiology',d:'Digestion, Circulation, Neural'},
+        {ic:'🌱',t:'Plant Physiology',d:'Photosynthesis, Respiration'},
+        {ic:'🦠',t:'Genetics & Evolution',d:'Mendel, DNA, Darwin'},
+        {ic:'🦴',t:'Human Anatomy',d:'Skeletal, Muscular, Systems'},
+        {ic:'🌍',t:'Ecology',d:'Ecosystem, Biodiversity'},
+        {ic:'🧫',t:'Cell Biology',d:'Cell structure, Division'}
+      ]
+    }},
+    ssc:{subjects:['Quant','Reasoning','English','GA'],chapters:{
+      Quant:[
+        {ic:'🔢',t:'Arithmetic',d:'Percentage, Profit, SI-CI, Time'},
+        {ic:'📐',t:'Algebra & Geometry',d:'Equations, Mensuration'},
+        {ic:'📊',t:'Data Interpretation',d:'Tables, Graphs, Charts'}
+      ],
+      Reasoning:[
+        {ic:'🧩',t:'Verbal Reasoning',d:'Series, Analogy, Coding'},
+        {ic:'🔲',t:'Non-Verbal',d:'Figures, Patterns'}
+      ],
+      English:[
+        {ic:'📝',t:'Grammar & Vocab',d:'Error, Fillers, Synonyms'},
+        {ic:'📖',t:'Comprehension',d:'RC, Cloze, Para Jumble'}
+      ],
+      GA:[
+        {ic:'🌍',t:'Static GK',d:'History, Geography, Polity'},
+        {ic:'📰',t:'Current Affairs',d:'Last 6-12 months'}
+      ]
+    }},
+    railway:{subjects:['Maths','Reasoning','GA','Science'],chapters:{
+      Maths:[
+        {ic:'🔢',t:'Arithmetic',d:'Core railway level maths'},
+        {ic:'📐',t:'Mensuration',d:'2D & 3D figures'}
+      ],
+      Reasoning:[
+        {ic:'🧩',t:'Reasoning',d:'Series, Coding, Puzzle'}
+      ],
+      GA:[
+        {ic:'🚂',t:'Railway GK',d:'Zones, History, Current'},
+        {ic:'🌍',t:'General Awareness',d:'Static + Current'}
+      ],
+      Science:[
+        {ic:'⚗️',t:'Physics Basics',d:'Units, Motion, Light'},
+        {ic:'🧪',t:'Chemistry Basics',d:'Atoms, Reactions'},
+        {ic:'🧬',t:'Biology Basics',d:'Human body, Plants'}
+      ]
+    }}
   };
-  const COLORS = ['c1','c2','c3','c4','c5','c6','c7','c8'];
-  let exam = 'jee', subject = 'Physics';
+  const COL=['c1','c2','c3','c4','c5','c6'];
+  let exam='jee', subject='Physics';
 
-  function renderSubjects(){
-    const box = document.getElementById('ebrFormulaSubjects');
-    if(!box) return;
-    const list = DATA[exam].subjects;
-    box.innerHTML = list.map(s =>
-      `<button type="button" class="ebr-formula-sub${s===subject?' active':''}" data-subject="${s}">${s}</button>`
-    ).join('');
-    box.querySelectorAll('.ebr-formula-sub').forEach(btn => {
-      btn.onclick = () => { subject = btn.dataset.subject; renderSubjects(); renderChapters(); };
-    });
+  function renderSubs(){
+    const box=document.getElementById('ebrFrcSubjects'); if(!box) return;
+    const list=DATA[exam].subjects;
+    box.innerHTML=list.map(s=>`<button type="button" class="ebr-frc-sub${s===subject?' active':''}" data-s="${s}">${s}</button>`).join('');
+    box.querySelectorAll('.ebr-frc-sub').forEach(b=>b.onclick=()=>{subject=b.dataset.s;renderSubs();renderCards();});
   }
-  function renderChapters(){
-    const grid = document.getElementById('ebrFormulaGrid');
-    if(!grid) return;
-    const list = (DATA[exam].chapters[subject] || []);
-    grid.innerHTML = list.map((c,i) => `
-      <div class="ebr-fcard ${COLORS[i%COLORS.length]}">
-        <div class="ficon">${c.icon}</div>
-        <h4>${c.title}</h4>
-        <p>${c.desc}</p>
-        <span class="ftag">Flip Cards →</span>
+  function renderCards(){
+    const grid=document.getElementById('ebrFrcGrid'); if(!grid) return;
+    const list=(DATA[exam].chapters[subject]||[]);
+    grid.innerHTML=list.map((c,i)=>`
+      <div class="ebr-frc-card ${COL[i%COL.length]}">
+        <div class="ic">${c.ic}</div>
+        <h4>${c.t}</h4>
+        <p>${c.d}</p>
+        <span class="tg">Flip Cards →</span>
       </div>`).join('');
   }
-  function bindTabs(){
-    const tabs = document.getElementById('ebrFormulaExamTabs');
-    if(!tabs) return;
-    tabs.querySelectorAll('.ebr-formula-tab').forEach(tab => {
-      tab.onclick = () => {
-        tabs.querySelectorAll('.ebr-formula-tab').forEach(t => t.classList.remove('active'));
+  function bind(){
+    const tabs=document.getElementById('ebrFrcExamTabs'); if(!tabs) return;
+    tabs.querySelectorAll('.ebr-frc-tab').forEach(tab=>{
+      tab.onclick=()=>{
+        tabs.querySelectorAll('.ebr-frc-tab').forEach(t=>t.classList.remove('active'));
         tab.classList.add('active');
-        exam = tab.dataset.exam;
-        subject = DATA[exam].subjects[0];
-        renderSubjects();
-        renderChapters();
+        exam=tab.dataset.exam;
+        subject=DATA[exam].subjects[0];
+        renderSubs(); renderCards();
       };
     });
   }
   function init(){
-    if(!document.getElementById('ebrFormulaGrid')) return;
-    bindTabs();
-    renderSubjects();
-    renderChapters();
+    if(!document.getElementById('ebrFrcGrid')) return;
+    bind(); renderSubs(); renderCards();
   }
-  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
   else init();
-  // re-init if home is re-rendered
-  const obs = new MutationObserver(() => {
-    if(document.getElementById('ebrFormulaGrid') && !document.getElementById('ebrFormulaGrid').children.length) init();
-  });
-  obs.observe(document.documentElement, {childList:true, subtree:true});
+  new MutationObserver(()=>{
+    const g=document.getElementById('ebrFrcGrid');
+    if(g && !g.children.length) init();
+  }).observe(document.documentElement,{childList:true,subtree:true});
 })();
 </script>
 
