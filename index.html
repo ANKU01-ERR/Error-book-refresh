@@ -1423,6 +1423,85 @@ body.frc-viewer-open{overflow:hidden!important}
 @media(max-width:380px){#ebrDashboardV9 .ebr-v9-main-grid{grid-template-columns:1fr!important}}
 </style>
 
+
+<style id="ebr-full-spectrum-inner-sections-v3">
+/* Full-spectrum color system: colors remain fixed in both White and Black themes. */
+:root{--ebr-ink:#fff;--ebr-soft:#eaf3ff}
+#ebrDashboardV9,#ebrHomeUpgrade,#navigation,#homeScreen{--ebr-ink:#fff;color:#fff!important}
+#ebrDashboardV9 .ebr-v9-tile.blue{background:linear-gradient(135deg,#0759c7,#159de8 58%,#42d7f5)!important}
+#ebrDashboardV9 .ebr-v9-tile.purple{background:linear-gradient(135deg,#5520b5,#8b3fe0 58%,#d05be9)!important}
+#ebrDashboardV9 .ebr-v9-tile.green{background:linear-gradient(135deg,#006b62,#00a88b 58%,#48d6a1)!important}
+#ebrDashboardV9 .ebr-v9-tile.orange{background:linear-gradient(135deg,#a93612,#ed641e 58%,#ffad43)!important}
+#ebrDashboardV9 .ebr-v9-tile.pink{background:linear-gradient(135deg,#a91462,#e83291 58%,#ff83ba)!important}
+#ebrDashboardV9 .ebr-v9-tile.gold{background:linear-gradient(135deg,#8b4b05,#d98a0b 58%,#ffd34f)!important}
+#ebrDashboardV9 .ebr-v9-wide:nth-of-type(1){background:linear-gradient(125deg,#102f76,#174fa5 55%,#542b91)!important;border-color:#6aa9ff!important}
+#ebrDashboardV9 .ebr-v9-wide:nth-of-type(2){background:linear-gradient(125deg,#075c70,#087f9b 55%,#174f91)!important;border-color:#56d9f0!important}
+#ebrDashboardV9 .ebr-v9-section-head h3,#ebrDashboardV9 .ebr-v9-section-head small{color:#fff!important}
+#ebrDashboardV9 .ebr-v9-link-grid button{background:linear-gradient(135deg,#1c4eae,#287fe0 55%,#623fc2)!important;color:#fff!important;border:1px solid #a9d6ff!important;box-shadow:0 7px 18px #071b4c55!important}
+#ebrHomeUpgrade .ebr-home-heading{background:linear-gradient(115deg,#102b70,#174f9c 48%,#762c91)!important;border:1px solid #7eb8ff!important;border-radius:20px!important;padding:18px!important;box-shadow:0 12px 30px #102b7044!important;color:#fff!important}
+#ebrHomeUpgrade .ebr-home-heading h2,#ebrHomeUpgrade .ebr-home-heading p,#ebrHomeUpgrade .ebr-home-heading span{color:#fff!important}
+#ebrHomeUpgrade .ebr-focus-card{background:linear-gradient(135deg,#063f84,#087fc1 58%,#13a9bd)!important;border:1px solid #7ce8ff!important}
+#ebrHomeUpgrade .ebr-pyq-card{background:linear-gradient(135deg,#55208c,#9136b9 58%,#dc4b9a)!important;border:1px solid #f3a9ff!important}
+#ebrHomeUpgrade .ebr-glow-card,#ebrHomeUpgrade .ebr-glow-card h3,#ebrHomeUpgrade .ebr-glow-card p,#ebrHomeUpgrade .ebr-glow-card small{color:#fff!important}
+#ebrHomeUpgrade .ebr-glow-card input{background:#fff!important;color:#14213d!important}
+#ebrHomeUpgrade .ebr-glow-card button{background:linear-gradient(135deg,#102d73,#236bd0,#7b43c8)!important;color:#fff!important;border:1px solid #c3dcff!important}
+#ebrSidebar{background:linear-gradient(180deg,#071b49,#0b3c83 55%,#31166e)!important}
+#ebrSidebar .ebr-nav{background:linear-gradient(110deg,#123c91,#176cc4 60%,#3b4fc0)!important;color:#fff!important;border:1px solid #75baff!important;box-shadow:0 6px 16px #020d2e66!important}
+#ebrSidebar .ebr-nav:nth-of-type(odd){background:linear-gradient(110deg,#342078,#6841bd 60%,#2869c7)!important}
+#ebrSidebar .ebr-nav:hover,#ebrSidebar .ebr-nav.active{filter:brightness(1.22)!important;box-shadow:0 0 0 2px #b6e5ff,0 8px 22px #020d2e88!important}
+/* Internal pages: paint every major section/card, not just the dashboard tiles. */
+#navigation>section,#navigation>div:not(.hidden),#navigation article,
+#navigation .ep-section,#navigation .ep-card,#navigation .card,#navigation .panel,
+#navigation .study-card,#navigation .subject-card,#navigation .chapter-card,
+#navigation .note-card,#navigation .pyq-card,#navigation .test-card,
+#navigation .ebr-focus-panel,#navigation .ebr-glow-card,
+#homeScreen .ebr-glow-card{
+ color:#fff!important;border:1px solid #ffffff55!important;border-radius:18px!important;
+ box-shadow:0 10px 26px #07173538,inset 0 1px 0 #ffffff35!important;
+}
+#navigation>section:nth-of-type(6n+1),#navigation .ep-section:nth-of-type(6n+1),
+#navigation .ep-card:nth-of-type(6n+1),#navigation .card:nth-of-type(6n+1),
+#navigation .panel:nth-of-type(6n+1){background:linear-gradient(135deg,#123b83,#176ac0 58%,#168eae)!important}
+#navigation>section:nth-of-type(6n+2),#navigation .ep-section:nth-of-type(6n+2),
+#navigation .ep-card:nth-of-type(6n+2),#navigation .card:nth-of-type(6n+2),
+#navigation .panel:nth-of-type(6n+2){background:linear-gradient(135deg,#4b237e,#793db5 58%,#bd438e)!important}
+#navigation>section:nth-of-type(6n+3),#navigation .ep-section:nth-of-type(6n+3),
+#navigation .ep-card:nth-of-type(6n+3),#navigation .card:nth-of-type(6n+3),
+#navigation .panel:nth-of-type(6n+3){background:linear-gradient(135deg,#075d55,#078b7b 58%,#39b98b)!important}
+#navigation>section:nth-of-type(6n+4),#navigation .ep-section:nth-of-type(6n+4),
+#navigation .ep-card:nth-of-type(6n+4),#navigation .card:nth-of-type(6n+4),
+#navigation .panel:nth-of-type(6n+4){background:linear-gradient(135deg,#8c351b,#d85c24 58%,#f3a23c)!important}
+#navigation>section:nth-of-type(6n+5),#navigation .ep-section:nth-of-type(6n+5),
+#navigation .ep-card:nth-of-type(6n+5),#navigation .card:nth-of-type(6n+5),
+#navigation .panel:nth-of-type(6n+5){background:linear-gradient(135deg,#8c1f5d,#ca347f 58%,#ef78a8)!important}
+#navigation>section:nth-of-type(6n),#navigation .ep-section:nth-of-type(6n),
+#navigation .ep-card:nth-of-type(6n),#navigation .card:nth-of-type(6n),
+#navigation .panel:nth-of-type(6n){background:linear-gradient(135deg,#744008,#bd780b 58%,#e9bd39)!important}
+#navigation h1,#navigation h2,#navigation h3,#navigation h4,#navigation p,
+#navigation label,#navigation small,#navigation span,#navigation strong,
+#navigation li,#navigation summary{color:inherit}
+#navigation button:not(.frc-viewer-close),#navigation .ep-section button,
+#navigation .ep-card button{color:#fff!important;border-color:#ffffff75!important}
+#navigation input,#navigation textarea,#navigation select{background:#fff!important;color:#14213d!important;border:1px solid #8ab8ec!important}
+#navigation input::placeholder,#navigation textarea::placeholder{color:#66758b!important}
+#navigation .frc-browser,#navigation .frc-page-head,#navigation .frc-deck-panel,
+#navigation .frc-subject-grid,#navigation .frc-chapter-list,
+#navigation .frc-empty{background:linear-gradient(135deg,#102f76,#175da7 50%,#552c91)!important;color:#fff!important;border-color:#9acaff!important}
+#navigation .frc-home-launch{background:linear-gradient(115deg,#073c87,#087eb6 45%,#762e9a)!important;color:#fff!important;border:1px solid #a4dcff!important;box-shadow:0 14px 30px #092d6544!important}
+#navigation .frc-home-launch *{color:#fff!important}
+#navigation .frc-subject-grid>*,#navigation .frc-chapter-list>*{background:linear-gradient(135deg,#174eaa,#6a39b2)!important;color:#fff!important;border:1px solid #b5d9ff!important}
+#navigation .frc-deck-panel .frc-card,#navigation .frc-deck-panel .frc-flip-card,
+#navigation .frc-deck-panel [class*="formula-card"]{background:linear-gradient(145deg,#123d84,#236fc0 55%,#673ba7)!important;color:#fff!important}
+#navigation .frc-deck-panel .frc-card *,#navigation .frc-deck-panel .frc-flip-card *{color:inherit!important}
+#navigation .frc-viewer-close{background:linear-gradient(135deg,#b91c54,#ed477c)!important;color:#fff!important}
+#navigation .ep-section-head,#navigation .section-header{color:#fff!important}
+@media(max-width:700px){
+ #ebrDashboardV9 .ebr-v9-tile{min-height:130px!important}
+ #ebrHomeUpgrade .ebr-home-heading{padding:14px!important}
+ #navigation>section,#navigation .ep-section,#navigation .ep-card{border-radius:15px!important}
+}
+</style>
+
 </head>
 <body class="ebr-on-landing">
 <div id="ebrPublicWrap">
