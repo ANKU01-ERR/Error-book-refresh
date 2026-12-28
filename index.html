@@ -1502,6 +1502,62 @@ body.frc-viewer-open{overflow:hidden!important}
 }
 </style>
 
+
+<style id="ebr-true-full-site-color-system-v4">
+/* Full-site visual redesign. Theme-independent colored surfaces; no layout or behavior changes. */
+:root{--ebr-white:#fff;--ebr-border:rgba(255,255,255,.38)}
+/* Every major app page gets its own vivid identity, including sections outside the dashboard wrapper. */
+#homeScreen{background:linear-gradient(145deg,#101b46 0%,#153d7b 42%,#47246d 100%)!important;color:#fff!important;border-radius:24px;padding:clamp(12px,2vw,24px)!important}
+#studyScreen{background:linear-gradient(135deg,#073b78,#087eaa 52%,#174d91)!important}
+#testsScreen{background:linear-gradient(135deg,#422078,#7b2d9c 55%,#b63882)!important}
+#notesScreen{background:linear-gradient(135deg,#075b57,#078b7d 55%,#36a982)!important}
+#journalScreen{background:linear-gradient(135deg,#8a2850,#c13b76 55%,#e66a9c)!important}
+#revisionScreen{background:linear-gradient(135deg,#7b460b,#c17a12 55%,#e8b83d)!important}
+#resourcesScreen{background:linear-gradient(135deg,#113d85,#176bb2 55%,#4c3192)!important}
+#focusScreen{background:linear-gradient(135deg,#082f69,#075d91 48%,#087f88)!important}
+#leaderboardScreen{background:linear-gradient(135deg,#3a1b78,#6b2fa0 52%,#a52f77)!important}
+#privacyScreen,#aboutScreen,#featuresScreen,#helpCenterScreen,#contactScreen,#askScreen{background:linear-gradient(135deg,#12376e,#185b9b 55%,#61368f)!important}
+#studyScreen,#testsScreen,#notesScreen,#journalScreen,#revisionScreen,#resourcesScreen,#focusScreen,#leaderboardScreen,#privacyScreen,#aboutScreen,#featuresScreen,#helpCenterScreen,#contactScreen,#askScreen{padding:clamp(14px,2vw,24px)!important;border:1px solid #ffffff55!important;border-radius:24px!important;box-shadow:0 18px 42px #07142f55,inset 0 1px 0 #ffffff35!important;color:#fff!important;}
+/* Colorful headers, panels, cards and controls inside every page. */
+#studyScreen h2,#testsScreen h2,#notesScreen h2,#journalScreen h2,#revisionScreen h2,#resourcesScreen h2,#focusScreen h2,#leaderboardScreen h2{color:#fff!important;text-shadow:0 2px 12px #07152c66}
+#studyScreen .hint,#testsScreen .hint,#notesScreen .hint,#journalScreen .hint,#revisionScreen .hint,#resourcesScreen .hint{color:#e7f4ff!important}
+#studyScreen .tile,#notesScreen .tile,#revisionScreen .tile,#studySubjects button,#studyContent button,#studyLibrary button{background:linear-gradient(135deg,#123e91,#237dd0 55%,#6946bd)!important;color:#fff!important;border:1px solid #b5dcff!important;border-radius:17px!important;box-shadow:0 8px 20px #071b4c55!important}
+#studyScreen .tile:nth-child(3n+2),#notesScreen .tile:nth-child(3n+2),#revisionScreen .tile:nth-child(3n+2){background:linear-gradient(135deg,#6b247e,#b13a91)!important}
+#studyScreen .tile:nth-child(3n),#notesScreen .tile:nth-child(3n),#revisionScreen .tile:nth-child(3n){background:linear-gradient(135deg,#08766e,#22a98c)!important}
+#studyScreen .panel,#journalScreen .panel,#notesScreen .panel,#revisionScreen .panel,#resourcesScreen .panel,#testsScreen .panel,#focusScreen .ebr-focus-panel,#leaderboardScreen #ebrLeaderboard{background:linear-gradient(140deg,#122e69eF,#22569beF 58%,#57318ceF)!important;color:#fff!important;border:1px solid #a7d4ff!important;border-radius:20px!important;box-shadow:0 12px 28px #07142f55,inset 0 1px 0 #ffffff30!important;padding:16px!important}
+#testsScreen #testApp,#resourcesScreen #resourceList,#studyScreen #studyContent,#studyScreen #studyLibrary{border-radius:18px}
+#testApp .panel,#testApp .card,#testApp .test-card,#testApp [class*="test"],#testApp [class*="section"]{background:linear-gradient(135deg,#193b80,#3e4fa0 58%,#713d9d)!important;color:#fff!important;border:1px solid #a9d2ff!important;border-radius:16px!important}
+#testApp button,#resourcesScreen button,#focusScreen button,#leaderboardScreen button,#journalScreen button{background:linear-gradient(135deg,#0759a8,#287fe0 55%,#7544c7)!important;color:#fff!important;border:1px solid #b9dcff!important;border-radius:12px!important;box-shadow:0 6px 16px #061b4655!important}
+#testApp button:nth-of-type(3n),#focusScreen button:nth-of-type(3n),#leaderboardScreen button:nth-of-type(3n){background:linear-gradient(135deg,#a51e62,#df438e)!important}
+#focusScreen .ebr-focus-page-head,#leaderboardScreen .ebr-focus-page-head{background:linear-gradient(115deg,#122b70,#1768a8 50%,#812b8e)!important;border:1px solid #a9d8ff!important;border-radius:20px!important;padding:18px!important;color:#fff!important;box-shadow:0 12px 28px #061b4655!important}
+#focusScreen .ebr-focus-layout>*{background:linear-gradient(135deg,#103b7d,#087d91 55%,#3152a2)!important;border:1px solid #9de5ff!important;border-radius:20px!important;color:#fff!important;box-shadow:0 12px 28px #061b4655!important}
+#leaderboardScreen #ebrLeaderboard{background:linear-gradient(135deg,#402078,#7734a1 55%,#bd3e88)!important}
+#leaderboardScreen #ebrLeaderboard>*{color:#fff!important}
+/* Home dashboard small widgets, extra panels and secondary cards. */
+#ebrHomeUpgrade .ebr-glow-card,#ebrHomeUpgrade .ebr-focus-card,#ebrHomeUpgrade .ebr-pyq-card{border-radius:20px!important;box-shadow:0 14px 30px #07173555,inset 0 1px 0 #ffffff35!important}
+#ebrHomeUpgrade .ebr-focus-card{background:linear-gradient(135deg,#06468d,#087fb8 55%,#14a6b5)!important}
+#ebrHomeUpgrade .ebr-pyq-card{background:linear-gradient(135deg,#54217f,#9237ae 55%,#d64491)!important}
+#ebrDashboardV9 .ebr-v9-wide{color:#fff!important;border:1px solid #ffffff65!important;border-radius:20px!important;box-shadow:0 12px 28px #07173555!important}
+#ebrDashboardV9 .ebr-v9-link-grid button{border-radius:14px!important;min-height:52px!important}
+/* All small cards/tiles in the main home area receive color rather than theme black/white. */
+#homeScreen .tile,#homeScreen .panel,#homeScreen article,#homeScreen .card,#homeScreen .ebr-extra{background:linear-gradient(135deg,#173e86,#286bb0 58%,#603b9d)!important;color:#fff!important;border:1px solid #a9d5ff!important;border-radius:17px!important;box-shadow:0 9px 22px #061b4655!important}
+#homeScreen .tile:nth-child(4n+2),#homeScreen .card:nth-child(4n+2){background:linear-gradient(135deg,#74235f,#bd3b87 60%,#e16b9d)!important}
+#homeScreen .tile:nth-child(4n+3),#homeScreen .card:nth-child(4n+3){background:linear-gradient(135deg,#075e58,#0c9b83 60%,#5ac99e)!important}
+#homeScreen .tile:nth-child(4n),#homeScreen .card:nth-child(4n){background:linear-gradient(135deg,#81500b,#d18b16 60%,#f1c94c)!important}
+/* Admin panel and management surfaces. */
+[id*="admin" i], [class*="admin" i]{--admin-ink:#fff}
+#adminPanel,#adminScreen,#ebrAdminPanel,.admin-panel,.admin-section,.admin-card{background:linear-gradient(135deg,#102d68,#174f91 55%,#56318d)!important;color:#fff!important;border:1px solid #9ccfff!important;border-radius:18px!important;box-shadow:0 12px 28px #07173555!important}
+#adminPanel h1,#adminPanel h2,#adminPanel h3,#adminScreen h1,#adminScreen h2,#adminScreen h3,#ebrAdminPanel h2,#ebrAdminPanel h3,[class*="admin" i] label{color:#fff!important}
+/* Readability: inputs remain light on colorful surfaces; labels and content remain white. */
+#studyScreen input,#studyScreen textarea,#studyScreen select,#testsScreen input,#testsScreen textarea,#testsScreen select,#notesScreen input,#notesScreen textarea,#notesScreen select,#journalScreen input,#journalScreen textarea,#journalScreen select,#revisionScreen input,#revisionScreen textarea,#revisionScreen select,#resourcesScreen input,#resourcesScreen textarea,#resourcesScreen select,#focusScreen input,#focusScreen textarea,#focusScreen select,#leaderboardScreen input,#leaderboardScreen textarea,#leaderboardScreen select{background:#fff!important;color:#172554!important;border:1px solid #9bc5f2!important;border-radius:10px!important}
+#studyScreen input::placeholder,#testsScreen input::placeholder,#notesScreen input::placeholder,#journalScreen input::placeholder,#focusScreen input::placeholder{color:#64748b!important}
+#studyScreen p,#testsScreen p,#notesScreen p,#journalScreen p,#revisionScreen p,#resourcesScreen p,#focusScreen p,#leaderboardScreen p,#studyScreen label,#testsScreen label,#notesScreen label,#journalScreen label,#revisionScreen label,#focusScreen label{color:#f2f7ff!important}
+/* Avoid painting the formula revision experience over its own carefully designed palette. */
+#formulaCardsScreen,#formulaCardsScreen *{color:inherit}
+#formulaCardsScreen{background:linear-gradient(135deg,#eff6ff,#fdf2f8 38%,#ecfeff 72%,#fef3c7)!important}
+@media(max-width:700px){#studyScreen,#testsScreen,#notesScreen,#journalScreen,#revisionScreen,#resourcesScreen,#focusScreen,#leaderboardScreen{padding:12px!important;border-radius:17px!important}#homeScreen{padding:10px!important}}
+</style>
+
 </head>
 <body class="ebr-on-landing">
 <div id="ebrPublicWrap">
