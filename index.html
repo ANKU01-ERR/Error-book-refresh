@@ -1299,34 +1299,89 @@ html[data-theme="light"] #focusScreen .ebr-focus-page-head p{color:#53657b}
 #ebrAppShell.ebr-show .ebr-v9-tile.gold{background:linear-gradient(145deg,#2a1f0a,#3d2e12)!important;border-color:#e5b954!important}
 #ebrAppShell.ebr-show .ebr-v9-tile.gold b{color:#ffe5a4}
 #ebrAppShell.ebr-show #ebrLeaderboard ol{max-height:none!important}
-</style>
-<style id="ebr-integrated-workspace-v1">
-#ebrAppShell.ebr-show #homeScreen{max-width:1180px;margin:0 auto;padding:10px 16px 44px;}
-#ebrAppShell.ebr-show #ebrDashboardV9{display:block!important;margin:8px 0 18px;}
-#ebrAppShell.ebr-show .ebr-lighting-hero{border:1px solid #7c3aed66!important;border-radius:22px!important;background:radial-gradient(ellipse at 85% 10%,#6d28d933,transparent 38%),linear-gradient(120deg,#111827,#17152a 60%,#102433)!important;box-shadow:0 10px 34px #09090b55!important;padding:24px!important;display:flex;align-items:center;justify-content:space-between;gap:16px;}
-#ebrAppShell.ebr-show .ebr-lighting-hero h2{font-size:clamp(22px,3vw,32px)!important;line-height:1.15;margin:8px 0!important;color:#fff!important;}
-#ebrAppShell.ebr-show .ebr-lighting-hero p{color:#cbd5e1!important;font-size:14px!important;}
-#ebrAppShell.ebr-show .ebr-workspace-label{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:20px 2px 12px;color:#c4b5fd;font-size:11px;font-weight:800;letter-spacing:.13em;}
-#ebrAppShell.ebr-show .ebr-workspace-label small{color:#94a3b8;font-size:11px;font-weight:500;letter-spacing:0;}
-#ebrAppShell.ebr-show .ebr-lighting-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important;}
-#ebrAppShell.ebr-show .ebr-lighting-grid .ebr-v9-tile{position:relative;min-height:150px!important;padding:17px!important;border-radius:18px!important;text-align:left!important;display:flex!important;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;border:1px solid #64748b66!important;background:linear-gradient(145deg,#151b2a,#101521)!important;color:#f8fafc!important;box-shadow:0 6px 20px #0003!important;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;}
-#ebrAppShell.ebr-show .ebr-lighting-grid .ebr-v9-tile:hover{transform:translateY(-3px);border-color:#a78bfa!important;box-shadow:0 9px 24px #7c3aed22!important;}
-#ebrAppShell.ebr-show .ebr-lighting-grid .ebr-v9-tile>span{font-size:25px;line-height:1.1;}
-#ebrAppShell.ebr-show .ebr-lighting-grid .ebr-v9-tile b{font-size:15px!important;color:#fff!important;}
-#ebrAppShell.ebr-show .ebr-lighting-grid .ebr-v9-tile small{font-size:11px!important;line-height:1.45;color:#aab7ca!important;}
-#ebrAppShell.ebr-show .ebr-lighting-grid .ebr-v9-tile i{font-size:11px;font-style:normal;font-weight:700;color:#c4b5fd;margin-top:auto;padding-top:5px;}
-#ebrAppShell.ebr-show .ebr-lighting-wide{border:1px solid #64748b66!important;border-radius:18px!important;background:linear-gradient(145deg,#131a28,#101521)!important;padding:17px!important;margin-top:13px!important;color:#dbeafe!important;}
-#ebrAppShell.ebr-show .ebr-lighting-wide h3{color:#fff!important;font-size:17px!important;}
-#ebrAppShell.ebr-show .ebr-lighting-wide p{color:#aab7ca!important;font-size:12px!important;}
-#ebrAppShell.ebr-show .ebr-lighting-wide .ebr-v9-link-grid button{border:1px solid #64748b66!important;border-radius:12px!important;background:#1b2434!important;color:#e2e8f0!important;padding:11px!important;}
-#ebrAppShell.ebr-show #ebrHomeUpgrade{margin-top:12px!important;}
-#ebrAppShell.ebr-show #ebrHomeUpgrade .ebr-upgrade-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:12px!important;}
-#ebrAppShell.ebr-show #ebrFocusCard{padding:15px!important;}
-@media(max-width:850px){#ebrAppShell.ebr-show .ebr-lighting-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}#ebrAppShell.ebr-show .ebr-lighting-hero{padding:18px!important;}}
-@media(max-width:520px){#ebrAppShell.ebr-show #homeScreen{padding:8px 10px 36px!important;}#ebrAppShell.ebr-show .ebr-lighting-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;}#ebrAppShell.ebr-show .ebr-lighting-grid .ebr-v9-tile{min-height:136px!important;padding:12px!important;}#ebrAppShell.ebr-show .ebr-lighting-grid .ebr-v9-tile b{font-size:13px!important;}#ebrAppShell.ebr-show .ebr-lighting-grid .ebr-v9-tile small{font-size:10px!important;}#ebrAppShell.ebr-show .ebr-lighting-hero{align-items:flex-start;flex-direction:column;}#ebrAppShell.ebr-show #ebrHomeUpgrade .ebr-upgrade-grid{grid-template-columns:1fr!important;}}
-/* Keep the pre-login landing page untouched; these rules activate only after login. */
-</style>
+</style><style id="ebr-responsive-layout-patch">
 
+/* =========================================================
+   Error Book Refresh — Responsive layout patch (desktop + mobile)
+   Keeps existing HTML, Firebase, Google login and JS features.
+   ========================================================= */
+:root{--ebr-safe-gap:clamp(12px,2vw,24px)}
+html{width:100%;max-width:100%;overflow-x:hidden;scroll-behavior:smooth}
+body{width:100%;max-width:100%;margin:0;overflow-x:hidden}
+*,*::before,*::after{box-sizing:border-box}
+img,video,canvas,svg,iframe{max-width:100%}
+button,input,select,textarea{max-width:100%;font:inherit}
+button{white-space:normal;overflow-wrap:anywhere}
+p,h1,h2,h3,h4,h5,h6,a,label,small,strong,span{overflow-wrap:anywhere}
+.app-shell,.app-shell>*,#homeScreen,#studyScreen,#testsScreen,#notesScreen,#revisionScreen,
+#focusScreen,#leaderboardScreen,#errorScreen,#ebrDashboardV9,#ebr-premium-hub,
+#loggedInHomePage,.page-content,.main-content,.content-area{min-width:0;max-width:100%}
+#loggedInHomePage{width:100%;padding:clamp(12px,2.2vw,28px)}
+#loggedInHomePage .welcome-banner{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;min-width:0}
+#loggedInHomePage .welcome-banner>div{min-width:0;max-width:100%}
+#loggedInHomePage .exam-tabs{display:flex;flex-wrap:wrap;gap:8px;max-width:100%}
+#loggedInHomePage .dashboard-grid,
+.dashboard-grid,.grid,.dashboard-cards,.ebr-v9-grid,.ebr-home-grid,
+.ebr-focus-layout,.ebr-focus-actions{display:grid;grid-template-columns:repeat( auto-fit,minmax(min(100%,260px),1fr));gap:var(--ebr-safe-gap);min-width:0}
+#loggedInHomePage .lighting-card,.dashboard-grid>*,
+#homeScreen>* ,#ebrDashboardV9>*{min-width:0;max-width:100%}
+#homeScreen,#studyScreen,#testsScreen,#notesScreen,#revisionScreen,#focusScreen,
+#loggedInHomePage,#ebrDashboardV9,#ebr-premium-hub{overflow:visible}
+#studyScreen .grid,#studyContent,#studyLibrary,#studySubjects{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+#studyDetail,#testApp,#errorBreadcrumb{min-width:0;max-width:100%;width:100%}
+table{display:block;max-width:100%;overflow-x:auto}
+pre,code{white-space:pre-wrap;overflow-wrap:anywhere}
+input,select,textarea{min-width:0;width:100%}
+.modal-backdrop{padding:14px;overflow-y:auto}
+.modal-card{width:min(100%,560px);max-width:100%;max-height:calc(100dvh - 28px);overflow:auto}
+.card,.lighting-card,.ep-card,.ebr-glow-card,.ebr-focus-panel,.welcome-banner,
+#ebrDashboardV9 section{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#ebrDashboardV9 .dashboard-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+#ebr-premium-hub{width:100%;max-width:100%;min-width:0}
+#ebr-premium-hub .ep-card{width:100%;min-width:0}
+#ebr-premium-hub button,#ebr-premium-hub a{max-width:100%;white-space:normal}
+@media (min-width:1100px){
+ #loggedInHomePage{max-width:1600px;margin-inline:auto}
+ #loggedInHomePage .dashboard-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #ebrDashboardV9 .dashboard-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:700px) and (max-width:1099px){
+ #loggedInHomePage .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ebrDashboardV9 .dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:699px){
+ html{font-size:15px}
+ #loggedInHomePage{padding:12px 10px}
+ #loggedInHomePage .welcome-banner{align-items:stretch;padding:18px!important}
+ #loggedInHomePage .welcome-banner h1{font-size:clamp(1.35rem,6vw,1.8rem)!important;line-height:1.2}
+ #loggedInHomePage .welcome-banner>div:last-child{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+ #loggedInHomePage .welcome-banner button{width:100%;min-height:42px;padding:9px 10px}
+ #loggedInHomePage .dashboard-grid,.dashboard-grid,#ebrDashboardV9 .dashboard-cards,
+ #studyScreen .grid,#studyContent,#studyLibrary,#studySubjects{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ #loggedInHomePage .exam-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ #loggedInHomePage .exam-tabs .tab-btn{width:100%;min-height:40px;padding:8px 6px}
+ #ebrDashboardV9{padding-inline:0!important}
+ #ebrDashboardV9 h1{font-size:clamp(1.45rem,7vw,2rem)!important;line-height:1.2}
+ #ebrDashboardV9 h2{font-size:1.2rem!important;line-height:1.3}
+ #ebrDashboardV9 .ebr-home-heading{flex-wrap:wrap;gap:10px}
+ #ebrDashboardV9 .ebr-focus-card{padding:16px!important}
+ #ebrDashboardV9 .dashboard-cards>*{width:100%;min-width:0}
+ .app-shell{padding-inline:0}
+ .modal-backdrop{align-items:flex-start}
+ .modal-card{margin:auto 0}
+ /* Keep wide navigation usable without clipping the page */
+ nav,.top-nav,.navbar,.main-nav{max-width:100%;min-width:0}
+ .exam-tabs,.tabs,.tab-list{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+ /* Large tables and admin forms stay inside the viewport */
+ #adminPanel,#adminPanel *{min-width:0}
+ #adminPanel .grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media (max-width:390px){
+ #loggedInHomePage .welcome-banner>div:last-child{grid-template-columns:1fr}
+ #loggedInHomePage .exam-tabs{grid-template-columns:1fr 1fr}
+}
+
+</style>
 </head>
 <body class="ebr-on-landing">
 <div id="ebrPublicWrap">
@@ -1957,34 +2012,26 @@ html[data-theme="light"] #focusScreen .ebr-focus-page-head p{color:#53657b}
 </div>
 <header><div class="login-area"><button id="googleLogin" type="button">Continue with Google</button><button hidden="" id="googleLogout" type="button">Sign Out</button><p id="loginStatus" role="status">Google Login के लिए HTTPS वेबसाइट खोलें।</p></div><h1>📖 Error Book Refresh</h1><p>JEE Preparation • Learn from your mistakes</p></header><nav class="top-nav"><button data-go="home" type="button">⌂ Home</button><button data-go="study" type="button">📖 Study Section</button><button data-go="tests" type="button">📝 Test Series</button><button data-go="journal" type="button">📕 My Error Book</button><button data-go="notes" type="button">🗒 Notes</button><button data-go="revision" type="button">📅 Revision Plan</button><button data-go="ask" type="button">💬 Ask Any Question</button><button data-go="news" type="button">📰 JEE News</button><button data-go="privacy" type="button">🔒 Privacy</button></nav><main><div id="navigation"></div><div id="homeScreen">
 <section id="ebrDashboardV9" aria-label="Main dashboard">
-  <div class="ebr-v9-welcome ebr-lighting-hero">
-    <div><span class="ebr-v9-eyebrow">ERROR BOOK REFRESH · YOUR LEARNING SPACE</span>
-      <h2>Welcome to Your Study Workspace</h2>
-      <p>Learn • Practice • Revise • Improve — one organized place for every exam.</p>
-    </div><span class="ebr-v9-exam" id="ebrV9Exam">ALL EXAMS</span>
+  <div class="ebr-v9-welcome"><div><span class="ebr-v9-eyebrow">ERROR BOOK REFRESH</span><h2>Your Study Space</h2><p>Learn • Practice • Revise • Succeed</p></div><span class="ebr-v9-exam" id="ebrV9Exam">JEE PREPARATION</span></div>
+  <div class="ebr-v9-main-grid">
+    <button class="ebr-v9-tile blue" data-go="study"><span>📖</span><b>Study Section</b><small>Subjects, chapters & study PDFs</small></button>
+    <button class="ebr-v9-tile purple" data-go="tests"><span>📝</span><b>Test Series</b><small>Full syllabus, chapter & part tests</small></button>
+    <button class="ebr-v9-tile green" data-go="notes"><span>🗒️</span><b>Notes</b><small>Your personal study notes</small></button>
+    <button class="ebr-v9-tile orange" id="ebrV9OpenPyq"><span>📚</span><b>PYQ</b><small>Previous-year papers by subject</small></button>
+    <button class="ebr-v9-tile pink" data-go="journal"><span>📕</span><b>My Notebook</b><small>Save and review your mistakes</small></button>
+    <button class="ebr-v9-tile gold" data-go="leaderboard" id="ebrOpenFocusLeaderboard"><span>🏆</span><b>Focus Leaderboard</b><small>Live rank by focus study time</small></button>
   </div>
-  <div class="ebr-workspace-label"><span>YOUR SMART REVISION LIBRARY</span><small>Choose a section to continue</small></div>
-  <div class="ebr-v9-main-grid ebr-lighting-grid">
-    <button class="ebr-v9-tile blue" data-go="study"><span>📚</span><b>Study Section</b><small>Exam → Subject → Chapter → Notes & PDFs</small><i>Explore Study →</i></button>
-    <button class="ebr-v9-tile purple" data-go="tests"><span>⚡</span><b>Test Series</b><small>Full syllabus, part syllabus & chapter tests</small><i>Start Practice →</i></button>
-    <button class="ebr-v9-tile green" data-go="notes"><span>📄</span><b>Notes & PDFs</b><small>Exam-wise study material and revision sheets</small><i>Open Library →</i></button>
-    <button class="ebr-v9-tile orange" id="ebrV9OpenPyq"><span>📚</span><b>PYQ Archive</b><small>Previous-year papers and practice resources</small><i>View PYQs →</i></button>
-    <button class="ebr-v9-tile pink" data-go="journal"><span>📓</span><b>My Notebook & Error Book</b><small>Save mistakes, concepts and personal notes</small><i>Open Notebook →</i></button>
-    <button class="ebr-v9-tile gold" data-go="leaderboard" id="ebrOpenFocusLeaderboard"><span>🏆</span><b>Focus Leaderboard</b><small>Track study time and compare focus ranks</small><i>View Rankings →</i></button>
-    <button class="ebr-v9-tile cyan" data-resource="formula"><span>🧮</span><b>Formula Cards</b><small>Quick formula revision for important topics</small><i>Revise Formulas →</i></button>
-    <button class="ebr-v9-tile violet" data-go="revision"><span>🗓️</span><b>Revision Plan</b><small>Organize daily targets and weak chapters</small><i>Plan Revision →</i></button>
-  </div>
-  <div class="ebr-v9-wide ebr-lighting-wide" data-go="leaderboard" role="button" tabindex="0" onclick="navigate('leaderboard')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();navigate('leaderboard')}">
-    <div class="ebr-v9-section-head"><div><span class="ebr-v9-eyebrow">LIVE STANDINGS</span><h3>🏆 Focus Study Leaderboard</h3></div><small>Focus time → points → rank · Open full board →</small></div>
-    <p>Complete focused study sessions and follow your progress. Public ranking is optional; your email is not shown on the leaderboard.</p>
-  </div>
-  <div class="ebr-v9-wide ebr-lighting-wide">
-    <div class="ebr-v9-section-head"><div><span class="ebr-v9-eyebrow">QUICK ACCESS</span><h3>Study Resources</h3></div><small>Useful material for faster revision</small></div>
-    <div class="ebr-v9-link-grid">
-      <button data-resource="syllabus">📘 Exam Syllabus</button><button data-resource="formula">🧮 Important Formulae</button><button data-resource="quicknotes">💡 Quick Notes</button><button data-resource="pyq">📚 Previous Year Papers</button>
+
+  <section class="ebr-v9-wide" id="ebrHomeLeaderboardPreview" style="cursor:pointer" data-go="leaderboard">
+    <div class="ebr-v9-section-head">
+      <div>
+        <span class="ebr-v9-eyebrow">LIVE RANKING</span>
+        <h3>🏆 Focus Study Leaderboard</h3>
+      </div>
+      <small>टाइमर जितनी देर चला → उतनी रैंक · Open full board →</small>
     </div>
-  </div>
-</section>
+    <p style="margin:8px 0 0;color:#cde8f5;font-size:14px">Home पर <b>Focus Leaderboard</b> टाइल दबाएँ या ऊपर 🏆 Rank बैज पर क्लिक करें — सभी students की live ranking दिखेगी।</p>
+  </section>
   <section class="ebr-v9-wide"><div class="ebr-v9-section-head"><div><span class="ebr-v9-eyebrow">STUDY RESOURCES</span><h3>Quick Links</h3></div><small>Useful PDFs and reference material</small></div>
     <div class="ebr-v9-link-grid">
       <button data-resource="syllabus">📘 JEE Syllabus</button><button data-resource="formula">🧮 Important Formulae</button><button data-resource="quicknotes">💡 Quick Notes</button><button data-resource="pyq">📚 Previous Year Papers</button>
